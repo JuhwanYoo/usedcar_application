@@ -294,8 +294,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 3,
     gap: 3,
   },
+  // 이름 줄 수가 달라도 '빼기' 버튼이 같은 높이에 오도록 위·아래로 벌린다
   headCell: {
-    justifyContent: 'flex-start',
+    justifyContent: 'space-between',
     paddingTop: spacing.sm,
     paddingBottom: spacing.md,
     gap: spacing.sm,

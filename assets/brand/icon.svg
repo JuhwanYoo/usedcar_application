@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" rx="0" fill="#2370CD"/>
+  <g transform="translate(-51.200000000000045 -51.200000000000045) scale(2.2)"><g transform="translate(-15 26)">
+    
+    <!-- cabin -->
+    <path d="M158 268 L200 196 Q206 186 218 186 L300 186 Q312 186 320 195 L378 268 Z" fill="#FFFFFF"/>
+    <!-- lower body -->
+    <rect x="84" y="252" width="344" height="78" rx="34" fill="#FFFFFF"/>
+  
+    
+    <!-- windows -->
+    <path d="M196 252 L222 208 Q225 203 231 203 L252 203 L252 252 Z" fill="#2370CD"/>
+    <path d="M268 203 L296 203 Q302 203 306 208 L341 252 L268 252 Z" fill="#2370CD"/>
+    <!-- wheel arches -->
+    <circle cx="168" cy="330" r="46" fill="#2370CD"/>
+    <circle cx="344" cy="330" r="46" fill="#2370CD"/>
+  
+    
+    <circle cx="168" cy="330" r="33" fill="#FFFFFF"/>
+    <circle cx="344" cy="330" r="33" fill="#FFFFFF"/>
+  
+    
+    <circle cx="168" cy="330" r="12" fill="#2370CD"/>
+    <circle cx="344" cy="330" r="12" fill="#2370CD"/>
+  
+    <!-- coin: a ring of background colour separates it from the car -->
+    <circle cx="386" cy="168" r="72" fill="#2370CD"/>
+    <circle cx="386" cy="168" r="62" fill="#FFC533"/>
+    
+    <g transform="translate(386 168)" fill="none" stroke="#143F78" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-25 -22 L-12 22 L0 -10 L12 22 L25 -22" stroke-width="10"/>
+      <path d="M-33 -3 L33 -3" stroke-width="7"/>
+    </g></g></g>
+</svg>

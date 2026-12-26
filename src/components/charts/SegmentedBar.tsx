@@ -21,8 +21,9 @@ export function SegmentedBar({ segments, accessibilityLabel }: SegmentedBarProps
   const visible = segments.filter((segment) => segment.value > 0);
   return (
     <View style={styles.bar} accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel}>
-      {visible.map((segment) => (
-        <View key={segment.key} style={[styles.segment, { flex: segment.value, backgroundColor: segment.color }]} />
+      {/* style 안에서 `.value` 를 직접 읽으면 reanimated 의 개발용 검사가 경고를 내서, 미리 꺼내 쓴다 */}
+      {visible.map(({ key, value, color }) => (
+        <View key={key} style={[styles.segment, { flex: value, backgroundColor: color }]} />
       ))}
     </View>
   );

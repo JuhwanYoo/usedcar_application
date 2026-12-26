@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
 import { isPrivacyOptionsRequired, showPrivacyOptions } from '@/ads/adsState';
 import { AppText } from '@/components/ui/AppText';
@@ -12,6 +12,7 @@ import { InfoNote } from '@/components/ui/InfoNote';
 import { ListRow } from '@/components/ui/ListRow';
 import { NumberField } from '@/components/ui/NumberField';
 import { Screen } from '@/components/ui/Screen';
+import { PRIVACY_POLICY_URL, SUPPORT_EMAIL } from '@/config/app';
 import { CATALOG_AS_OF, MODELS } from '@/data/catalog';
 import { DEFAULT_FUEL_PRICES, FUEL_PRICES_AS_OF, RULES_AS_OF } from '@/data/rules';
 import type { FuelPrices } from '@/domain/types';
@@ -108,6 +109,18 @@ export default function MoreScreen() {
             border
           />
         ) : null}
+        {PRIVACY_POLICY_URL ? (
+          <MenuRow
+            icon="document-text-outline"
+            title="개인정보처리방침"
+            subtitle="브라우저에서 열려요"
+            onPress={() => {
+              Linking.openURL(PRIVACY_POLICY_URL).catch(() => {});
+            }}
+            border
+            testID="menu-privacy"
+          />
+        ) : null}
       </Card>
 
       <Card title="곧 추가될 기능">
@@ -128,6 +141,10 @@ export default function MoreScreen() {
         <ListRow label="버전" value={version} />
         <ListRow label="세금·유가 기준" value={RULES_AS_OF} />
         <ListRow label="차량 데이터" sub={`${CATALOG_AS_OF} 기준`} value={`${MODELS.length}개 차종`} />
+        {SUPPORT_EMAIL ? <ListRow label="문의" value={SUPPORT_EMAIL} /> : null}
+        <AppText variant="caption" color="textTertiary" style={styles.storageNote}>
+          고른 차와 운전자 정보는 이 기기에만 저장되고 서버로 보내지 않아요.
+        </AppText>
       </Card>
 
       <Card title="저장된 내용 지우기" description="고른 차, 운전자 정보, 예산, 비교함을 처음 상태로 되돌려요.">
@@ -251,5 +268,8 @@ const styles = StyleSheet.create({
   },
   resetButton: {
     alignSelf: 'flex-start',
+  },
+  storageNote: {
+    marginTop: spacing.sm,
   },
 });

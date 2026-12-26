@@ -71,12 +71,13 @@ export function CostCompareChart({ items }: CostCompareChartProps) {
 
               <View style={styles.barLine}>
                 <View style={[styles.bar, { width: `${(total / maxTotal) * BAR_MAX_PERCENT}%` }]}>
-                  {visible.map((segment, segmentIndex) => (
+                  {/* style 안에서 `.value` 를 직접 읽으면 reanimated 의 개발용 검사가 경고를 내서, 미리 꺼내 쓴다 */}
+                  {visible.map(({ key, value, color }, segmentIndex) => (
                     <View
-                      key={segment.key}
+                      key={key}
                       style={[
                         styles.segment,
-                        { flex: segment.value, backgroundColor: segment.color },
+                        { flex: value, backgroundColor: color },
                         segmentIndex === visible.length - 1 ? styles.segmentEnd : null,
                       ]}
                     />

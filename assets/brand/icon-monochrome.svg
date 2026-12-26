@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  
+  <g transform="translate(133.12 133.12) scale(1.48)"><g transform="translate(-15 26)">
+      <defs>
+        <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+          <rect width="512" height="512" fill="#000"/>
+          <g>
+    <!-- cabin -->
+    <path d="M158 268 L200 196 Q206 186 218 186 L300 186 Q312 186 320 195 L378 268 Z" fill="#FFF"/>
+    <!-- lower body -->
+    <rect x="84" y="252" width="344" height="78" rx="34" fill="#FFF"/>
+  </g>
+          
+    <!-- windows -->
+    <path d="M196 252 L222 208 Q225 203 231 203 L252 203 L252 252 Z" fill="#000000"/>
+    <path d="M268 203 L296 203 Q302 203 306 208 L341 252 L268 252 Z" fill="#000000"/>
+    <!-- wheel arches -->
+    <circle cx="168" cy="330" r="46" fill="#000000"/>
+    <circle cx="344" cy="330" r="46" fill="#000000"/>
+  
+          <circle cx="386" cy="168" r="72" fill="#000"/>
+          
+    <circle cx="168" cy="330" r="33" fill="#FFF"/>
+    <circle cx="344" cy="330" r="33" fill="#FFF"/>
+  
+          
+    <circle cx="168" cy="330" r="12" fill="#000000"/>
+    <circle cx="344" cy="330" r="12" fill="#000000"/>
+  
+          <circle cx="386" cy="168" r="62" fill="#FFF"/>
+          
+    <g transform="translate(386 168)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-25 -22 L-12 22 L0 -10 L12 22 L25 -22" stroke-width="10"/>
+      <path d="M-33 -3 L33 -3" stroke-width="7"/>
+    </g>
+        </mask>
+      </defs>
+      <rect width="512" height="512" fill="#FFFFFF" mask="url(#m)"/></g></g>
+</svg>
