@@ -30,7 +30,10 @@
     },
     "web": {
       "output": "single",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/favicon.png",
+      "lang": "ko",
+      "description": "중고차 예상 시세와 보험료·자동차세·유지비를 한 번에 계산하고, 같은 예산으로 살 수 있는 차를 비교해요.",
+      "themeColor": "#F4F6F9"
     },
     "plugins": [
       "expo-router",

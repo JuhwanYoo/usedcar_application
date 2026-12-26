@@ -32,8 +32,11 @@ npx expo start
 ```
 
 - **휴대폰에서 보기**: 휴대폰에 Expo Go 앱을 설치하고 터미널에 나오는 QR 코드를 찍습니다. Expo Go에는 광고 SDK가 들어 있지 않아서 광고 자리에는 "광고 자리"라는 표시만 나옵니다.
+  - 2026년부터 Expo Go는 Expo 계정으로 로그인해야 하고, 자기 계정의 프로젝트만 엽니다. 컴퓨터에서도 같은 계정으로 `npx expo login`을 해 둡니다.
+  - 스토어의 Expo Go는 최신 SDK 한 버전만 지원합니다. 이 프로젝트는 SDK 58이라서, 스토어의 Expo Go가 다른 버전이면 열리지 않습니다. 그럴 때는 아래 `preview` 빌드나 웹 데모를 씁니다.
 - **브라우저에서 보기**: 실행한 터미널에서 `w`를 누르거나 `npm run web`을 실행합니다.
 - **광고까지 확인하기**: 아래 "빌드와 출시"의 `preview` 빌드를 휴대폰에 설치합니다.
+- **설치 없이 보기**: 아래 "웹 데모" 주소를 엽니다.
 
 ### 검사
 
@@ -48,6 +51,27 @@ npm run typecheck
 ```bash
 npm run lint
 ```
+
+## 웹 데모
+
+설치 없이 주소만 열면 되는 웹 버전입니다. 휴대폰과 컴퓨터 브라우저에서 모두 열립니다.
+
+**https://juhwanyoo.github.io/usedcar_application/**
+
+- **휴대폰에서 앱처럼 쓰기**: 아이폰은 Safari의 공유 버튼 → **홈 화면에 추가**, 안드로이드는 Chrome 메뉴 → **홈 화면에 추가**를 누릅니다. 홈 화면 아이콘으로 열면 주소창 없이 전체 화면으로 뜹니다.
+- 웹에는 광고 SDK가 없어서 광고가 나오지 않습니다.
+- 주소를 아는 사람은 누구나 볼 수 있습니다. 검색에는 잡히지 않게 해 두었습니다(`noindex`).
+
+데모를 새로 올리려면:
+
+```bash
+npm run demo:publish
+```
+
+`scripts/web-demo.mjs`가 앱을 웹으로 내보내 `dist-demo/`에 만들고, 그 내용을 `gh-pages` 브랜치의 새 커밋으로 올립니다. 올리지 않고 만들어 보기만 하려면 `npm run demo:build`를 씁니다.
+
+- 저장소에 GitHub Pages가 꺼져 있으면 GitHub 저장소의 **Settings → Pages**에서 Source를 *Deploy from a branch*, Branch를 `gh-pages` / `(root)`로 지정합니다. 한 번만 하면 됩니다.
+- 저장소 이름이 다르거나 자기 도메인에 올릴 때는 `--base`, `--origin` 옵션으로 주소를 바꿉니다(스크립트 머리말 참고).
 
 ## 폴더 구조
 
@@ -70,7 +94,10 @@ src/
   config/app.ts   개인정보처리방침 주소 등 출시 전에 채울 값
   theme/          색 · 글자 크기 · 간격
 assets/cars/      차량 사진 (WebP, 세대마다 한 장 + 부분변경 뒤 모습마다 한 장)
+public/index.html 웹에서 쓰는 HTML 틀 (받는 동안 보여 줄 "불러오는 중" 표시)
 scripts/car-photos/  사진을 받아 줄이고 번호판·행인을 흐리게 하는 스크립트와 사진 목록
+scripts/web-demo.mjs 웹 데모를 만들어 gh-pages 브랜치에 올리는 스크립트
+app.config.js     웹 데모를 하위 경로에 올릴 때 기준 경로를 넣는 설정 (평소에는 app.json 그대로)
 ```
 
 ## 계산 기준과 데이터

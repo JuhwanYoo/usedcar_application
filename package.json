@@ -45,7 +45,9 @@
     "test": "jest",
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
-    "car-photos": "node scripts/car-photos/build.mjs"
+    "car-photos": "node scripts/car-photos/build.mjs",
+    "demo:build": "node scripts/web-demo.mjs",
+    "demo:publish": "node scripts/web-demo.mjs --publish"
   },
   "private": true,
   "jest": {

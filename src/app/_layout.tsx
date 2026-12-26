@@ -3,8 +3,9 @@ import { useFonts } from 'expo-font';
 import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { Fragment, useEffect } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { initAds } from '@/ads/adsState';
 import { useAppStore } from '@/state/store';
@@ -17,6 +18,10 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 export const unstable_settings = {
   anchor: '(tabs)',
 };
+
+// expo-router 는 웹에서 안전 영역을 늘 0 으로 준다. 휴대폰 홈 화면에 추가해 전체 화면으로 띄우면
+// 아래쪽 홈 막대 자리를 비워야 하므로, 웹에서는 실제 값을 재는 공급자로 한 번 더 감싼다.
+const WebSafeArea = Platform.OS === 'web' ? SafeAreaProvider : Fragment;
 
 const navigationTheme = {
   ...DefaultTheme,
@@ -56,36 +61,32 @@ export default function RootLayout() {
     initAds();
   }, [ready]);
 
-  useEffect(() => {
-    if (Platform.OS === 'web' && typeof document !== 'undefined') {
-      document.documentElement.lang = 'ko';
-    }
-  }, []);
-
   if (!ready) return null;
 
   return (
     <ThemeProvider value={navigationTheme}>
       <View style={styles.backdrop}>
         <View style={styles.frame}>
-          <Stack
-            screenOptions={{
-              headerStyle: { backgroundColor: colors.surface },
-              headerTintColor: colors.text,
-              headerTitleStyle: { fontFamily: fonts.semibold, fontSize: 17 },
-              headerTitleAlign: 'center',
-              headerShadowVisible: false,
-              headerBackButtonDisplayMode: 'minimal',
-              contentStyle: { backgroundColor: colors.background },
-            }}>
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            <Stack.Screen name="select-car/index" options={{ title: '차량 선택' }} />
-            <Stack.Screen name="select-car/[modelId]" options={{ title: '세부 선택' }} />
-            <Stack.Screen name="compare" options={{ title: '차량 비교' }} />
-            <Stack.Screen name="guide" options={{ title: '계산 기준' }} />
-            <Stack.Screen name="photo-credits" options={{ title: '사진 출처' }} />
-            <Stack.Screen name="+not-found" options={{ title: '화면을 찾을 수 없어요' }} />
-          </Stack>
+          <WebSafeArea>
+            <Stack
+              screenOptions={{
+                headerStyle: { backgroundColor: colors.surface },
+                headerTintColor: colors.text,
+                headerTitleStyle: { fontFamily: fonts.semibold, fontSize: 17 },
+                headerTitleAlign: 'center',
+                headerShadowVisible: false,
+                headerBackButtonDisplayMode: 'minimal',
+                contentStyle: { backgroundColor: colors.background },
+              }}>
+              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+              <Stack.Screen name="select-car/index" options={{ title: '차량 선택' }} />
+              <Stack.Screen name="select-car/[modelId]" options={{ title: '세부 선택' }} />
+              <Stack.Screen name="compare" options={{ title: '차량 비교' }} />
+              <Stack.Screen name="guide" options={{ title: '계산 기준' }} />
+              <Stack.Screen name="photo-credits" options={{ title: '사진 출처' }} />
+              <Stack.Screen name="+not-found" options={{ title: '화면을 찾을 수 없어요' }} />
+            </Stack>
+          </WebSafeArea>
         </View>
       </View>
       <StatusBar style="dark" />

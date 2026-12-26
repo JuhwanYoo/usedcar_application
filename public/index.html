@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <!-- viewport-fit=cover: 홈 화면에 추가해 전체 화면으로 띄웠을 때 아이폰 아래쪽 홈 막대 자리를 앱이 알 수 있게 한다 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <title>%WEB_TITLE%</title>
+    <!-- react-native-web 이 권하는 기본 스타일. 화면 높이를 다 쓰고, 스크롤은 앱 안의 ScrollView 가 맡는다 -->
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        overflow: hidden;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+    <!-- 글꼴과 스크립트를 받는 동안 빈 화면 대신 보여 준다. 앱 화면 뒤에 깔려 있다가 첫 화면이 그려지면 사라진다 -->
+    <style id="boot-style">
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: #f4f6f9;
+        color: #4e5968;
+        font: 500 15px/1.4 -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+      }
+      #boot i {
+        width: 28px;
+        height: 28px;
+        box-sizing: border-box;
+        border-radius: 50%;
+        border: 3px solid #d9e2ee;
+        border-top-color: #2370cd;
+        animation: boot-spin 0.8s linear infinite;
+      }
+      @keyframes boot-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot i {
+          animation-duration: 2.4s;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript>이 앱은 자바스크립트가 켜져 있어야 동작합니다.</noscript>
+    <div id="boot" role="status"><i aria-hidden="true"></i><span>차값을 불러오는 중이에요…</span></div>
+    <div id="root"></div>
+    <script>
+      // 앱이 첫 화면을 그리면 불러오는 중 표시를 치운다
+      (function () {
+        var root = document.getElementById('root');
+        var boot = document.getElementById('boot');
+        var watcher = new MutationObserver(function () {
+          var first = root.firstElementChild;
+          if (first && first.offsetHeight > 0) {
+            watcher.disconnect();
+            boot.remove();
+          }
+        });
+        watcher.observe(root, { childList: true, subtree: true });
+      })();
+    </script>
+  </body>
+</html>
