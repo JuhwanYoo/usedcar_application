@@ -16,6 +16,7 @@ import {
 import { CAR_PHOTOS } from '@/data/photos/generated';
 
 import buildRecords from '../../../scripts/car-photos/credits.json';
+import picks from '../../../scripts/car-photos/picks.json';
 
 let photoNumber = 0;
 
@@ -101,9 +102,9 @@ describe('차량 사진 찾기', () => {
   it('다른 연식의 사진을 빌려 쓰는 구간은 사진이 바뀌는 연식으로 치지 않는다', () => {
     const before = photo();
     const borrowed = { ...before, note: '부분변경 전 모습' };
-    const photos = { 'k9/kh': before, 'k9/kh@2015': borrowed };
-    expect(getGenerationPhoto('k9', 'kh', 2014, photos)).toBe(before);
-    expect(getGenerationPhoto('k9', 'kh', 2016, photos)).toBe(borrowed);
+    const photos = { 'k9/kh': before, 'k9/kh@2014': borrowed };
+    expect(getGenerationPhoto('k9', 'kh', 2013, photos)).toBe(before);
+    expect(getGenerationPhoto('k9', 'kh', 2014, photos)).toBe(borrowed);
     expect(getLookChangeYears('k9', 'kh', photos)).toEqual([]);
     // 세대를 대표하는 사진은 설명이 붙지 않은 쪽
     expect(getGenerationPhoto('k9', 'kh', null, photos)).toBe(before);
@@ -189,17 +190,17 @@ describe('차량 사진 찾기', () => {
   it('빌려 쓰는 사진은 출처 목록에 한 번만 나온다', () => {
     const before = photo();
     const borrowed = { ...before, note: '부분변경 전 모습' };
-    const photos = { 'k9/kh': before, 'k9/kh@2015': borrowed };
+    const photos = { 'k9/kh': before, 'k9/kh@2014': borrowed };
     const credits = listPhotoCredits(photos);
     expect(credits.map((credit) => credit.key)).toEqual(['k9/kh']);
     expect(credits[0].photo).toBe(before);
     // 보던 사진으로는 빌려 쓴 쪽도 찾을 수 있다
-    expect(findPhotoCredit('k9/kh@2015', photos)).toMatchObject({ period: '2015~2018년식', photo: borrowed });
+    expect(findPhotoCredit('k9/kh@2014', photos)).toMatchObject({ period: '2014~2018년식', photo: borrowed });
 
     // 변경 전 사진이 없어서 뒤의 사진을 앞 연식에 빌려 쓰는 경우
     const after = photo();
-    const reversed = { 'k9/kh': { ...after, note: '부분변경 후 모습' }, 'k9/kh@2015': after };
-    expect(listPhotoCredits(reversed).map((credit) => [credit.key, credit.photo])).toEqual([['k9/kh@2015', after]]);
+    const reversed = { 'k9/kh': { ...after, note: '부분변경 후 모습' }, 'k9/kh@2014': after };
+    expect(listPhotoCredits(reversed).map((credit) => [credit.key, credit.photo])).toEqual([['k9/kh@2014', after]]);
   });
 
   it('라이선스별 장수를 센다', () => {
@@ -248,6 +249,26 @@ describe('실린 사진 데이터', () => {
       expect([key, fromYear > generation.years[0]]).toEqual([key, true]);
       expect([key, fromYear <= (generation.years[1] ?? CATALOG_LATEST_YEAR)]).toEqual([key, true]);
       expect([key, getPhotoKey(modelId, generationId) in CAR_PHOTOS]).toEqual([key, true]);
+    }
+  });
+
+  it('사진이 바뀌는 연식은 부분변경 모델이 국내에 나온 때와 맞는다', () => {
+    // picks.json 의 launch 는 그 모습이 국내에 나온 해와 달이다. 1~6월에 나왔으면 그해 연식부터,
+    // 7~12월에 나왔으면 다음 해 연식부터 그 사진이 나온다. 국내 출시 시점을 확인하지 못한 곳에는 launch 가 없다.
+    const chosen: Record<string, { file?: string; use?: string; launch?: string; launchNote?: string }> = picks;
+    // picks.json 을 고친 뒤 npm run car-photos 를 돌리지 않으면 앱에 들어간 목록과 어긋난다
+    expect(Object.keys(chosen).sort()).toEqual(Object.keys(CAR_PHOTOS).sort());
+    for (const [key, pick] of Object.entries(chosen)) {
+      if (pick.launch === undefined) {
+        expect([key, pick.launchNote]).toEqual([key, undefined]);
+        continue;
+      }
+      const fromYear = parsePhotoKey(key)!.fromYear;
+      expect([key, fromYear !== null]).toEqual([key, true]);
+      expect([key, pick.launch]).toEqual([key, expect.stringMatching(/^\d{4}-(0[1-9]|1[0-2])$/)]);
+      const [year, month] = pick.launch.split('-').map(Number);
+      // 일부러 다르게 둔 곳에는 까닭(launchNote)이 적혀 있다
+      if ((month <= 6 ? year : year + 1) !== fromYear) expect([key, Boolean(pick.launchNote)]).toEqual([key, true]);
     }
   });
 

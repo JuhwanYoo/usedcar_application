@@ -169,7 +169,7 @@
       ]
     ]
   },
-  "audi-a4/b8@2013": {
+  "audi-a4/b8@2012": {
     "file": "Audi A4 B8 Facelift Limousine Ambiente 1.8 TFSI multitronic Eissilber.JPG",
     "author": "Thomas doerfer",
     "license": "CC BY 3.0",
@@ -301,7 +301,7 @@
       ]
     ]
   },
-  "audi-a5/f5@2021": {
+  "audi-a5/f5@2020": {
     "file": "Audi A5 Sportback F5 FL IMG 6127.jpg",
     "author": "Alexander Migl",
     "license": "CC BY-SA 4.0",
@@ -511,7 +511,7 @@
       ]
     ]
   },
-  "audi-a8/d5@2022": {
+  "audi-a8/d5@2023": {
     "file": "Audi A8 L 55 TFSI Quattro S Line Premium D5 FL Glacier White Metallic (1).jpg",
     "author": "Damian B Oh",
     "license": "CC BY-SA 4.0",
@@ -609,7 +609,7 @@
       ]
     ]
   },
-  "audi-q2/ga@2022": {
+  "audi-q2/ga@2023": {
     "file": "Audi Q2 S line (Facelift) – f 05072025.jpg",
     "author": "© M 93",
     "license": "CC BY-SA 3.0 de",
@@ -1104,7 +1104,7 @@
       ]
     ]
   },
-  "benz-a/w177@2023": {
+  "benz-a/w177@2024": {
     "file": "Mercedes-Benz W177 (2022) DSC 8808.jpg",
     "author": "Alexander Migl",
     "license": "CC BY-SA 4.0",
@@ -1350,7 +1350,7 @@
       ]
     ]
   },
-  "benz-e/w212@2014": {
+  "benz-e/w212@2013": {
     "file": "Mercedes-Benz E 220 CDI Avantgarde (W 212, Facelift) – Frontansicht, 13. April 2013, Düsseldorf.jpg",
     "author": "M 93",
     "license": "CC BY-SA 3.0 de",
@@ -2491,7 +2491,7 @@
       ]
     ]
   },
-  "bmw-5/e60@2008": {
+  "bmw-5/e60@2007": {
     "file": "2008 BMW 528i -- NHTSA 01.jpg",
     "author": "National Highway Traffic Safety Administration",
     "license": "Public domain",
@@ -2745,7 +2745,7 @@
       ]
     ]
   },
-  "bmw-7/g11@2020": {
+  "bmw-7/g11@2019": {
     "file": "2019 BMW 740d xDrive M Sport Automatic 3.0 Front.jpg",
     "author": "Vauxford",
     "license": "CC BY-SA 4.0",
@@ -3304,7 +3304,7 @@
       ]
     ]
   },
-  "bmw-x5/e70@2011": {
+  "bmw-x5/e70@2010": {
     "file": "2010-2011 BMW X5 (E70) xDrive35i wagon (2011-11-18) 01.jpg",
     "author": "OSX",
     "license": "Public domain",
@@ -4743,7 +4743,7 @@
       ]
     ]
   },
-  "ford-expedition/u553@2022": {
+  "ford-expedition/u553@2023": {
     "file": "Ford Expedition Platinum U553 FL Oxford White (1).jpg",
     "author": "Damian B Oh",
     "license": "CC BY-SA 4.0",
@@ -5063,7 +5063,7 @@
       ]
     ]
   },
-  "ford-taurus/d258@2013": {
+  "ford-taurus/d258@2012": {
     "file": "13 Ford Taurus (2013-2015) 1.jpg",
     "author": "Benespit",
     "license": "CC BY-SA 4.0",
@@ -6896,7 +6896,7 @@
       ]
     ]
   },
-  "jeep-compass/mp@2023": {
+  "jeep-compass/mp@2022": {
     "file": "2025 Jeep Compass Sport in Bright White, front right, 2025-09-07.jpg",
     "author": "Elise240SX",
     "license": "CC BY-SA 4.0",
@@ -7414,7 +7414,7 @@
       ]
     ]
   },
-  "k9/kh@2015": {
+  "k9/kh@2014": {
     "file": "Kia K9 KH FL Aurora Black Pearl (1).jpg",
     "author": "Damian B Oh",
     "license": "CC BY-SA 4.0",
@@ -7901,7 +7901,7 @@
     "bytes": 18912,
     "plates": []
   },
-  "lexus-gs/l10@2017": {
+  "lexus-gs/l10@2016": {
     "file": "2019 Lexus GS350 AWD in Smoky Granite Mica, Front Left, 04-20-2022.jpg",
     "author": "Elise240SX",
     "license": "CC BY-SA 4.0",
@@ -8465,7 +8465,7 @@
     "bytes": 22802,
     "plates": []
   },
-  "lincoln-navigator/u554@2022": {
+  "lincoln-navigator/u554@2023": {
     "file": "2022 Lincoln Navigator L 'Reserve' (facelift), front 4.27.23.jpg",
     "author": "Kevauto",
     "license": "CC BY-SA 4.0",
@@ -10126,30 +10126,6 @@
       ]
     ]
   },
-  "peugeot-2008/p24@2024": {
-    "file": "Peugeot 2008 B Facelift IMG 1185.jpg",
-    "author": "Alexander-93",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_2008_B_Facelift_IMG_1185.jpg",
-    "width": 640,
-    "height": 426,
-    "bytes": 44172,
-    "plates": [
-      [
-        0.1062,
-        0.6526,
-        0.1469,
-        0.0923
-      ],
-      [
-        0.9625,
-        0.4382,
-        0.0365,
-        0.0501
-      ]
-    ]
-  },
   "peugeot-208/a9": {
     "file": "Peugeot 208 e-HDi FAP 115 Stop & Start Allure – Frontansicht, 23. September 2012, Hilden.jpg",
     "author": "M 93",
@@ -10168,7 +10144,7 @@
       ]
     ]
   },
-  "peugeot-208/a9@2016": {
+  "peugeot-208/a9@2017": {
     "file": "2017 Peugeot 208 Active 1.2 facelift Front.jpg",
     "author": "Vauxford",
     "license": "CC BY-SA 4.0",
@@ -10207,24 +10183,6 @@
         0.4551,
         0.0385,
         0.0586
-      ]
-    ]
-  },
-  "peugeot-208/p21@2025": {
-    "file": "Peugeot 208 Hybrid 145 e-DSC6 GT (II, Facelift) – f 25012026.jpg",
-    "author": "© M 93",
-    "license": "CC BY-SA 3.0 de",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_208_Hybrid_145_e-DSC6_GT_(II,_Facelift)_%E2%80%93_f_25012026.jpg",
-    "width": 640,
-    "height": 350,
-    "bytes": 36142,
-    "plates": [
-      [
-        0.0719,
-        0.6076,
-        0.1208,
-        0.0933
       ]
     ]
   },
@@ -12126,7 +12084,7 @@
       ]
     ]
   },
-  "soul/am@2012": {
+  "soul/am@2011": {
     "file": "2013 Kia Soul, Front Left, 03-16-2021.jpg",
     "author": "SsmIntrigue",
     "license": "CC BY-SA 4.0",
@@ -13134,7 +13092,7 @@
       ]
     ]
   },
-  "toyota-prius/xw50@2020": {
+  "toyota-prius/xw50@2019": {
     "file": "2019 Toyota Prius (ZVW50R) 1.8 Hybrid liftback (2018-12-19) 01.jpg",
     "author": "マダムのおじいちゃん",
     "license": "CC BY-SA 4.0",

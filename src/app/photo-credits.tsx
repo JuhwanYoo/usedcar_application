@@ -39,8 +39,9 @@ export default function PhotoCreditsScreen() {
         </AppText>
         <AppText variant="body" color="textSecondary" style={styles.paragraph}>
           사진은 세대마다 싣고, 부분변경으로 겉모습이 달라진 차는 변경 전과 후를 따로 실었어요. 실제 매물과
-          색상·트림이 다를 수 있고, 해외에서 판매된 모델의 사진일 수도 있어요. 부분변경 모델이 나온 달에 따라
-          사진이 바뀌는 연식은 실제와 1년쯤 차이 날 수 있어요.
+          색상·트림이 다를 수 있고, 해외에서 판매된 모델의 사진일 수도 있어요. 사진이 바뀌는 연식은 부분변경
+          모델이 국내에 나온 때를 기준으로 정했어요. 그해에는 변경 전과 후가 함께 팔려서, 그해 연식의 차는
+          사진과 모습이 다를 수 있어요.
         </AppText>
       </Card>
 

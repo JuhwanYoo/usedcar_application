@@ -76,8 +76,8 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Audi_A4_B8_front_20080414.jpg',
   },
-  'audi-a4/b8@2013': {
-    source: require('../../../assets/cars/audi_a4__b8__2013.webp'),
+  'audi-a4/b8@2012': {
+    source: require('../../../assets/cars/audi_a4__b8__2012.webp'),
     aspectRatio: 1.499,
     author: 'Thomas doerfer',
     license: 'CC BY 3.0',
@@ -132,8 +132,8 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Audi_A5_Sportback_%2717_(1).jpg',
   },
-  'audi-a5/f5@2021': {
-    source: require('../../../assets/cars/audi_a5__f5__2021.webp'),
+  'audi-a5/f5@2020': {
+    source: require('../../../assets/cars/audi_a5__f5__2020.webp'),
     aspectRatio: 1.939,
     author: 'Alexander Migl',
     license: 'CC BY-SA 4.0',
@@ -220,8 +220,8 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:2018_Audi_A8_50_TDi_Quattro_Automatic_3.0.jpg',
   },
-  'audi-a8/d5@2022': {
-    source: require('../../../assets/cars/audi_a8__d5__2022.webp'),
+  'audi-a8/d5@2023': {
+    source: require('../../../assets/cars/audi_a8__d5__2023.webp'),
     aspectRatio: 1.333,
     author: 'Damian B Oh',
     license: 'CC BY-SA 4.0',
@@ -252,8 +252,8 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:2017_Audi_Q2_Sport_TDi_1.6_Front.jpg',
   },
-  'audi-q2/ga@2022': {
-    source: require('../../../assets/cars/audi_q2__ga__2022.webp'),
+  'audi-q2/ga@2023': {
+    source: require('../../../assets/cars/audi_q2__ga__2023.webp'),
     aspectRatio: 1.823,
     author: '© M 93',
     license: 'CC BY-SA 3.0 de',
@@ -476,8 +476,8 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:2018_Mercedes-Benz_A200_AMG_Line_Premium%2B_1.3_Front.jpg',
   },
-  'benz-a/w177@2023': {
-    source: require('../../../assets/cars/benz_a__w177__2023.webp'),
+  'benz-a/w177@2024': {
+    source: require('../../../assets/cars/benz_a__w177__2024.webp'),
     aspectRatio: 1.793,
     author: 'Alexander Migl',
     license: 'CC BY-SA 4.0',
@@ -580,8 +580,8 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     licenseUrl: '',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mercedes_E_250_CDI_BlueEFFICIENCY_Elegance_20090518_front.JPG',
   },
-  'benz-e/w212@2014': {
-    source: require('../../../assets/cars/benz_e__w212__2014.webp'),
+  'benz-e/w212@2013': {
+    source: require('../../../assets/cars/benz_e__w212__2013.webp'),
     aspectRatio: 1.957,
     author: 'M 93',
     license: 'CC BY-SA 3.0 de',
@@ -1060,8 +1060,8 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:2004_BMW_520i_E60,_front_left,_06-16-2024.jpg',
   },
-  'bmw-5/e60@2008': {
-    source: require('../../../assets/cars/bmw_5__e60__2008.webp'),
+  'bmw-5/e60@2007': {
+    source: require('../../../assets/cars/bmw_5__e60__2007.webp'),
     aspectRatio: 1.333,
     author: 'National Highway Traffic Safety Administration',
     license: 'Public domain',
@@ -1164,8 +1164,8 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:BMW,_IAA_2017_(1Y7A2712)_(cropped).jpg',
   },
-  'bmw-7/g11@2020': {
-    source: require('../../../assets/cars/bmw_7__g11__2020.webp'),
+  'bmw-7/g11@2019': {
+    source: require('../../../assets/cars/bmw_7__g11__2019.webp'),
     aspectRatio: 1.994,
     author: 'Vauxford',
     license: 'CC BY-SA 4.0',
@@ -1396,8 +1396,8 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     licenseUrl: '',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:2007-2008_BMW_X5_(E70)_3.0d_01.jpg',
   },
-  'bmw-x5/e70@2011': {
-    source: require('../../../assets/cars/bmw_x5__e70__2011.webp'),
+  'bmw-x5/e70@2010': {
+    source: require('../../../assets/cars/bmw_x5__e70__2010.webp'),
     aspectRatio: 1.561,
     author: 'OSX',
     license: 'Public domain',
@@ -1980,8 +1980,8 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:2019_Ford_Expedition_XLT,_front_1.21.20.jpg',
   },
-  'ford-expedition/u553@2022': {
-    source: require('../../../assets/cars/ford_expedition__u553__2022.webp'),
+  'ford-expedition/u553@2023': {
+    source: require('../../../assets/cars/ford_expedition__u553__2023.webp'),
     aspectRatio: 1.333,
     author: 'Damian B Oh',
     license: 'CC BY-SA 4.0',
@@ -2108,8 +2108,8 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     licenseUrl: '',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:2010_Ford_Taurus_Limited_1_--_10-31-2009.jpg',
   },
-  'ford-taurus/d258@2013': {
-    source: require('../../../assets/cars/ford_taurus__d258__2013.webp'),
+  'ford-taurus/d258@2012': {
+    source: require('../../../assets/cars/ford_taurus__d258__2012.webp'),
     aspectRatio: 1.499,
     author: 'Benespit',
     license: 'CC BY-SA 4.0',
@@ -2860,8 +2860,8 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:2018_Jeep_Compass_Latitude_2.4L_front_4.20.19.jpg',
   },
-  'jeep-compass/mp@2023': {
-    source: require('../../../assets/cars/jeep_compass__mp__2023.webp'),
+  'jeep-compass/mp@2022': {
+    source: require('../../../assets/cars/jeep_compass__mp__2022.webp'),
     aspectRatio: 1.620,
     author: 'Elise240SX',
     license: 'CC BY-SA 4.0',
@@ -3076,8 +3076,8 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kia_K9_3.3_GDi_KH_Mineral_Silver_(1).jpg',
   },
-  'k9/kh@2015': {
-    source: require('../../../assets/cars/k9__kh__2015.webp'),
+  'k9/kh@2014': {
+    source: require('../../../assets/cars/k9__kh__2014.webp'),
     aspectRatio: 1.333,
     author: 'Damian B Oh',
     license: 'CC BY-SA 4.0',
@@ -3284,8 +3284,8 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:2013_Lexus_GS_350_Monterey_world_debut_01.jpg',
   },
-  'lexus-gs/l10@2017': {
-    source: require('../../../assets/cars/lexus_gs__l10__2017.webp'),
+  'lexus-gs/l10@2016': {
+    source: require('../../../assets/cars/lexus_gs__l10__2016.webp'),
     aspectRatio: 1.616,
     author: 'Elise240SX',
     license: 'CC BY-SA 4.0',
@@ -3524,8 +3524,8 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:2018_Lincoln_Navigator_Reserve,_front_left,_03-15-2024.jpg',
   },
-  'lincoln-navigator/u554@2022': {
-    source: require('../../../assets/cars/lincoln_navigator__u554__2022.webp'),
+  'lincoln-navigator/u554@2023': {
+    source: require('../../../assets/cars/lincoln_navigator__u554__2023.webp'),
     aspectRatio: 1.645,
     author: 'Kevauto',
     license: 'CC BY-SA 4.0',
@@ -4188,14 +4188,6 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:2020_Peugeot_2008_Allure_Front.jpg',
   },
-  'peugeot-2008/p24@2024': {
-    source: require('../../../assets/cars/peugeot_2008__p24__2024.webp'),
-    aspectRatio: 1.502,
-    author: 'Alexander-93',
-    license: 'CC BY-SA 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Peugeot_2008_B_Facelift_IMG_1185.jpg',
-  },
   'peugeot-208/a9': {
     source: require('../../../assets/cars/peugeot_208__a9.webp'),
     aspectRatio: 1.793,
@@ -4204,8 +4196,8 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/de/deed.en',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Peugeot_208_e-HDi_FAP_115_Stop_%26_Start_Allure_%E2%80%93_Frontansicht,_23._September_2012,_Hilden.jpg',
   },
-  'peugeot-208/a9@2016': {
-    source: require('../../../assets/cars/peugeot_208__a9__2016.webp'),
+  'peugeot-208/a9@2017': {
+    source: require('../../../assets/cars/peugeot_208__a9__2017.webp'),
     aspectRatio: 1.803,
     author: 'Vauxford',
     license: 'CC BY-SA 4.0',
@@ -4219,14 +4211,6 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     license: 'CC BY-SA 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:2020_Peugeot_208_GT_Line_PureTech_1.2_Front.jpg',
-  },
-  'peugeot-208/p21@2025': {
-    source: require('../../../assets/cars/peugeot_208__p21__2025.webp'),
-    aspectRatio: 1.829,
-    author: '© M 93',
-    license: 'CC BY-SA 3.0 de',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/de/deed.en',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Peugeot_208_Hybrid_145_e-DSC6_GT_(II,_Facelift)_%E2%80%93_f_25012026.jpg',
   },
   'peugeot-3008/p64': {
     source: require('../../../assets/cars/peugeot_3008__p64.webp'),
@@ -5028,8 +5012,8 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kia_Soul_AM_Vanilla_Beige_(1)_(cropped).jpg',
   },
-  'soul/am@2012': {
-    source: require('../../../assets/cars/soul__am__2012.webp'),
+  'soul/am@2011': {
+    source: require('../../../assets/cars/soul__am__2011.webp'),
     aspectRatio: 1.345,
     author: 'SsmIntrigue',
     license: 'CC BY-SA 4.0',
@@ -5444,8 +5428,8 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:2016_Toyota_Prius_(ZVW50L)_Hybrid_liftback_(2016-04-02)_01.jpg',
   },
-  'toyota-prius/xw50@2020': {
-    source: require('../../../assets/cars/toyota_prius__xw50__2020.webp'),
+  'toyota-prius/xw50@2019': {
+    source: require('../../../assets/cars/toyota_prius__xw50__2019.webp'),
     aspectRatio: 1.645,
     author: 'マダムのおじいちゃん',
     license: 'CC BY-SA 4.0',

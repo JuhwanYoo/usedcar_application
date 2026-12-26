@@ -11,11 +11,14 @@
  *         { "<사진 키>": { "file": "<위키미디어 공용 파일 이름>", "note": "<다른 모습일 때 설명>" } }
  *         사진 키는 "<차종 id>/<세대 id>" 이고, 그 세대의 첫 모습을 가리킨다. 부분변경으로 겉모습이 달라진
  *         세대는 "<차종 id>/<세대 id>@<연식>" 을 더 적는다. 그 연식부터는 이 사진이 나온다.
- *           "bmw-5/g30":      { "file": "…" }     2017년식부터 (세대의 첫 모습)
- *           "bmw-5/g30@2021": { "file": "…" }     2021년식부터 (부분변경 뒤)
+ *           "bmw-5/g30":      { "file": "…" }                        2017년식부터 (세대의 첫 모습)
+ *           "bmw-5/g30@2021": { "file": "…", "launch": "2020-10" }   2021년식부터 (부분변경 뒤)
+ *         launch 는 부분변경 모델이 국내에 나온 해와 달이고, 키의 연식은 여기서 나온다. 1~6월에 나왔으면
+ *         그해 연식부터, 7~12월에 나왔으면 다음 해 연식부터다. 둘이 어긋나면 멈춘다. 일부러 다르게 둘 때는
+ *         launchNote 에 까닭을 적는다. 국내 출시 시점을 확인하지 못한 곳에는 launch 를 적지 않는다.
  *         어느 한쪽 모습의 사진을 구하지 못했으면 file 대신 use 에 같은 세대의 다른 키를 적어 그 사진을
  *         빌려 쓴다. 이때는 무엇이 다른지 note 를 꼭 적는다(사진 아래에 함께 표시된다).
- *           "k9/kh@2015":     { "use": "k9/kh", "note": "부분변경 전 모습" }
+ *           "k9/kh@2014":     { "use": "k9/kh", "note": "부분변경 전 모습" }
  *       scripts/car-photos/plates.json    사진에서 흐리게 할 곳 (번호판은 find-plates.py 가 찾는다)
  *         { "<사진 키>": { "file": "<파일 이름>", "boxes": [[x, y, 폭, 높이], ...], "extra": [...], "people": [...] } }
  *         값은 사진 크기에 대한 비율이다. 검출기가 놓친 번호판은 extra 에, 배경에 찍힌 사람은 people 에 손으로 적는다
@@ -100,6 +103,15 @@ function assetName(key) {
   return `${clean(modelId)}__${clean(generationId)}${fromYear ? `__${fromYear}` : ''}`;
 }
 
+/** 부분변경 모델이 국내에 나온 해와 달: '2020-10' */
+const LAUNCH_PATTERN = /^(\d{4})-(0[1-9]|1[0-2])$/;
+
+/** 그 달에 나온 모습이 처음 나오는 연식. 상반기에 나왔으면 그해, 하반기에 나왔으면 다음 해 (그해에 팔린 차가 많은 쪽) */
+function yearFromLaunch(launch) {
+  const [, year, month] = LAUNCH_PATTERN.exec(launch);
+  return Number(month) <= 6 ? Number(year) : Number(year) + 1;
+}
+
 /** 같은 세대의 사진 키인지 (연식만 다른지) */
 function sameGeneration(a, b) {
   return a.split('@')[0] === b.split('@')[0];
@@ -114,6 +126,20 @@ function checkPicks(picks) {
     if (names.has(name)) throw new Error(`파일 이름이 겹쳐요: ${key} 와 ${names.get(name)}`);
     names.set(name, key);
     if (Boolean(pick.file) === Boolean(pick.use)) throw new Error(`file 과 use 가운데 하나만 적어야 해요: ${key}`);
+    if (pick.launch !== undefined) {
+      const fromYear = KEY_PATTERN.exec(key)[3];
+      if (!fromYear) throw new Error(`launch 는 연식이 붙은 키에만 적어요: ${key}`);
+      if (!LAUNCH_PATTERN.test(pick.launch)) throw new Error(`launch 는 "2020-10" 처럼 해와 달로 적어요: ${key}`);
+      const expected = yearFromLaunch(pick.launch);
+      if (expected !== Number(fromYear) && !pick.launchNote) {
+        throw new Error(
+          `연식이 출시 시점과 맞지 않아요: ${key} (${pick.launch} 출시면 ${expected}년식부터). ` +
+            '일부러 다르게 뒀다면 launchNote 에 까닭을 적어 주세요',
+        );
+      }
+    } else if (pick.launchNote) {
+      throw new Error(`launchNote 는 launch 와 함께 적어요: ${key}`);
+    }
     if (!pick.use) continue;
     const target = picks[pick.use];
     if (!target?.file) throw new Error(`빌려 쓸 사진이 없어요: ${key} → ${pick.use}`);
