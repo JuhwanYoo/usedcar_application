@@ -15,7 +15,7 @@ import {
   REGISTRATION_EXTRA_WON,
   RULES_AS_OF,
 } from '@/data/rules';
-import { formatNumber, formatPercent, formatWonAsManwon } from '@/domain/format';
+import { formatNumber, formatPercent, formatWon, formatWonAsManwon } from '@/domain/format';
 import { spacing } from '@/theme';
 
 const percent = (ratio: number, digits = 0) => formatPercent(ratio, digits);
@@ -83,13 +83,18 @@ export default function GuideScreen() {
         <Bullet>
           전기차는 배기량과 관계없이 연 {formatWonAsManwon(CAR_TAX.flatForElectric)}(+지방교육세)이고 차령 경감이 없어요.
         </Bullet>
+        <Bullet>
+          픽업트럭은 화물차로 등록돼요. 적재량 1톤 이하 비영업용 화물차는 배기량·연료와 관계없이 연{' '}
+          {formatWon(CAR_TAX.cargoFlatWon)}이고, 지방교육세와 차령 경감이 없어요.
+        </Bullet>
         <Bullet>1월에 한꺼번에 내면 2~12월분 세액의 {percent(CAR_TAX.annualPrepayRate)}를 공제받아요.</Bullet>
         <Bullet>연식을 최초 등록 연도로 보고 계산해요. 실제 고지액은 최초 등록일에 따라 조금 다를 수 있어요.</Bullet>
       </Section>
 
       <Section title="취득세·등록 비용" tag="세법">
         <Bullet>
-          취득세는 차량 가격의 {percent(ACQUISITION_TAX.rate)}(경차 {percent(ACQUISITION_TAX.lightCarRate)})예요.
+          취득세는 차량 가격의 {percent(ACQUISITION_TAX.rate)}(경차 {percent(ACQUISITION_TAX.lightCarRate)}, 픽업트럭 같은
+          화물차 {percent(ACQUISITION_TAX.cargoRate)})예요.
         </Bullet>
         <Bullet>
           경차는 {formatWonAsManwon(ACQUISITION_TAX.lightCarReliefCapWon)}까지 감면돼요(
@@ -122,6 +127,9 @@ export default function GuideScreen() {
         <Bullet>
           보험사가 공개하는 연령별 요율표가 없어 일반적인 수준으로 잡은 값이에요. 결과는 ±
           {percent(INSURANCE_MODEL.range)} 범위로 함께 보여줘요.
+        </Bullet>
+        <Bullet>
+          픽업트럭은 화물차라 개인용이 아닌 업무용 자동차보험에 가입해요. 요율이 달라 이 추정과 차이가 더 클 수 있어요.
         </Bullet>
         <Bullet>실제 보험료는 보험다모아(e-insmarket.or.kr)에서 보험사별로 비교해 보세요.</Bullet>
       </Section>

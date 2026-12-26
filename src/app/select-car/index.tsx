@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
@@ -15,9 +15,9 @@ import {
   getModel,
   getModelsByMaker,
   MAKERS,
-  MODELS,
   SEGMENT_LABEL,
 } from '@/data/catalog';
+import { normalizeSearchText, searchModels } from '@/data/catalog/search';
 import type { CarModel, MakerId } from '@/domain/types';
 import { useAppStore } from '@/state/store';
 import { colors, fonts, radius, spacing } from '@/theme';
@@ -25,17 +25,11 @@ import { colors, fonts, radius, spacing } from '@/theme';
 const DOMESTIC_MAKERS = MAKERS.filter((maker) => maker.origin === 'domestic');
 const IMPORT_MAKERS = MAKERS.filter((maker) => maker.origin === 'import');
 
-/** 검색용으로 공백을 없애고 소문자로 맞춘다 */
-function normalize(text: string): string {
-  return text.replace(/\s+/g, '').toLowerCase();
-}
+/** 수입 제조사는 많아서 자주 찾는 곳만 먼저 보여 주고 나머지는 접어 둔다 */
+const IMPORT_MAKERS_COLLAPSED = 11;
 
-/** 차종 이름·제조사·세대 이름을 이어 붙인 검색 대상 문자열 */
-function searchText(model: CarModel): string {
-  const maker = getMaker(model.maker).name;
-  const generations = model.generations.map((generation) => generation.name).join('');
-  return normalize(`${maker}${model.name}${generations}`);
-}
+/** 검색 결과를 한 번에 보여주는 최대 개수 */
+const MAX_SEARCH_RESULTS = 40;
 
 function formatYearSpan(model: CarModel): string {
   const from = Math.min(...model.generations.map((generation) => generation.years[0]));
@@ -52,12 +46,19 @@ export default function SelectCarScreen() {
 
   const [makerId, setMakerId] = useState<MakerId>(currentMaker ?? 'hyundai');
   const [query, setQuery] = useState('');
+  const [showAllImports, setShowAllImports] = useState(false);
 
-  const keyword = normalize(query);
-  const searching = keyword.length > 0;
-  const models = searching
-    ? MODELS.filter((model) => searchText(model).includes(keyword))
-    : getModelsByMaker(makerId);
+  // 접어 둔 상태에서도 지금 고른 제조사는 보이게 한다
+  const importMakers = showAllImports
+    ? IMPORT_MAKERS
+    : IMPORT_MAKERS.filter((maker, index) => index < IMPORT_MAKERS_COLLAPSED || maker.id === makerId);
+  const hiddenImportCount = IMPORT_MAKERS.length - importMakers.length;
+
+  const searching = normalizeSearchText(query).length > 0;
+  const found = searching ? searchModels(query) : getModelsByMaker(makerId);
+  // 검색 결과가 너무 많으면 앞쪽만 보여준다
+  const models = searching ? found.slice(0, MAX_SEARCH_RESULTS) : found;
+  const hiddenCount = found.length - models.length;
 
   return (
     <Screen safeBottom testID="select-car">
@@ -66,7 +67,7 @@ export default function SelectCarScreen() {
         <TextInput
           value={query}
           onChangeText={setQuery}
-          placeholder="차 이름으로 검색 (예: 아반떼, 쏘렌토)"
+          placeholder="차 이름으로 검색 (예: 아반떼, X7, 쏘렌토)"
           placeholderTextColor={colors.textTertiary}
           style={styles.searchInput}
           returnKeyType="search"
@@ -94,7 +95,32 @@ export default function SelectCarScreen() {
               <MakerChips makers={DOMESTIC_MAKERS} selected={makerId} onSelect={setMakerId} />
             </Field>
             <Field label="수입">
-              <MakerChips makers={IMPORT_MAKERS} selected={makerId} onSelect={setMakerId} />
+              <MakerChips
+                makers={importMakers}
+                selected={makerId}
+                onSelect={setMakerId}
+                footer={
+                  <Pressable
+                    onPress={() => setShowAllImports((value) => !value)}
+                    accessibilityRole="button"
+                    accessibilityLabel={
+                      showAllImports ? '수입 제조사 목록 접기' : `수입 제조사 ${hiddenImportCount}곳 더 보기`
+                    }
+                    accessibilityState={{ expanded: showAllImports }}
+                    hitSlop={{ top: 4, bottom: 4 }}
+                    style={({ pressed }) => [styles.moreChip, pressed ? styles.moreChipPressed : null]}
+                    testID="toggle-import-makers">
+                    <AppText variant="label" weight="semibold" color="primaryInk">
+                      {showAllImports ? '접기' : `더보기 +${hiddenImportCount}`}
+                    </AppText>
+                    <Ionicons
+                      name={showAllImports ? 'chevron-up' : 'chevron-down'}
+                      size={14}
+                      color={colors.primaryInk}
+                    />
+                  </Pressable>
+                }
+              />
             </Field>
           </View>
         </Card>
@@ -107,7 +133,9 @@ export default function SelectCarScreen() {
           description="다른 이름으로 검색하거나 제조사에서 골라 보세요. 아직 등록되지 않은 차종일 수 있어요."
         />
       ) : (
-        <Card flush title={searching ? `검색 결과 ${models.length}개` : `${getMaker(makerId).name} 차종`}>
+        <Card
+          flush
+          title={searching ? `검색 결과 ${found.length}개` : `${getMaker(makerId).name} 차종 ${found.length}개`}>
           {models.map((model, index) => (
             <Pressable
               key={model.id}
@@ -136,6 +164,11 @@ export default function SelectCarScreen() {
               <Ionicons name="chevron-forward" size={18} color={colors.textTertiary} />
             </Pressable>
           ))}
+          {hiddenCount > 0 ? (
+            <AppText variant="caption" color="textTertiary" style={styles.moreNote}>
+              {hiddenCount}개가 더 있어요. 이름을 더 자세히 입력해 보세요.
+            </AppText>
+          ) : null}
         </Card>
       )}
     </Screen>
@@ -146,10 +179,13 @@ function MakerChips({
   makers,
   selected,
   onSelect,
+  footer,
 }: {
   makers: typeof MAKERS;
   selected: MakerId;
   onSelect: (id: MakerId) => void;
+  /** 칩 뒤에 이어 붙일 것 (예: 더보기 버튼) */
+  footer?: ReactNode;
 }) {
   return (
     <View style={styles.chipWrap} accessibilityRole="radiogroup">
@@ -163,6 +199,7 @@ function MakerChips({
           testID={`maker-${maker.id}`}
         />
       ))}
+      {footer}
     </View>
   );
 }
@@ -195,6 +232,17 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: spacing.sm,
   },
+  moreChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 2,
+    minHeight: 36,
+    paddingHorizontal: spacing.sm,
+    borderRadius: radius.pill,
+  },
+  moreChipPressed: {
+    opacity: 0.6,
+  },
   modelRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -213,5 +261,11 @@ const styles = StyleSheet.create({
   modelText: {
     flex: 1,
     gap: 2,
+  },
+  moreNote: {
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.md,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.border,
   },
 });

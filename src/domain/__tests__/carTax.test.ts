@@ -98,6 +98,45 @@ describe('자동차세', () => {
     });
   });
 
+  describe('화물차(픽업트럭)', () => {
+    it('배기량·연료·차령과 무관하게 연 28,500원이고 지방교육세가 없다', () => {
+      const diesel = calcCarTax({ cc: 2157, fuel: 'diesel', taxClass: 'cargo', modelYear: 2018, taxYear: 2026 });
+      const gasoline = calcCarTax({ cc: 3604, fuel: 'gasoline', taxClass: 'cargo', modelYear: 2026, taxYear: 2026 });
+      const electric = calcCarTax({ cc: 0, fuel: 'ev', taxClass: 'cargo', modelYear: 2025, taxYear: 2026 });
+      for (const result of [diesel, gasoline, electric]) {
+        expect(result.carTaxWon).toBe(28_500);
+        expect(result.educationTaxWon).toBe(0);
+        expect(result.totalWon).toBe(28_500);
+        expect(result.reductionRates).toEqual([0, 0]);
+        expect(result.isFlat).toBe(true);
+        expect(result.basis).toBe('cargo');
+      }
+    });
+
+    it('같은 엔진의 승용차보다 훨씬 적다', () => {
+      const pickup = calcCarTax({ cc: 2157, fuel: 'diesel', taxClass: 'cargo', modelYear: 2026, taxYear: 2026 });
+      const suv = calcCarTax({ cc: 2157, fuel: 'diesel', modelYear: 2026, taxYear: 2026 });
+      // 승용: 2,157cc × 200원 = 431,400원 + 교육세 30%
+      expect(suv.totalWon).toBe(560_820);
+      expect(suv.basis).toBe('displacement');
+      expect(pickup.totalWon).toBeLessThan(suv.totalWon / 10);
+    });
+
+    it('연납 공제는 화물차 세액에 그대로 적용한다', () => {
+      const result = calcCarTax({ cc: 2157, fuel: 'diesel', taxClass: 'cargo', modelYear: 2026, taxYear: 2026 });
+      // 28,500 × 334/365 × 5% = 1,303.9 → 1,300
+      expect(result.prepayDiscountWon).toBe(1_300);
+      expect(result.totalWithPrepayWon).toBe(27_200);
+    });
+
+    it('승용으로 명시하거나 분류가 없으면 승용차 기준', () => {
+      const passenger = calcCarTax({ cc: 1999, fuel: 'gasoline', taxClass: 'passenger', modelYear: 2026, taxYear: 2026 });
+      const unspecified = calcCarTax({ cc: 1999, fuel: 'gasoline', modelYear: 2026, taxYear: 2026 });
+      expect(passenger).toEqual(unspecified);
+      expect(calcCarTax({ cc: 0, fuel: 'ev', modelYear: 2026, taxYear: 2026 }).basis).toBe('electric');
+    });
+  });
+
   describe('1월 연납 공제', () => {
     it('공제율 5%, 실질 약 4.58% (평년)', () => {
       const result = calcCarTax({ cc: 1999, fuel: 'gasoline', modelYear: 2027, taxYear: 2027 });

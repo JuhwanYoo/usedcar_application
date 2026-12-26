@@ -35,6 +35,11 @@ export const CAR_TAX = {
   ],
   /** 전기·수소차 등 "그 밖의 승용자동차" 연 세액(원) */
   flatForElectric: 100_000,
+  /**
+   * 비영업용 화물자동차(적재정량 1,000kg 이하) 연 세액(원). 지방세법 제127조 제1항 제3호.
+   * 픽업트럭이 여기에 해당한다. 지방교육세와 차령 경감은 승용차에만 적용되므로 붙지 않는다.
+   */
+  cargoFlatWon: 28_500,
   /** 지방교육세: 자동차세의 30% */
   educationTaxRate: 0.3,
   /** 차령 경감: 3년차부터 매년 5%, 최대 50%(12년차 이상) */
@@ -56,6 +61,8 @@ export const ACQUISITION_TAX = {
   rate: 0.07,
   /** 경차 세율 */
   lightCarRate: 0.04,
+  /** 비영업용 화물차(픽업트럭 등) 세율 */
+  cargoRate: 0.05,
   /** 경차 감면 한도(원). 2027-12-31 까지 */
   lightCarReliefCapWon: 750_000,
   lightCarReliefUntilYear: 2027,
@@ -132,6 +139,8 @@ export const PRICE_MODEL = {
     hatchback: 1,
     suv: 0.9,
     mpv: 0.9,
+    coupe: 1,
+    pickup: 0.9,
   } as Record<BodyType, number>,
   fuelFactor: {
     gasoline: 1,

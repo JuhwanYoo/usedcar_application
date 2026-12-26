@@ -10,6 +10,9 @@ export const KIA: CarModel[] = [
     segment: 'light',
     body: 'hatchback',
     generations: [
+      gen('sa', '뉴 모닝 (SA)', 2008, 2011, [
+        v('g10', '1.0 가솔린', 'gasoline', 999, 15.0, 716, 1100),
+      ]),
       gen('ta', '올 뉴 모닝 (TA)', 2011, 2017, [
         v('g10', '1.0 가솔린', 'gasoline', 998, 15.2, 915, 1400),
       ]),
@@ -51,6 +54,39 @@ export const KIA: CarModel[] = [
     generations: [gen('tam-ev', '레이 EV', 2023, null, [v('ev', '전기', 'ev', 0, 5.1, 2775, 2955)])],
   },
   {
+    id: 'pride',
+    maker: 'kia',
+    name: '프라이드',
+    segment: 'small',
+    body: 'sedan',
+    resale: 1.1,
+    generations: [
+      gen('jb', '뉴 프라이드 (JB)', 2005, 2011, [
+        v('g14', '1.4 가솔린', 'gasoline', 1399, 13.1, 880, 1250),
+        v('g16', '1.6 가솔린', 'gasoline', 1599, 12.9, 1100, 1380),
+        v('d15', '1.5 디젤', 'diesel', 1493, 16.9, 1210, 1540),
+      ]),
+      gen('ub', '올 뉴 프라이드 (UB)', 2011, 2017, [
+        v('g14', '1.4 가솔린', 'gasoline', 1396, 13.3, 1250, 1640),
+        v('g16', '1.6 가솔린', 'gasoline', 1591, 13.7, 1540, 1760),
+        v('d14', '1.4 디젤', 'diesel', 1396, 16.4, 1620, 1890, [2012, 2017]),
+      ]),
+    ],
+  },
+  {
+    id: 'forte',
+    maker: 'kia',
+    name: '포르테',
+    segment: 'compact',
+    body: 'sedan',
+    resale: 1.1,
+    generations: [
+      gen('td', '포르테 (TD)', 2008, 2013, [
+        v('g16', '1.6 가솔린', 'gasoline', 1591, 13.5, 1193, 1845),
+      ]),
+    ],
+  },
+  {
     id: 'k3',
     maker: 'kia',
     name: 'K3',
@@ -68,6 +104,38 @@ export const KIA: CarModel[] = [
       gen('bd-fl', '더 뉴 K3', 2021, 2024, [
         v('g16', '1.6 가솔린', 'gasoline', 1598, 15.2, 1738, 2582),
       ]),
+    ],
+  },
+  {
+    id: 'soul',
+    maker: 'kia',
+    name: '쏘울',
+    segment: 'small',
+    body: 'hatchback',
+    resale: 1.1,
+    generations: [
+      gen('am', '쏘울 (AM)', 2008, 2013, [
+        v('g16', '1.6 가솔린', 'gasoline', 1591, 12.9, 1400, 2030),
+        v('d16', '1.6 디젤', 'diesel', 1582, 15.8, 1700, 2190),
+      ]),
+      gen('ps', '올 뉴 쏘울 (PS)', 2013, 2018, [
+        v('g16', '1.6 가솔린', 'gasoline', 1591, 11.6, 1595, 2105),
+        v('d16', '1.6 디젤', 'diesel', 1582, 14.1, 1980, 2315),
+      ]),
+      gen('sk3', '쏘울 부스터 (SK3)', 2019, 2021, [
+        v('g16t', '1.6 터보 가솔린', 'gasoline', 1591, 12.2, 1914, 2346),
+      ]),
+    ],
+  },
+  {
+    id: 'soul-ev',
+    maker: 'kia',
+    name: '쏘울 EV',
+    segment: 'small',
+    body: 'hatchback',
+    generations: [
+      gen('ps-ev', '쏘울 EV (PS)', 2014, 2018, [v('ev', '전기', 'ev', 0, 5.0, 4250, 4280)]),
+      gen('sk3-ev', '쏘울 부스터 EV', 2019, 2021, [v('ev', '전기', 'ev', 0, 5.4, 4187, 4834)]),
     ],
   },
   {
@@ -99,6 +167,22 @@ export const KIA: CarModel[] = [
         v('g16t', '1.6 터보 가솔린', 'gasoline', 1598, 13.7, 2868, 3526),
         v('h20', '2.0 하이브리드', 'hybrid', 1999, 19.8, 3326, 3954),
         v('l20', '2.0 LPi', 'lpg', 1999, 9.8, 2853, 3462),
+      ]),
+    ],
+  },
+  {
+    id: 'stinger',
+    maker: 'kia',
+    name: '스팅어',
+    segment: 'midsize',
+    body: 'sedan',
+    resale: 0.85,
+    generations: [
+      gen('ck', '스팅어 (CK)', 2017, 2023, [
+        v('g20t', '2.0 터보 가솔린', 'gasoline', 1998, 10.4, 3500, 3868, [2017, 2020]),
+        v('d22', '2.2 디젤', 'diesel', 2199, 14.5, 3720, 4130, [2017, 2020]),
+        v('g25t', '2.5 터보 가솔린', 'gasoline', 2497, 11.2, 3853, 4275, [2020, 2023]),
+        v('g33t', '3.3 터보 가솔린', 'gasoline', 3342, 8.8, 4460, 5216),
       ]),
     ],
   },
@@ -164,6 +248,20 @@ export const KIA: CarModel[] = [
     ],
   },
   {
+    id: 'stonic',
+    maker: 'kia',
+    name: '스토닉',
+    segment: 'small',
+    body: 'suv',
+    generations: [
+      gen('yb', '스토닉', 2017, 2020, [
+        v('g14', '1.4 가솔린', 'gasoline', 1368, 12.8, 1625, 2025),
+        v('g10t', '1.0 터보 가솔린', 'gasoline', 998, 13.5, 1914, 2135, [2018, 2020]),
+        v('d16', '1.6 디젤', 'diesel', 1582, 16.7, 1895, 2265, [2017, 2019]),
+      ]),
+    ],
+  },
+  {
     id: 'niro',
     maker: 'kia',
     name: '니로',
@@ -174,8 +272,11 @@ export const KIA: CarModel[] = [
       gen('de', '니로 (DE)', 2016, 2022, [
         v('h16', '1.6 하이브리드', 'hybrid', 1580, 19.5, 2355, 3017),
       ]),
-      gen('sg2', '디 올 뉴 니로 (SG2)', 2022, null, [
+      gen('sg2', '디 올 뉴 니로 (SG2)', 2022, 2026, [
         v('h16', '1.6 하이브리드', 'hybrid', 1580, 20.8, 2660, 3497),
+      ]),
+      gen('sg2-fl', '더 뉴 니로', 2026, null, [
+        v('h16', '1.6 하이브리드', 'hybrid', 1580, 20.2, 2885, 3464),
       ]),
     ],
   },
@@ -187,7 +288,7 @@ export const KIA: CarModel[] = [
     body: 'suv',
     generations: [
       gen('de-ev', '니로 EV (DE)', 2018, 2022, [v('ev', '전기', 'ev', 0, 5.3, 4780, 4980)]),
-      gen('sg2-ev', '니로 EV (SG2)', 2022, null, [v('ev', '전기', 'ev', 0, 5.3, 4640, 5133)]),
+      gen('sg2-ev', '니로 EV (SG2)', 2022, 2025, [v('ev', '전기', 'ev', 0, 5.3, 4640, 5133)]),
     ],
   },
   {
@@ -202,9 +303,13 @@ export const KIA: CarModel[] = [
         v('g16t', '1.6 터보 가솔린', 'gasoline', 1591, 12.7, 1929, 2637),
         v('d16', '1.6 디젤', 'diesel', 1598, 17.6, 2120, 2636),
       ]),
-      gen('sp2-fl', '더 뉴 셀토스', 2022, null, [
+      gen('sp2-fl', '더 뉴 셀토스', 2022, 2025, [
         v('g20', '2.0 가솔린', 'gasoline', 1999, 12.9, 2062, 2700),
         v('g16t', '1.6 터보 가솔린', 'gasoline', 1598, 12.8, 2160, 2900),
+      ]),
+      gen('sp3', '디 올 뉴 셀토스 (2세대)', 2026, null, [
+        v('g16t', '1.6 터보 가솔린', 'gasoline', 1598, 12.5, 2477, 3217),
+        v('h16', '1.6 하이브리드', 'hybrid', 1580, 19.5, 2898, 3584),
       ]),
     ],
   },
@@ -216,6 +321,10 @@ export const KIA: CarModel[] = [
     body: 'suv',
     resale: 0.78,
     generations: [
+      gen('km', '뉴 스포티지 (KM)', 2005, 2010, [
+        v('d20', '2.0 디젤', 'diesel', 1991, 12.8, 1830, 2500),
+        v('g20', '2.0 가솔린', 'gasoline', 1975, 10.4, 1600, 2100),
+      ]),
       gen('sl', '스포티지 R (SL)', 2010, 2015, [
         v('d20', '2.0 디젤', 'diesel', 1995, 13.8, 2205, 2965),
       ]),
@@ -275,29 +384,6 @@ export const KIA: CarModel[] = [
     ],
   },
   {
-    id: 'carnival',
-    maker: 'kia',
-    name: '카니발',
-    segment: 'large',
-    body: 'mpv',
-    resale: 0.7,
-    generations: [
-      gen('yp', '올 뉴 카니발 (YP)', 2014, 2020, [
-        v('d22', '2.2 디젤 9인승', 'diesel', 2199, 11.5, 3020, 3920),
-        v('g33', '3.3 가솔린 9인승', 'gasoline', 3342, 8.3, 3540, 3700),
-      ]),
-      gen('ka4', '카니발 4세대 (KA4)', 2020, 2023, [
-        v('d22', '2.2 디젤 9인승', 'diesel', 2151, 13.1, 3280, 4354),
-        v('g35', '3.5 가솔린 9인승', 'gasoline', 3470, 9.1, 3160, 4236),
-      ]),
-      gen('ka4-fl', '더 뉴 카니발', 2023, null, [
-        v('g35', '3.5 가솔린 9인승', 'gasoline', 3470, 9.0, 3470, 4525),
-        v('d22', '2.2 디젤 9인승', 'diesel', 2151, 13.1, 3665, 4720),
-        v('h16t', '1.6 터보 하이브리드 9인승', 'hybrid', 1598, 14.0, 3925, 4980),
-      ]),
-    ],
-  },
-  {
     id: 'mohave',
     maker: 'kia',
     name: '모하비',
@@ -314,15 +400,46 @@ export const KIA: CarModel[] = [
     ],
   },
   {
-    id: 'ev6',
+    id: 'carens',
     maker: 'kia',
-    name: 'EV6',
-    segment: 'midsize',
-    body: 'suv',
+    name: '카렌스',
+    segment: 'compact',
+    body: 'mpv',
+    resale: 1.05,
     generations: [
-      gen('cv', 'EV6 (CV)', 2021, null, [
-        v('std', '스탠다드', 'ev', 0, 5.0, 4730, 5155),
-        v('lr', '롱레인지', 'ev', 0, 5.2, 5120, 6315),
+      gen('un', '뉴 카렌스 (UN)', 2006, 2013, [
+        v('l20', '2.0 LPI', 'lpg', 1998, 8.6, 1480, 2130),
+        v('g20', '2.0 가솔린', 'gasoline', 1998, 10.6, 1500, 2100),
+      ]),
+      gen('rp', '올 뉴 카렌스 (RP)', 2013, 2018, [
+        v('l20', '2.0 LPI', 'lpg', 1999, 9.0, 1800, 2595),
+        v('d17', '1.7 디젤', 'diesel', 1685, 13.2, 2085, 2715),
+      ]),
+    ],
+  },
+  {
+    id: 'carnival',
+    maker: 'kia',
+    name: '카니발',
+    segment: 'large',
+    body: 'mpv',
+    resale: 0.7,
+    generations: [
+      gen('vq', '카니발 R (VQ)', 2010, 2014, [
+        v('d22', '2.2 디젤 9인승', 'diesel', 2199, 12.8, 2700, 3560),
+      ]),
+      gen('yp', '올 뉴 카니발 (YP)', 2014, 2020, [
+        v('d22', '2.2 디젤 9인승', 'diesel', 2199, 11.5, 3020, 3920),
+        v('g33', '3.3 가솔린 9인승', 'gasoline', 3342, 8.3, 3540, 3700),
+      ]),
+      gen('ka4', '카니발 4세대 (KA4)', 2020, 2023, [
+        v('d22', '2.2 디젤 9인승', 'diesel', 2151, 13.1, 3280, 4354),
+        v('g35', '3.5 가솔린 9인승', 'gasoline', 3470, 9.1, 3160, 4236),
+      ]),
+      gen('ka4-fl', '더 뉴 카니발', 2023, null, [
+        v('g35', '3.5 가솔린 9인승', 'gasoline', 3470, 9.0, 3470, 4525),
+        v('d22', '2.2 디젤 9인승', 'diesel', 2151, 13.1, 3665, 4720),
+        v('h16t', '1.6 터보 하이브리드 9인승', 'hybrid', 1598, 14.0, 3925, 4980),
       ]),
     ],
   },
@@ -337,6 +454,73 @@ export const KIA: CarModel[] = [
       gen('sv1', 'EV3 (SV1)', 2024, null, [
         v('std', '스탠다드', 'ev', 0, 5.2, 3995, 4430),
         v('lr', '롱레인지', 'ev', 0, 5.1, 4415, 4850),
+      ]),
+    ],
+  },
+  {
+    id: 'ev4',
+    maker: 'kia',
+    name: 'EV4',
+    segment: 'compact',
+    body: 'sedan',
+    resale: 0.95,
+    generations: [
+      gen('ct', 'EV4 (CT)', 2025, null, [
+        v('std', '스탠다드', 'ev', 0, 5.8, 4192, 4851),
+        v('lr', '롱레인지', 'ev', 0, 5.8, 4629, 5293),
+      ]),
+    ],
+  },
+  {
+    id: 'ev5',
+    maker: 'kia',
+    name: 'EV5',
+    segment: 'compact',
+    body: 'suv',
+    resale: 0.95,
+    generations: [
+      gen('ov', 'EV5 (OV)', 2025, null, [v('lr', '롱레인지 2WD', 'ev', 0, 5.0, 4855, 5340)]),
+    ],
+  },
+  {
+    id: 'ev6',
+    maker: 'kia',
+    name: 'EV6',
+    segment: 'midsize',
+    body: 'suv',
+    generations: [
+      gen('cv', 'EV6 (CV)', 2021, null, [
+        v('std', '스탠다드', 'ev', 0, 5.0, 4730, 5155),
+        v('lr', '롱레인지', 'ev', 0, 5.2, 5120, 6315),
+        v('gt', 'GT', 'ev', 0, 3.9, 7200, 7220, [2022, null]),
+      ]),
+    ],
+  },
+  {
+    id: 'ev9',
+    maker: 'kia',
+    name: 'EV9',
+    segment: 'large',
+    body: 'suv',
+    generations: [
+      gen('mv', 'EV9 (MV)', 2023, null, [
+        v('std', '스탠다드 2WD', 'ev', 0, 4.2, 6197, 6891, [2025, null]),
+        v('lr2wd', '롱레인지 2WD', 'ev', 0, 4.2, 6857, 7816),
+        v('lr4wd', '롱레인지 4WD', 'ev', 0, 3.9, 7205, 8826),
+      ]),
+    ],
+  },
+  {
+    id: 'tasman',
+    maker: 'kia',
+    name: '타스만',
+    segment: 'midsize',
+    body: 'pickup',
+    taxClass: 'cargo',
+    resale: 0.85,
+    generations: [
+      gen('tk', '타스만 (TK)', 2025, null, [
+        v('g25t', '2.5 터보 가솔린', 'gasoline', 2497, 8.1, 3750, 5240),
       ]),
     ],
   },

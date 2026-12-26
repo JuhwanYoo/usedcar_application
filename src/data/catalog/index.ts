@@ -4,6 +4,10 @@
  * 주의: 신차 가격·연비는 출시 당시 공개 가격표를 바탕으로 한 근사값이다(트림·옵션·연식변경에 따라 다르다).
  * 출시 전에는 제조사 가격표나 제휴 데이터로 검증·교체해야 한다.
  * 배기량은 자동차세 계산에 그대로 쓰이므로 엔진 형식 기준의 실제 값을 넣는다.
+ *
+ * 넣지 않은 것: 상용차(1톤 트럭·승합), 수소차, 플러그인 하이브리드, 초고가 스포츠카·럭셔리 브랜드,
+ * 고성능 한정 모델 대부분. 마일드 하이브리드는 가솔린·디젤로 분류한다.
+ * 픽업트럭은 화물차로 등록되므로 taxClass: 'cargo' 로 적는다(자동차세·취득세가 다르다).
  */
 
 import type {
@@ -19,10 +23,24 @@ import type {
   Variant,
 } from '@/domain/types';
 
-import { CHEVROLET, GENESIS, KGM, RENAULT } from './domestic-others';
+import { CADILLAC, FORD, JEEP, LINCOLN } from './american';
+import { AUDI } from './audi';
+import { BENZ } from './benz';
+import { BMW, MINI } from './bmw';
+import { CHEVROLET } from './chevrolet';
+import { GENESIS } from './genesis';
+import { HONDA, INFINITI, NISSAN } from './honda-nissan';
 import { HYUNDAI } from './hyundai';
-import { AUDI, BENZ, BMW, JAPAN_AND_OTHERS, TESLA, VOLKSWAGEN } from './imports';
+import { KGM } from './kgm';
 import { KIA } from './kia';
+import { JAGUAR, LANDROVER } from './landrover-jaguar';
+import { LEXUS, TOYOTA } from './lexus-toyota';
+import { BYD, MASERATI, PEUGEOT } from './others';
+import { PORSCHE } from './porsche';
+import { RENAULT } from './renault';
+import { TESLA } from './tesla';
+import { VOLKSWAGEN } from './volkswagen';
+import { POLESTAR, VOLVO } from './volvo';
 
 /** 카탈로그가 반영한 가장 최신 연식 */
 export const CATALOG_LATEST_YEAR = 2026;
@@ -30,23 +48,70 @@ export const CATALOG_LATEST_YEAR = 2026;
 /** 카탈로그 확인 시점 */
 export const CATALOG_AS_OF = '2026년 12월';
 
+/**
+ * 제조사 목록. 화면에는 이 순서대로 나온다(국산 → 수입, 수입은 국내에서 많이 팔린 순).
+ * keywords 는 검색할 때 함께 찾는 다른 이름이다.
+ */
 export const MAKERS: Maker[] = [
-  { id: 'hyundai', name: '현대', origin: 'domestic' },
-  { id: 'kia', name: '기아', origin: 'domestic' },
-  { id: 'genesis', name: '제네시스', origin: 'domestic' },
-  { id: 'kgm', name: 'KG모빌리티', origin: 'domestic' },
-  { id: 'renault', name: '르노코리아', origin: 'domestic' },
-  { id: 'chevrolet', name: '쉐보레', origin: 'domestic' },
-  { id: 'bmw', name: 'BMW', origin: 'import' },
-  { id: 'benz', name: '벤츠', origin: 'import' },
-  { id: 'audi', name: '아우디', origin: 'import' },
-  { id: 'volkswagen', name: '폭스바겐', origin: 'import' },
-  { id: 'tesla', name: '테슬라', origin: 'import' },
-  { id: 'lexus', name: '렉서스', origin: 'import' },
-  { id: 'toyota', name: '토요타', origin: 'import' },
-  { id: 'honda', name: '혼다', origin: 'import' },
-  { id: 'mini', name: '미니', origin: 'import' },
-  { id: 'volvo', name: '볼보', origin: 'import' },
+  { id: 'hyundai', name: '현대', origin: 'domestic', keywords: ['현대자동차', 'hyundai'] },
+  { id: 'kia', name: '기아', origin: 'domestic', keywords: ['기아자동차', 'kia'] },
+  { id: 'genesis', name: '제네시스', origin: 'domestic', keywords: ['genesis'] },
+  {
+    id: 'kgm',
+    name: 'KG모빌리티',
+    origin: 'domestic',
+    keywords: ['쌍용', '쌍용자동차', 'KGM', '케이지모빌리티', 'ssangyong'],
+  },
+  {
+    id: 'renault',
+    name: '르노코리아',
+    origin: 'domestic',
+    keywords: ['르노삼성', '삼성', 'renault'],
+  },
+  {
+    id: 'chevrolet',
+    name: '쉐보레',
+    origin: 'domestic',
+    keywords: ['한국GM', 'GM대우', '대우', '지엠', '시보레', 'chevrolet'],
+  },
+  { id: 'bmw', name: 'BMW', origin: 'import', keywords: ['비엠더블유', '비엠'] },
+  {
+    id: 'benz',
+    name: '벤츠',
+    origin: 'import',
+    keywords: ['메르세데스', '메르세데스벤츠', 'mercedes', 'benz'],
+  },
+  { id: 'audi', name: '아우디', origin: 'import', keywords: ['audi'] },
+  {
+    id: 'volkswagen',
+    name: '폭스바겐',
+    origin: 'import',
+    keywords: ['폴크스바겐', 'VW', 'volkswagen'],
+  },
+  { id: 'tesla', name: '테슬라', origin: 'import', keywords: ['tesla'] },
+  { id: 'volvo', name: '볼보', origin: 'import', keywords: ['volvo'] },
+  { id: 'mini', name: '미니', origin: 'import', keywords: ['mini'] },
+  { id: 'porsche', name: '포르쉐', origin: 'import', keywords: ['포르셰', 'porsche'] },
+  { id: 'lexus', name: '렉서스', origin: 'import', keywords: ['lexus'] },
+  { id: 'toyota', name: '토요타', origin: 'import', keywords: ['도요타', 'toyota'] },
+  { id: 'honda', name: '혼다', origin: 'import', keywords: ['honda'] },
+  {
+    id: 'landrover',
+    name: '랜드로버',
+    origin: 'import',
+    keywords: ['레인지로버', 'landrover', 'rangerover'],
+  },
+  { id: 'jeep', name: '지프', origin: 'import', keywords: ['짚', 'jeep'] },
+  { id: 'ford', name: '포드', origin: 'import', keywords: ['ford'] },
+  { id: 'lincoln', name: '링컨', origin: 'import', keywords: ['lincoln'] },
+  { id: 'cadillac', name: '캐딜락', origin: 'import', keywords: ['cadillac'] },
+  { id: 'peugeot', name: '푸조', origin: 'import', keywords: ['peugeot'] },
+  { id: 'byd', name: 'BYD', origin: 'import', keywords: ['비야디'] },
+  { id: 'polestar', name: '폴스타', origin: 'import', keywords: ['polestar'] },
+  { id: 'jaguar', name: '재규어', origin: 'import', keywords: ['jaguar'] },
+  { id: 'maserati', name: '마세라티', origin: 'import', keywords: ['maserati'] },
+  { id: 'nissan', name: '닛산', origin: 'import', keywords: ['nissan'] },
+  { id: 'infiniti', name: '인피니티', origin: 'import', keywords: ['infiniti'] },
 ];
 
 export const MODELS: CarModel[] = [
@@ -61,7 +126,24 @@ export const MODELS: CarModel[] = [
   ...AUDI,
   ...VOLKSWAGEN,
   ...TESLA,
-  ...JAPAN_AND_OTHERS,
+  ...VOLVO,
+  ...MINI,
+  ...PORSCHE,
+  ...LEXUS,
+  ...TOYOTA,
+  ...HONDA,
+  ...LANDROVER,
+  ...JEEP,
+  ...FORD,
+  ...LINCOLN,
+  ...CADILLAC,
+  ...PEUGEOT,
+  ...BYD,
+  ...POLESTAR,
+  ...JAGUAR,
+  ...MASERATI,
+  ...NISSAN,
+  ...INFINITI,
 ];
 
 const MAKER_BY_ID = new Map<MakerId, Maker>(MAKERS.map((m) => [m.id, m]));
@@ -91,7 +173,12 @@ export const BODY_LABEL: Record<BodyType, string> = {
   hatchback: '해치백',
   suv: 'SUV',
   mpv: 'RV',
+  coupe: '쿠페',
+  pickup: '픽업',
 };
+
+/** 차체 형태 순서. 필터 칩에 이 순서대로 나온다 */
+export const BODY_ORDER: BodyType[] = ['sedan', 'hatchback', 'suv', 'mpv', 'coupe', 'pickup'];
 
 export const FUEL_LABEL: Record<FuelType, string> = {
   gasoline: '가솔린',

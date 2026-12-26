@@ -1,4 +1,4 @@
-import { getMaker, SEGMENT_ORDER } from '@/data/catalog';
+import { getMaker, getVariantYearRange, MODELS, SEGMENT_ORDER } from '@/data/catalog';
 
 import {
   buildSegmentLadder,
@@ -17,7 +17,50 @@ import {
   formatWonAsManwon,
 } from '../format';
 
+import { estimatePrice, getDefaultMileageKm } from '../price';
+import type { CarSelection, TrimGrade } from '../types';
+
 const NOW = new Date(2026, 11, 26);
+
+/**
+ * 지름길 없이 모든 연식·트림을 훑어서, 구성별로 "예산 안에서 가장 최신 연식 · 가장 높은 트림"을 찾는다.
+ * findBudgetCandidates 의 조기 탈락 처리가 결과를 바꾸지 않는지 견주는 기준이다.
+ */
+function bruteForceKeys(budget: number): Set<string> {
+  const grades: TrimGrade[] = ['high', 'mid', 'low'];
+  const keys = new Set<string>();
+  for (const model of MODELS) {
+    const maker = getMaker(model.maker);
+    for (const generation of model.generations) {
+      for (const variant of generation.variants) {
+        const [fromYear, toYear] = getVariantYearRange(generation, variant);
+        let foundKey: string | null = null;
+        let foundPrice = 0;
+        for (let year = toYear; year >= fromYear && foundKey === null; year -= 1) {
+          for (const grade of grades) {
+            const selection: CarSelection = {
+              modelId: model.id,
+              generationId: generation.id,
+              variantId: variant.id,
+              year,
+              grade,
+              mileageKm: getDefaultMileageKm(year, NOW),
+              accident: 'none',
+            };
+            const price = estimatePrice({ maker, model, generation, variant, selection }, NOW);
+            if (price.estimateManwon <= budget) {
+              foundKey = makeSelectionKey(selection);
+              foundPrice = price.estimateManwon;
+              break;
+            }
+          }
+        }
+        if (foundKey !== null && foundPrice >= budget * DEFAULT_LOWER_RATIO) keys.add(foundKey);
+      }
+    }
+  }
+  return keys;
+}
 
 describe('예산별 차량 찾기', () => {
   const BUDGET = 2000;
@@ -25,6 +68,36 @@ describe('예산별 차량 찾기', () => {
 
   it('결과가 충분히 나온다', () => {
     expect(candidates.length).toBeGreaterThan(15);
+  });
+
+  it.each([300, 1000, 2500, 6000, 15000])('예산 %i만원: 모든 연식을 훑은 결과와 같다', (budget) => {
+    const expected = bruteForceKeys(budget);
+    const found = findBudgetCandidates(budget, EMPTY_BUDGET_FILTERS, NOW);
+    // 차종당 하나만 고르므로, 고른 후보는 모두 전수 조사 결과 안에 있어야 한다
+    for (const candidate of found) {
+      expect(expected.has(candidate.key)).toBe(true);
+    }
+    // 전수 조사에서 후보가 나온 차종은 빠짐없이 결과에 있어야 한다
+    const expectedModels = new Set([...expected].map((key) => key.split(':')[0]));
+    expect(new Set(found.map((candidate) => candidate.car.model.id))).toEqual(expectedModels);
+  });
+
+  it('비싼 차도 예산이 맞으면 나온다 — 8,000만원이면 2022년식 BMW X7', () => {
+    const found = findBudgetCandidates(8000, EMPTY_BUDGET_FILTERS, NOW);
+    const x7 = found.find((candidate) => candidate.car.model.id === 'bmw-x7');
+    expect(x7).toBeDefined();
+    expect(x7?.car.generation.id).toBe('g07');
+    expect(x7?.car.selection.year).toBeGreaterThanOrEqual(2021);
+  });
+
+  it('차체 필터에 쿠페·픽업을 쓸 수 있다', () => {
+    const pickups = findBudgetCandidates(3000, { ...EMPTY_BUDGET_FILTERS, bodies: ['pickup'] }, NOW);
+    expect(pickups.length).toBeGreaterThan(2);
+    for (const candidate of pickups) expect(candidate.car.model.body).toBe('pickup');
+
+    const coupes = findBudgetCandidates(5000, { ...EMPTY_BUDGET_FILTERS, bodies: ['coupe'] }, NOW);
+    expect(coupes.length).toBeGreaterThan(2);
+    for (const candidate of coupes) expect(candidate.car.model.body).toBe('coupe');
   });
 
   it('모든 후보가 예산 이하이고 하한(예산의 75%) 이상이다', () => {

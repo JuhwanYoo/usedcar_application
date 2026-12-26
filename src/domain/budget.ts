@@ -112,22 +112,30 @@ export function findBudgetCandidates(
         if (filters.fuels.length > 0 && !filters.fuels.includes(variant.fuel)) continue;
         const [fromYear, toYear] = getVariantYearRange(generation, variant);
 
+        const candidateOf = (year: number, grade: TrimGrade): BudgetCandidate => {
+          const selection: CarSelection = {
+            modelId: model.id,
+            generationId: generation.id,
+            variantId: variant.id,
+            year,
+            grade,
+            mileageKm: getDefaultMileageKm(year, now),
+            accident: 'none',
+          };
+          const car: ResolvedCar = { maker, model, generation, variant, selection };
+          return { key: makeSelectionKey(selection), car, price: estimatePrice(car, now) };
+        };
+
+        // 가장 싼 조합(가장 오래된 연식 · 기본 트림)도 예산을 넘으면 더 볼 필요가 없다.
+        // 차종이 많아져서, 예산이 낮을 때 비싼 차의 모든 연식을 훑지 않도록 먼저 걸러낸다.
+        if (candidateOf(fromYear, 'low').price.estimateManwon > budgetManwon) continue;
+
         let found: BudgetCandidate | null = null;
         for (let year = toYear; year >= fromYear && !found; year -= 1) {
           for (const grade of GRADES_HIGH_TO_LOW) {
-            const selection: CarSelection = {
-              modelId: model.id,
-              generationId: generation.id,
-              variantId: variant.id,
-              year,
-              grade,
-              mileageKm: getDefaultMileageKm(year, now),
-              accident: 'none',
-            };
-            const car: ResolvedCar = { maker, model, generation, variant, selection };
-            const price = estimatePrice(car, now);
-            if (price.estimateManwon <= budgetManwon) {
-              found = { key: makeSelectionKey(selection), car, price };
+            const candidate = candidateOf(year, grade);
+            if (candidate.price.estimateManwon <= budgetManwon) {
+              found = candidate;
               break;
             }
           }

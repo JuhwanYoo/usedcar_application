@@ -128,6 +128,8 @@ function CostResult({ car }: { car: ResolvedCar }) {
   const fuelUnit = isEv ? 'kWh' : 'L';
   const segments = getCostSegments(cost, fuelCostLabel);
   const { insurance, carTax, fuel, acquisition } = cost;
+  // 픽업트럭은 화물차로 등록돼 세금·보험 체계가 다르다
+  const isCargo = carTax.basis === 'cargo';
   const ageReductionWon = carTax.baseTaxWon - carTax.carTaxWon;
   const priceWon = cost.price.estimateManwon * 10_000;
 
@@ -262,6 +264,12 @@ function CostResult({ car }: { car: ResolvedCar }) {
           valueSub={`${formatWonAsManwon(insurance.lowWon)} ~ ${formatWonAsManwon(insurance.highWon)}`}
           strong
         />
+        {isCargo ? (
+          <AppText variant="caption" color="textTertiary" style={styles.cardNote} testID="cargo-insurance-note">
+            픽업트럭은 화물차로 등록돼 개인용이 아닌 업무용 자동차보험에 가입해요. 요율 체계가 달라서 실제 보험료는 이
+            추정과 차이가 더 클 수 있어요.
+          </AppText>
+        ) : null}
         <Button
           label="보험다모아에서 실제 보험료 비교하기"
           variant="ghost"
@@ -276,9 +284,15 @@ function CostResult({ car }: { car: ResolvedCar }) {
         />
       </Card>
 
-      <Card title="자동차세" description={`${now.getFullYear()}년 부과 기준 · 비영업용 승용차`}>
+      <Card
+        title="자동차세"
+        description={`${now.getFullYear()}년 부과 기준 · 비영업용 ${isCargo ? '화물차' : '승용차'}`}>
         {carTax.isFlat ? (
-          <ListRow label="자동차세" sub="전기차는 배기량과 관계없이 정액" value={formatWon(carTax.carTaxWon)} />
+          <ListRow
+            label="자동차세"
+            sub={isCargo ? '픽업트럭은 화물차라 배기량과 관계없이 정액' : '전기차는 배기량과 관계없이 정액'}
+            value={formatWon(carTax.carTaxWon)}
+          />
         ) : (
           <>
             <ListRow
@@ -297,7 +311,11 @@ function CostResult({ car }: { car: ResolvedCar }) {
             />
           </>
         )}
-        <ListRow label="지방교육세" sub="자동차세의 30%" value={formatWon(carTax.educationTaxWon)} />
+        <ListRow
+          label="지방교육세"
+          sub={isCargo ? '화물차에는 붙지 않아요' : '자동차세의 30%'}
+          value={isCargo ? '없음' : formatWon(carTax.educationTaxWon)}
+        />
         <Divider />
         <ListRow label="연간 납부액" value={formatWon(carTax.totalWon)} strong />
         <ListRow
@@ -350,7 +368,7 @@ function CostResult({ car }: { car: ResolvedCar }) {
         <ListRow label="차량 가격" value={formatManwon(cost.price.estimateManwon)} />
         <ListRow
           label="취득세"
-          sub={`차량 가격의 ${formatPercent(acquisition.rate)}`}
+          sub={`차량 가격의 ${formatPercent(acquisition.rate)}${isCargo ? ' · 화물차 세율' : ''}`}
           value={formatWon(acquisition.taxBeforeReliefWon)}
         />
         {acquisition.reliefWon > 0 ? (

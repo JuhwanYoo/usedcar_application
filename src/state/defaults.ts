@@ -3,6 +3,7 @@
  * 저장소(AsyncStorage)를 쓰지 않는 순수 코드라 단위 테스트가 가능하다.
  */
 
+import { BODY_ORDER } from '@/data/catalog';
 import { DEFAULT_ANNUAL_KM, DEFAULT_FUEL_PRICES } from '@/data/rules';
 import { EMPTY_BUDGET_FILTERS, makeSelectionKey, type BudgetFilters } from '@/domain/budget';
 import { normalizeSelection } from '@/domain/selection';
@@ -74,7 +75,7 @@ const EXPERIENCES: InsuranceExperience[] = ['none', 'y1', 'y2', 'y3plus'];
 const SCOPES: DriverScope[] = ['self', 'couple', 'family', 'anyone'];
 const RECENT_ACCIDENTS: RecentAccidents[] = ['zero', 'one', 'twoPlus'];
 const SEGMENTS: Segment[] = ['light', 'small', 'compact', 'midsize', 'semiLarge', 'large'];
-const BODIES: BodyType[] = ['sedan', 'hatchback', 'suv', 'mpv'];
+const BODIES: BodyType[] = BODY_ORDER;
 const FUELS: FuelType[] = ['gasoline', 'diesel', 'lpg', 'hybrid', 'ev'];
 const ORIGINS: (Origin | 'all')[] = ['all', 'domestic', 'import'];
 const SORTS: BudgetSortKey[] = ['newest', 'priceHigh', 'segmentHigh', 'costLow'];

@@ -15,7 +15,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Field } from '@/components/ui/Field';
 import { ScreenTitle } from '@/components/ui/Screen';
 import { SliderRow } from '@/components/ui/SliderRow';
-import { BODY_LABEL, formatCarName, FUEL_LABEL, SEGMENT_LABEL } from '@/data/catalog';
+import { BODY_LABEL, BODY_ORDER, formatCarName, FUEL_LABEL, SEGMENT_LABEL } from '@/data/catalog';
 import {
   buildSegmentLadder,
   DEFAULT_LOWER_RATIO,
@@ -48,7 +48,7 @@ const SORT_OPTIONS: { value: BudgetSortKey; label: string }[] = [
   { value: 'costLow', label: '유지비 낮은순' },
 ];
 
-const BODIES: BodyType[] = ['sedan', 'hatchback', 'suv', 'mpv'];
+const BODIES: BodyType[] = BODY_ORDER;
 const FUELS: FuelType[] = ['gasoline', 'diesel', 'lpg', 'hybrid', 'ev'];
 const ORIGIN_OPTIONS: { value: Origin | 'all'; label: string }[] = [
   { value: 'all', label: '전체' },

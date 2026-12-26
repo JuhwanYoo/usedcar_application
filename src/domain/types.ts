@@ -10,7 +10,13 @@ export type FuelType = 'gasoline' | 'diesel' | 'lpg' | 'hybrid' | 'ev';
 export type Segment = 'light' | 'small' | 'compact' | 'midsize' | 'semiLarge' | 'large';
 
 /** 차체 형태 */
-export type BodyType = 'sedan' | 'hatchback' | 'suv' | 'mpv';
+export type BodyType = 'sedan' | 'hatchback' | 'suv' | 'mpv' | 'coupe' | 'pickup';
+
+/**
+ * 세금 분류. 대부분은 승용차이고, 픽업트럭은 화물차로 등록되어 자동차세·취득세가 다르다.
+ * 값이 없으면 승용차로 본다.
+ */
+export type TaxClass = 'passenger' | 'cargo';
 
 export type Origin = 'domestic' | 'import';
 
@@ -30,12 +36,27 @@ export type MakerId =
   | 'toyota'
   | 'honda'
   | 'mini'
-  | 'volvo';
+  | 'volvo'
+  | 'porsche'
+  | 'landrover'
+  | 'jeep'
+  | 'ford'
+  | 'lincoln'
+  | 'cadillac'
+  | 'peugeot'
+  | 'nissan'
+  | 'infiniti'
+  | 'jaguar'
+  | 'maserati'
+  | 'polestar'
+  | 'byd';
 
 export interface Maker {
   id: MakerId;
   name: string;
   origin: Origin;
+  /** 검색할 때 함께 찾는 다른 이름 (예: 벤츠 → 메르세데스, mercedes) */
+  keywords?: string[];
 }
 
 /** 엔진·연료 구성 (예: 1.6 가솔린) */
@@ -70,8 +91,12 @@ export interface CarModel {
   name: string;
   segment: Segment;
   body: BodyType;
+  /** 세금 분류. 픽업트럭처럼 화물차로 등록되는 차만 'cargo' 로 적는다 */
+  taxClass?: TaxClass;
   /** 잔존가치 보정(1 미만이면 시세 방어가 좋음). 기본 1 */
   resale?: number;
+  /** 검색할 때 함께 찾는 다른 이름 (예: 렉스턴 스포츠 → 칸, 무쏘 스포츠) */
+  keywords?: string[];
   generations: Generation[];
 }
 

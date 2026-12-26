@@ -1,19 +1,27 @@
 /**
- * 자동차세 계산 (비영업용 승용자동차, 지방세법 제127조).
+ * 자동차세 계산 (비영업용, 지방세법 제127조).
  *
- * 연세액 = 배기량 × cc당 세액. 상·하반기로 나눠 부과하며,
+ * 승용차: 연세액 = 배기량 × cc당 세액. 상·하반기로 나눠 부과하며,
  * 차령 3년차부터 기분별로 매년 5%씩(최대 50%) 경감한다.
  * 여기에 지방교육세(자동차세의 30%)가 더해진다.
  * 전기·수소차는 배기량과 무관하게 연 10만원(+교육세)이고 차령 경감이 없다.
+ *
+ * 화물차(픽업트럭): 적재정량 1톤 이하는 배기량·연료와 무관하게 연 28,500원이고
+ * 지방교육세와 차령 경감이 없다.
  */
 
 import { CAR_TAX } from '@/data/rules';
 
-import type { FuelType } from './types';
+import type { FuelType, TaxClass } from './types';
+
+/** 세액을 정한 기준: 배기량 / 전기차 정액 / 화물차 정액 */
+export type CarTaxBasis = 'displacement' | 'electric' | 'cargo';
 
 export interface CarTaxInput {
   cc: number;
   fuel: FuelType;
+  /** 세금 분류. 없으면 승용차 */
+  taxClass?: TaxClass;
   /** 연식. 차령 기산 연도로 쓴다 */
   modelYear: number;
   /** 과세 연도 */
@@ -39,8 +47,10 @@ export interface CarTaxResult {
   prepayDiscountWon: number;
   /** 1월 연납 시 납부액(원) */
   totalWithPrepayWon: number;
-  /** 배기량 무관 정액 과세(전기·수소차) 여부 */
+  /** 배기량 무관 정액 과세(전기·수소차, 화물차) 여부 */
   isFlat: boolean;
+  /** 세액을 정한 기준 */
+  basis: CarTaxBasis;
   /** 적용된 cc당 세액(원). 정액 과세면 0 */
   wonPerCc: number;
 }
@@ -76,8 +86,27 @@ function calcPrepayDiscount(carTaxWon: number, taxYear: number): number {
 }
 
 export function calcCarTax(input: CarTaxInput): CarTaxResult {
-  const { cc, fuel, modelYear, taxYear, registeredInSecondHalf = false } = input;
+  const { cc, fuel, taxClass, modelYear, taxYear, registeredInSecondHalf = false } = input;
   const vehicleAge = Math.max(1, taxYear - modelYear + 1);
+
+  if (taxClass === 'cargo') {
+    // 화물차는 정액이고 지방교육세·차령 경감이 없다
+    const carTaxWon = CAR_TAX.cargoFlatWon;
+    const prepayDiscountWon = calcPrepayDiscount(carTaxWon, taxYear);
+    return {
+      baseTaxWon: carTaxWon,
+      vehicleAge,
+      reductionRates: [0, 0],
+      carTaxWon,
+      educationTaxWon: 0,
+      totalWon: carTaxWon,
+      prepayDiscountWon,
+      totalWithPrepayWon: carTaxWon - prepayDiscountWon,
+      isFlat: true,
+      basis: 'cargo',
+      wonPerCc: 0,
+    };
+  }
 
   if (fuel === 'ev' || cc <= 0) {
     const carTaxWon = CAR_TAX.flatForElectric;
@@ -95,6 +124,7 @@ export function calcCarTax(input: CarTaxInput): CarTaxResult {
       prepayDiscountWon,
       totalWithPrepayWon: totalWon - prepayDiscountWon,
       isFlat: true,
+      basis: 'electric',
       wonPerCc: 0,
     };
   }
@@ -131,6 +161,7 @@ export function calcCarTax(input: CarTaxInput): CarTaxResult {
     prepayDiscountWon,
     totalWithPrepayWon: totalWon - prepayDiscountWon,
     isFlat: false,
+    basis: 'displacement',
     wonPerCc,
   };
 }

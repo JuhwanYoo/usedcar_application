@@ -223,6 +223,32 @@ describe('취득세', () => {
     expect(result.taxWon).toBe(0);
   });
 
+  it('픽업트럭(화물차)은 5%', () => {
+    const result = calcAcquisition({
+      priceManwon: 3000,
+      segment: 'midsize',
+      fuel: 'diesel',
+      taxClass: 'cargo',
+      purchaseYear: 2026,
+    });
+    expect(result.rate).toBe(0.05);
+    expect(result.taxWon).toBe(1_500_000);
+    expect(result.reliefReason).toBeNull();
+  });
+
+  it('전기 픽업은 5%에서 전기차 감면을 받는다', () => {
+    const result = calcAcquisition({
+      priceManwon: 4500,
+      segment: 'midsize',
+      fuel: 'ev',
+      taxClass: 'cargo',
+      purchaseYear: 2026,
+    });
+    expect(result.taxBeforeReliefWon).toBe(2_250_000);
+    expect(result.reliefReason).toBe('ev');
+    expect(result.taxWon).toBe(2_250_000 - 1_400_000);
+  });
+
   it('취득가액 50만원 이하는 면세', () => {
     expect(calcAcquisition({ priceManwon: 50, segment: 'midsize', fuel: 'gasoline', purchaseYear: 2026 }).taxWon).toBe(0);
     expect(calcAcquisition({ priceManwon: 51, segment: 'midsize', fuel: 'gasoline', purchaseYear: 2026 }).taxWon).toBe(35_700);
@@ -251,6 +277,33 @@ describe('유지비 합계', () => {
     expect(cost.carTax.totalWon).toBe(130_000);
     expect(cost.acquisition.reliefReason).toBe('ev');
     expect(cost.fuel.unitPrice).toBe(DEFAULT_FUEL_PRICES.electricity);
+  });
+
+  it('픽업트럭은 화물차 기준으로 자동차세 28,500원, 취득세 5%', () => {
+    const pickup = car({ modelId: 'rexton-sports', generationId: 'q250', variantId: 'd22', year: 2022 });
+    const cost = calcOwnershipCost(pickup, PROFILE, DEFAULT_FUEL_PRICES, NOW);
+    expect(cost.carTax.totalWon).toBe(28_500);
+    expect(cost.carTax.basis).toBe('cargo');
+    expect(cost.acquisition.rate).toBe(0.05);
+
+    // 같은 2.2 디젤 엔진의 렉스턴(승용 SUV)은 배기량 기준으로 낸다
+    const suv = car({ modelId: 'rexton', generationId: 'y450', variantId: 'd22', year: 2022 });
+    const suvCost = calcOwnershipCost(suv, PROFILE, DEFAULT_FUEL_PRICES, NOW);
+    expect(suvCost.carTax.basis).toBe('displacement');
+    expect(suvCost.carTax.totalWon).toBeGreaterThan(400_000);
+    expect(suvCost.acquisition.rate).toBe(0.07);
+  });
+
+  it('BMW X7 유지비 수준 점검 — 대형 수입 SUV 는 국산 준중형의 두 배를 넘는다', () => {
+    const x7 = car({ modelId: 'bmw-x7', generationId: 'g07', variantId: '40i', year: 2021 });
+    const cost = calcOwnershipCost(x7, PROFILE, DEFAULT_FUEL_PRICES, NOW);
+    const avante = calcOwnershipCost(AVANTE, PROFILE, DEFAULT_FUEL_PRICES, NOW);
+    // 2,998cc × 200원, 차령 6년(20% 경감), 교육세 30%
+    expect(cost.carTax.totalWon).toBe(623_580);
+    expect(cost.annualWon).toBeGreaterThan(avante.annualWon * 2);
+    // 2021년식 신차가 1억 2,480만~1억 3,190만원 → 5년 뒤 시세는 그 절반~70% 사이
+    expect(cost.price.estimateManwon).toBeGreaterThan(6_000);
+    expect(cost.price.estimateManwon).toBeLessThan(9_500);
   });
 
   it('월 유지비 수준 점검 — 준중형 가솔린 연 15,000km는 월 20~45만원대', () => {

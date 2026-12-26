@@ -55,6 +55,7 @@ export function calcOwnershipCost(
   const carTax = calcCarTax({
     cc: variant.cc,
     fuel: variant.fuel,
+    taxClass: model.taxClass,
     modelYear: selection.year,
     taxYear: now.getFullYear(),
   });
@@ -89,6 +90,7 @@ export function calcOwnershipCost(
       priceManwon: price.estimateManwon,
       segment: model.segment,
       fuel: variant.fuel,
+      taxClass: model.taxClass,
       purchaseYear: now.getFullYear(),
     }),
   };
