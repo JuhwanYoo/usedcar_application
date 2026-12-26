@@ -9,7 +9,7 @@ describe('차종 검색', () => {
   it('공백·기호·대소문자를 무시한다', () => {
     expect(normalizeSearchText(' CR-V ')).toBe('crv');
     expect(normalizeSearchText('ID.4')).toBe('id4');
-    expect(normalizeSearchText('X7 (G07 LCI)')).toBe('x7g07lci');
+    expect(normalizeSearchText('911 (991 · 991.2)')).toBe('9119919912');
     expect(normalizeSearchText('렉스턴 스포츠 · 칸')).toBe('렉스턴스포츠칸');
   });
 
@@ -25,6 +25,15 @@ describe('차종 검색', () => {
     expect(ids('bmwx7')).toEqual(['bmw-x7']);
     expect(ids('비엠더블유 x7')).toEqual(['bmw-x7']);
     expect(ids('x7 비엠')).toEqual(['bmw-x7']);
+  });
+
+  it('한 세대로 합친 부분변경 모델도 그 이름으로 찾는다', () => {
+    expect(ids('x7 lci')).toEqual(['bmw-x7']);
+    expect(ids('g07 lci')).toEqual(['bmw-x7']);
+    expect(ids('더 뉴 랭글러')).toEqual(['jeep-wrangler']);
+    expect(ids('991.2')).toEqual(['porsche-911']);
+    // 부분변경 뒤에만 있던 구성으로도 찾는다
+    expect(ids('x7 m60i')).toEqual(['bmw-x7']);
   });
 
   it('제조사의 다른 이름으로 찾는다', () => {

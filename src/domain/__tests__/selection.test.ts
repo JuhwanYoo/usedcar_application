@@ -110,6 +110,42 @@ describe('연식 바꾸기', () => {
     // 판매하던 연식으로 바꾸면 구성을 유지한다
     expect(changeYear(car, 2015, NOW).variantId).toBe('d16');
   });
+
+  it('부분변경 연식을 넘겨도 보던 엔진을 따라간다', () => {
+    // 부분변경으로 가격이 달라진 구성은 id 가 따로다. 연식을 넘길 때 주력 구성으로 돌아가면
+    // 디젤을 보다가 가솔린으로 바뀌어 버린다
+    const labelAfter = (modelId: string, generationId: string, variantId: string, from: number, to: number) => {
+      const car = resolveCar({
+        modelId,
+        generationId,
+        variantId,
+        year: from,
+        grade: 'mid',
+        mileageKm: 50_000,
+        accident: 'none',
+      });
+      if (!car) throw new Error(`카탈로그가 바뀌었다: ${modelId} ${variantId} ${from}`);
+      const changed = resolveCar(changeYear(car, to, NOW));
+      if (!changed) throw new Error('resolve 실패');
+      expect(getVariantsForYear(changed.generation, to)).toContain(changed.variant);
+      return changed.variant.label;
+    };
+
+    // 이름이 같은 구성으로 (X7 은 2023년식부터 부분변경 모델)
+    expect(labelAfter('bmw-x7', 'g07', '40d', 2022, 2023)).toBe('xDrive40d');
+    expect(labelAfter('bmw-x7', 'g07', '40d-lci', 2023, 2022)).toBe('xDrive40d');
+    expect(labelAfter('bmw-x7', 'g07', '40i-lci', 2024, 2021)).toBe('xDrive40i');
+    expect(labelAfter('jeep-wrangler', 'jl', 'g20t', 2023, 2024)).toBe('2.0 터보 가솔린');
+    // 이름이 바뀌었으면 같은 연료에서 신차 가격이 가장 가까운 구성으로
+    expect(labelAfter('bmw-x7', 'g07', 'm50i', 2022, 2023)).toBe('M60i xDrive');
+    expect(labelAfter('bmw-x7', 'g07', 'm60i', 2023, 2022)).toBe('M50i');
+    expect(labelAfter('bmw-x7', 'g07', '40d', 2021, 2020)).toBe('xDrive30d');
+    expect(labelAfter('porsche-911', '991', 'carrera-s', 2015, 2016)).toBe('카레라 S (3.0 터보)');
+    expect(labelAfter('porsche-911', '991', 'carrera-s-30', 2016, 2015)).toBe('카레라 S (3.8)');
+    expect(labelAfter('porsche-911', '991', 'carrera', 2015, 2016)).toBe('카레라 (3.0 터보)');
+    // 같은 연료가 없으면 그 연식의 주력 구성으로 (X7 은 2019년식에 가솔린이 없었다)
+    expect(labelAfter('bmw-x7', 'g07', '40i', 2020, 2019)).toBe('xDrive30d');
+  });
 });
 
 describe('저장된 선택값 고치기', () => {

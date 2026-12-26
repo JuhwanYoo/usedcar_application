@@ -52,7 +52,7 @@ describe('차량 사진 찾기', () => {
     const photos = { 'bmw-x7/g07': photo() };
     expect(getGenerationPhoto('bmw-x7', 'g07', null, photos)).toBe(photos['bmw-x7/g07']);
     expect(getGenerationPhoto('bmw-x7', 'g07', 2020, photos)).toBe(photos['bmw-x7/g07']);
-    expect(getGenerationPhoto('bmw-x7', 'g07-lci', null, photos)).toBeNull();
+    expect(getGenerationPhoto('bmw-5', 'g60', null, photos)).toBeNull();
     expect(getGenerationPhoto('avante', 'cn7', 2021, photos)).toBeNull();
     expect(getGenerationLooks('avante', 'cn7', photos)).toEqual([]);
   });
@@ -127,11 +127,12 @@ describe('차량 사진 찾기', () => {
   });
 
   it('대표 사진은 다른 모습을 빌려 쓴 사진보다 그 세대를 직접 찍은 사진을 먼저 고른다', () => {
-    const direct = photo({ author: 'G07' });
-    const borrowed = photo({ author: 'G07', note: '부분변경 전 모습' });
-    expect(getModelPhoto(x7, { 'bmw-x7/g07': direct, 'bmw-x7/g07-lci': borrowed })).toBe(direct);
+    const five = getModel('bmw-5')!;
+    const direct = photo({ author: 'G30' });
+    const borrowed = photo({ author: 'G30', note: '이전 세대 모습' });
+    expect(getModelPhoto(five, { 'bmw-5/g30': direct, 'bmw-5/g60': borrowed })).toBe(direct);
     // 빌려 쓴 사진뿐이면 그것이라도 보여준다
-    expect(getModelPhoto(x7, { 'bmw-x7/g07-lci': borrowed })).toBe(borrowed);
+    expect(getModelPhoto(five, { 'bmw-5/g60': borrowed })).toBe(borrowed);
   });
 
   it('출처 표시 문구', () => {

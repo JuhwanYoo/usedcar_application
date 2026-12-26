@@ -1081,8 +1081,9 @@
   "bmw-x7/g07": {
     "file": "BMW G07 X7 xDrive 40i Design Pure Excellence Alpine White (1) (cropped).jpg"
   },
-  "bmw-x7/g07-lci": {
-    "file": "BMW G07 X7 M60i DSC 8564.jpg"
+  "bmw-x7/g07@2023": {
+    "file": "BMW G07 X7 M60i DSC 8564.jpg",
+    "launch": "2022-12"
   },
   "bmw-i3/i01": {
     "file": "BMW i3 – Frontansicht, 5. Oktober 2014, Düsseldorf.jpg"
@@ -1699,11 +1700,12 @@
   "porsche-718/982": {
     "file": "Porsche 718 Boxster (front), November 7, 2024.jpg"
   },
-  "porsche-911/991-1": {
+  "porsche-911/991": {
     "file": "Porsche 991 silver IAA (cropped).jpg"
   },
-  "porsche-911/991-2": {
-    "file": "Porsche 911 991.2 Carrera GTS red (1).jpg"
+  "porsche-911/991@2016": {
+    "file": "Porsche 911 991.2 Carrera GTS red (1).jpg",
+    "launch": "2016-02"
   },
   "porsche-911/992": {
     "file": "Porsche 992 Turbo in Kuala Belait, Brunei (front).jpg"
@@ -2101,8 +2103,9 @@
   "jeep-wrangler/jl": {
     "file": "2018 Jeep Wrangler Sport S 2-door, front left, 09-30-2023.jpg"
   },
-  "jeep-wrangler/jl-fl": {
-    "file": "2025 Jeep Wrangler 2-Door Sport in Joose, front right, 2025-08-24.jpg"
+  "jeep-wrangler/jl@2024": {
+    "file": "2025 Jeep Wrangler 2-Door Sport in Joose, front right, 2025-08-24.jpg",
+    "launch": "2024-01"
   },
   "jeep-grand-cherokee/wk2": {
     "file": "2012 Jeep Grand Cherokee (WK2 MY12) Laredo CRD 4WD wagon (2012-10-26) 01.jpg"

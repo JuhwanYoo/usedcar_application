@@ -1468,8 +1468,8 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:BMW_G07_X7_xDrive_40i_Design_Pure_Excellence_Alpine_White_(1)_(cropped).jpg',
   },
-  'bmw-x7/g07-lci': {
-    source: require('../../../assets/cars/bmw_x7__g07_lci.webp'),
+  'bmw-x7/g07@2023': {
+    source: require('../../../assets/cars/bmw_x7__g07__2023.webp'),
     aspectRatio: 1.744,
     author: 'Alexander Migl',
     license: 'CC BY-SA 4.0',
@@ -2932,8 +2932,8 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:2018_Jeep_Wrangler_Sport_S_2-door,_front_left,_09-30-2023.jpg',
   },
-  'jeep-wrangler/jl-fl': {
-    source: require('../../../assets/cars/jeep_wrangler__jl_fl.webp'),
+  'jeep-wrangler/jl@2024': {
+    source: require('../../../assets/cars/jeep_wrangler__jl__2024.webp'),
     aspectRatio: 1.538,
     author: 'Elise240SX',
     license: 'CC BY-SA 4.0',
@@ -4364,16 +4364,16 @@ export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Porsche_718_Boxster_(front),_November_7,_2024.jpg',
   },
-  'porsche-911/991-1': {
-    source: require('../../../assets/cars/porsche_911__991_1.webp'),
+  'porsche-911/991': {
+    source: require('../../../assets/cars/porsche_911__991.webp'),
     aspectRatio: 1.994,
     author: 'Abehn',
     license: 'Public domain',
     licenseUrl: '',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Porsche_991_silver_IAA_(cropped).jpg',
   },
-  'porsche-911/991-2': {
-    source: require('../../../assets/cars/porsche_911__991_2.webp'),
+  'porsche-911/991@2016': {
+    source: require('../../../assets/cars/porsche_911__991__2016.webp'),
     aspectRatio: 1.333,
     author: 'Damian B Oh',
     license: 'CC BY-SA 4.0',

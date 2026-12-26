@@ -25,6 +25,7 @@ import { estimatePrice, getNewPriceManwon } from '@/domain/price';
 import {
   createSelection,
   describeVariantSpec,
+  getClosestVariant,
   getDefaultGeneration,
   getDefaultVariant,
   getDefaultYear,
@@ -122,9 +123,8 @@ function DetailForm({ model }: { model: CarModel }) {
   };
 
   const onSelectYear = (year: number) => {
-    const available = getVariantsForYear(generation, year);
-    const keep = available.some((item) => item.id === form.variantId);
-    setForm({ ...form, year, variantId: keep ? form.variantId : getDefaultVariant(generation, year).id });
+    // 그 연식에 팔지 않던 구성이면 가장 가까운 구성으로 바꾼다
+    setForm({ ...form, year, variantId: getClosestVariant(generation, year, variant).id });
   };
 
   const onConfirm = () => {

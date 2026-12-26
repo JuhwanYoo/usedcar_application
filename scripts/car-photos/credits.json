@@ -3490,7 +3490,7 @@
       ]
     ]
   },
-  "bmw-x7/g07-lci": {
+  "bmw-x7/g07@2023": {
     "file": "BMW G07 X7 M60i DSC 8564.jpg",
     "author": "Alexander Migl",
     "license": "CC BY-SA 4.0",
@@ -7060,7 +7060,7 @@
     "bytes": 34716,
     "plates": []
   },
-  "jeep-wrangler/jl-fl": {
+  "jeep-wrangler/jl@2024": {
     "file": "2025 Jeep Wrangler 2-Door Sport in Joose, front right, 2025-08-24.jpg",
     "author": "Elise240SX",
     "license": "CC BY-SA 4.0",
@@ -10548,7 +10548,7 @@
       ]
     ]
   },
-  "porsche-911/991-1": {
+  "porsche-911/991": {
     "file": "Porsche 991 silver IAA (cropped).jpg",
     "author": "Abehn",
     "license": "Public domain",
@@ -10566,7 +10566,7 @@
       ]
     ]
   },
-  "porsche-911/991-2": {
+  "porsche-911/991@2016": {
     "file": "Porsche 911 991.2 Carrera GTS red (1).jpg",
     "author": "Damian B Oh",
     "license": "CC BY-SA 4.0",

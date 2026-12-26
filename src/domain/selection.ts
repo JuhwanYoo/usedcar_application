@@ -126,12 +126,32 @@ export function createDefaultSelectionById(modelId: string, now: Date): CarSelec
 }
 
 /**
- * 연식을 바꾼다. 그 연식에 팔지 않던 구성이면 가능한 구성으로 바꾸고,
+ * 연식을 바꿨을 때 고를 구성. 지금 구성을 그 연식에도 팔았으면 그대로 두고,
+ * 아니면 가장 가까운 구성을 고른다: 이름이 같은 구성 → 같은 연료에서 신차 가격이 가장 가까운 구성
+ * → 그 연식의 주력 구성.
+ * 부분변경으로 가격이 달라진 구성은 id 가 따로라서, id 만 보면 부분변경 연식을 넘길 때
+ * 디젤을 보다가 가솔린으로 바뀌는 식으로 엉뚱한 구성이 골라진다.
+ */
+export function getClosestVariant(generation: Generation, year: number, current: Variant): Variant {
+  const available = getVariantsForYear(generation, year);
+  const same =
+    available.find((item) => item.id === current.id) ?? available.find((item) => item.label === current.label);
+  if (same) return same;
+  const priceGap = (item: Variant) => Math.abs(item.priceManwon[0] - current.priceManwon[0]);
+  let closest: Variant | null = null;
+  for (const item of available) {
+    if (item.fuel !== current.fuel) continue;
+    if (!closest || priceGap(item) < priceGap(closest)) closest = item;
+  }
+  return closest ?? available[0] ?? current;
+}
+
+/**
+ * 연식을 바꾼다. 그 연식에 팔지 않던 구성이면 가장 가까운 구성으로 바꾸고,
  * 주행거리는 새 연식의 평균으로 다시 맞춘다.
  */
 export function changeYear(car: ResolvedCar, year: number, now: Date): CarSelection {
-  const available = getVariantsForYear(car.generation, year);
-  const variant = available.find((item) => item.id === car.variant.id) ?? available[0] ?? car.variant;
+  const variant = getClosestVariant(car.generation, year, car.variant);
   return {
     ...car.selection,
     year,

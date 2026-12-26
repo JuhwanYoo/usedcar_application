@@ -350,18 +350,19 @@ export const BMW: CarModel[] = [
     segment: 'large',
     body: 'suv',
     resale: 0.9,
+    keywords: ['X7 LCI'],
     generations: [
-      gen('g07', 'X7 (G07)', 2019, 2022, [
+      // 부분변경(LCI)도 같은 세대다. 연식을 고르면 그해에 팔리던 구성과 사진이 나온다
+      gen('g07', 'X7 (G07)', 2019, null, [
         v('30d', 'xDrive30d', 'diesel', 2993, 9.5, 12290, 12780, [2019, 2020]),
         v('40d', 'xDrive40d', 'diesel', 2993, 10.3, 13180, 13880, [2021, 2022]),
         v('40i', 'xDrive40i', 'gasoline', 2998, 8.2, 12480, 13190, [2020, 2022]),
         v('m50d', 'M50d', 'diesel', 2993, 9.0, 16240, 16240, [2019, 2020]),
         v('m50i', 'M50i', 'gasoline', 4395, 6.7, 16560, 16960, [2020, 2022]),
-      ]),
-      gen('g07-lci', 'X7 (G07 LCI)', 2023, null, [
-        v('40i', 'xDrive40i', 'gasoline', 2998, 7.8, 14580, 15030),
-        v('40d', 'xDrive40d', 'diesel', 2993, 10.2, 14680, 15130),
-        v('m60i', 'M60i xDrive', 'gasoline', 4395, 6.9, 17960, 18210),
+        // 2023년식부터 부분변경 모델 (2022년 12월 출시)
+        v('40i-lci', 'xDrive40i', 'gasoline', 2998, 7.8, 14580, 15030, [2023, null]),
+        v('40d-lci', 'xDrive40d', 'diesel', 2993, 10.2, 14680, 15130, [2023, null]),
+        v('m60i', 'M60i xDrive', 'gasoline', 4395, 6.9, 17960, 18210, [2023, null]),
       ]),
     ],
   },
