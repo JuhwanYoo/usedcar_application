@@ -44,7 +44,8 @@ const { expo } = JSON.parse(readFileSync(join(ROOT, 'app.json'), 'utf8'));
 const iconBackground = expo.android.adaptiveIcon.backgroundColor;
 
 function git(args, options = {}) {
-  return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', ...options }).trim();
+  // stdio 를 화면에 그대로 내보낼 때는 돌려받는 출력이 없다
+  return (execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', ...options }) ?? '').trim();
 }
 
 function attribute(value) {
