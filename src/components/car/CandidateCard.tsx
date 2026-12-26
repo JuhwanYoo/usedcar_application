@@ -46,7 +46,11 @@ export function CandidateCard({
         style={({ pressed }) => [styles.main, pressed ? styles.pressed : null]}>
         <View style={styles.top}>
           {showPhoto ? (
-            <CarPhoto photo={getGenerationPhoto(car.model.id, car.generation.id)} name={name} size="card" />
+            <CarPhoto
+              photo={getGenerationPhoto(car.model.id, car.generation.id, car.selection.year)}
+              name={name}
+              size="card"
+            />
           ) : null}
           <View style={styles.topText}>
             <View style={showPhoto ? styles.kindRow : null}>

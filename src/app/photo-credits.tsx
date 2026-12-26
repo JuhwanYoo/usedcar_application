@@ -8,7 +8,7 @@ import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { listPhotoCredits, listPhotoLicenses, type PhotoCredit } from '@/data/photos';
+import { findPhotoCredit, listPhotoCredits, listPhotoLicenses, type PhotoCredit } from '@/data/photos';
 import { colors, CONTENT_MAX_WIDTH, radius, spacing } from '@/theme';
 
 const CREDITS = listPhotoCredits();
@@ -18,11 +18,16 @@ function openUrl(url: string) {
   Linking.openURL(url).catch(() => {});
 }
 
+/** 차 이름 뒤에 사진을 보여주는 연식을 붙인다 (예: 'BMW 5시리즈 (G30) · 2021~2023년식') */
+function creditTitle(credit: PhotoCredit): string {
+  return credit.period ? `${credit.carName} · ${credit.period}` : credit.carName;
+}
+
 /** 사진 출처: 실린 차량 사진의 저작자·라이선스·원본 주소 */
 export default function PhotoCreditsScreen() {
   const insets = useSafeAreaInsets();
   const { key } = useLocalSearchParams<{ key?: string }>();
-  const focused = typeof key === 'string' ? CREDITS.find((credit) => credit.key === key) : undefined;
+  const focused = typeof key === 'string' ? findPhotoCredit(key) : null;
 
   const header = (
     <View style={styles.header}>
@@ -33,13 +38,14 @@ export default function PhotoCreditsScreen() {
           라이선스를 따라요.
         </AppText>
         <AppText variant="body" color="textSecondary" style={styles.paragraph}>
-          사진은 그 세대를 대표하는 한 장이에요. 실제 매물과 색상·트림·연식이 다를 수 있고, 해외에서 판매된 모델의
-          사진일 수도 있어요.
+          사진은 세대마다 싣고, 부분변경으로 겉모습이 달라진 차는 변경 전과 후를 따로 실었어요. 실제 매물과
+          색상·트림이 다를 수 있고, 해외에서 판매된 모델의 사진일 수도 있어요. 부분변경 모델이 나온 달에 따라
+          사진이 바뀌는 연식은 실제와 1년쯤 차이 날 수 있어요.
         </AppText>
       </Card>
 
       {focused ? (
-        <Card title="보던 사진" description={focused.carName}>
+        <Card title="보던 사진" description={creditTitle(focused)}>
           <CarPhoto photo={focused.photo} name={focused.carName} size="hero" />
           <View style={styles.focusedText}>
             <CreditLine label="저작자" value={focused.photo.author || '표시 없음'} />
@@ -129,12 +135,13 @@ function CreditLine({ label, value }: { label: string; value: string }) {
 
 function CreditRow({ credit, first, last }: { credit: PhotoCredit; first: boolean; last: boolean }) {
   const { photo } = credit;
+  const title = creditTitle(credit);
   const detail = [photo.author, photo.license, photo.note].filter(Boolean).join(' · ');
   return (
     <Pressable
       onPress={() => openUrl(photo.sourceUrl)}
       accessibilityRole="link"
-      accessibilityLabel={`${credit.carName}, ${detail}`}
+      accessibilityLabel={`${title}, ${detail}`}
       accessibilityHint="원본 사진이 브라우저에서 열립니다"
       style={({ pressed }) => [
         styles.creditRow,
@@ -144,8 +151,8 @@ function CreditRow({ credit, first, last }: { credit: PhotoCredit; first: boolea
       ]}>
       <CarPhoto photo={photo} name={credit.carName} size="thumb" />
       <View style={styles.creditRowText}>
-        <AppText variant="label" weight="semibold" numberOfLines={1}>
-          {credit.carName}
+        <AppText variant="label" weight="semibold" numberOfLines={2}>
+          {title}
         </AppText>
         <AppText variant="caption" color="textTertiary" numberOfLines={2}>
           {detail}

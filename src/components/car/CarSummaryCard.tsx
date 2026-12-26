@@ -5,7 +5,7 @@ import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { BODY_LABEL, FUEL_LABEL, formatCarName, SEGMENT_LABEL } from '@/data/catalog';
-import { getGenerationPhoto, getPhotoKey } from '@/data/photos';
+import { getPhotoLook } from '@/data/photos';
 import { describeCar } from '@/domain/selection';
 import type { ResolvedCar } from '@/domain/types';
 import { spacing } from '@/theme';
@@ -14,19 +14,19 @@ interface CarSummaryCardProps {
   car: ResolvedCar;
   /** '변경' 버튼을 눌렀을 때 */
   onChange: () => void;
-  /** 이 세대의 사진을 크게 보여준다 (사진이 있을 때만) */
+  /** 고른 연식에 팔리던 모습의 사진을 크게 보여준다 (사진이 있을 때만) */
   showPhoto?: boolean;
 }
 
 /** 지금 보고 있는 차 요약 */
 export function CarSummaryCard({ car, onChange, showPhoto }: CarSummaryCardProps) {
-  const photo = showPhoto ? getGenerationPhoto(car.model.id, car.generation.id) : null;
+  const look = showPhoto ? getPhotoLook(car.model.id, car.generation.id, car.selection.year) : null;
   return (
     <Card>
-      {photo ? (
+      {look ? (
         <View style={styles.photo}>
-          <CarPhoto photo={photo} name={formatCarName(car)} size="hero" />
-          <CarPhotoCredit photoKey={getPhotoKey(car.model.id, car.generation.id)} photo={photo} />
+          <CarPhoto photo={look.photo} name={formatCarName(car)} size="hero" />
+          <CarPhotoCredit photoKey={look.key} photo={look.photo} />
         </View>
       ) : null}
       <View style={styles.row}>

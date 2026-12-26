@@ -19,7 +19,7 @@ import {
   getModel,
   getVariantsForYear,
 } from '@/data/catalog';
-import { getGenerationPhoto } from '@/data/photos';
+import { getGenerationPhoto, getLookChangeYears } from '@/data/photos';
 import { formatManwon } from '@/domain/format';
 import { estimatePrice, getNewPriceManwon } from '@/domain/price';
 import {
@@ -113,6 +113,8 @@ function DetailForm({ model }: { model: CarModel }) {
   const price = estimatePrice({ maker, model, generation, variant, selection }, now);
   // 세대마다 생김새가 달라서 사진을 함께 보여준다. 사진이 하나도 없는 차종은 빈 자리를 두지 않는다
   const showPhotos = model.generations.some((item) => getGenerationPhoto(model.id, item.id) !== null);
+  // 부분변경으로 겉모습이 달라진 세대는 연식에 따라 사진이 바뀐다
+  const lookChangeYears = getLookChangeYears(model.id, generation.id);
 
   const onSelectGeneration = (next: Generation) => {
     const year = getDefaultYear(next, now);
@@ -163,7 +165,12 @@ function DetailForm({ model }: { model: CarModel }) {
                 leading={
                   showPhotos ? (
                     <CarPhoto
-                      photo={getGenerationPhoto(model.id, item.id)}
+                      // 고른 세대는 고른 연식의 모습을, 나머지는 그 세대를 골랐을 때 처음 잡히는 연식의 모습을 보여준다
+                      photo={getGenerationPhoto(
+                        model.id,
+                        item.id,
+                        item.id === generation.id ? form.year : getDefaultYear(item, now),
+                      )}
                       name={formatGenerationName(maker, item)}
                       size="card"
                     />
@@ -175,7 +182,13 @@ function DetailForm({ model }: { model: CarModel }) {
           </View>
         </Card>
 
-        <Card title="연식">
+        <Card
+          title="연식"
+          description={
+            lookChangeYears.length > 0
+              ? `${lookChangeYears.map((year) => `${year}년식`).join(', ')}부터 부분변경 모델 사진으로 바뀌어요`
+              : undefined
+          }>
           <View style={styles.chipWrap} accessibilityRole="radiogroup">
             {years.map((year) => (
               <Chip

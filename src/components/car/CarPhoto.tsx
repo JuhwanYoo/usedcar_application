@@ -71,7 +71,7 @@ export function CarPhoto({ photo, name, size, style }: CarPhotoProps) {
 }
 
 interface CarPhotoCreditProps {
-  /** `${modelId}/${generationId}` — 사진 출처 화면에서 이 사진을 맨 위에 보여준다 */
+  /** 사진 키 (PhotoLook 의 key) — 사진 출처 화면에서 이 사진을 맨 위에 보여준다 */
   photoKey: string;
   photo: CarPhotoInfo;
 }

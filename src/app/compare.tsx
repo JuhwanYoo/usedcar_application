@@ -164,7 +164,7 @@ export default function CompareScreen() {
 
   // 사진이 있는 차가 한 대라도 있으면 모든 칸에 사진 자리를 둬서 줄을 맞춘다
   const showPhotos = entries.some(
-    (entry) => getGenerationPhoto(entry.car.model.id, entry.car.generation.id) !== null,
+    (entry) => getGenerationPhoto(entry.car.model.id, entry.car.generation.id, entry.car.selection.year) !== null,
   );
 
   return (
@@ -188,7 +188,7 @@ export default function CompareScreen() {
               <View key={entry.key} style={[styles.cell, styles.headCell]}>
                 {showPhotos ? (
                   <CarPhoto
-                    photo={getGenerationPhoto(entry.car.model.id, entry.car.generation.id)}
+                    photo={getGenerationPhoto(entry.car.model.id, entry.car.generation.id, entry.car.selection.year)}
                     name={formatCarName(entry.car)}
                     size="thumb"
                     style={styles.headPhoto}

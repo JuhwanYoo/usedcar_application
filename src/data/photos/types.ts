@@ -19,15 +19,29 @@ export interface CarPhotoInfo {
   licenseUrl: string;
   /** 원본 사진이 있는 위키미디어 공용 문서 주소 */
   sourceUrl: string;
-  /** 고른 세대와 조금 다른 모습일 때 덧붙이는 설명 (예: '부분변경 전 모습') */
+  /** 고른 연식과 조금 다른 모습일 때 덧붙이는 설명 (예: '부분변경 전 모습') */
   note?: string;
+}
+
+/**
+ * 한 세대 안에서 겉모습이 같은 기간에 보여주는 사진.
+ * 부분변경으로 앞뒤 모습이 달라진 세대는 변경 전과 후의 사진을 따로 둔다.
+ */
+export interface PhotoLook {
+  /** 세대의 첫 모습은 `${modelId}/${generationId}`, 그 뒤 모습은 끝에 `@시작 연식`이 붙는다 (예: 'bmw-5/g30@2021') */
+  key: string;
+  /** 이 사진을 보여주기 시작하는 연식. 세대의 첫 모습이면 null */
+  fromYear: number | null;
+  photo: CarPhotoInfo;
 }
 
 /** 사진 출처 목록의 한 줄 */
 export interface PhotoCredit {
-  /** `${modelId}/${generationId}` */
+  /** 사진 키 (PhotoLook 의 key) */
   key: string;
   /** 제조사·세대 이름 (예: 'BMW X7 (G07)') */
   carName: string;
+  /** 한 세대에 사진이 여러 장일 때, 이 사진을 보여주는 연식 (예: '2021~2023년식'). 한 장뿐이면 null */
+  period: string | null;
   photo: CarPhotoInfo;
 }

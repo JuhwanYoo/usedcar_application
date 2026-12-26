@@ -21,6 +21,8 @@
 배경에 찍힌 사람은 같은 모양으로 "people" 에 적는다(build.mjs 가 번호판보다 부드럽게 흐린다).
 둘 다 이 스크립트가 지우지 않아서 --redo 로 다시 찾아도 남는다(사진 파일이 바뀌면 함께 사라진다).
 
+picks.json 에서 다른 항목의 사진을 빌려 쓰는 항목("use")은 제 사진이 없으므로 건너뛴다.
+
 준비:  pip install open-image-models onnxruntime opencv-python-headless
 """
 
@@ -58,7 +60,8 @@ def main():
     except ImportError:
         sys.exit("먼저 설치하세요: pip install open-image-models onnxruntime opencv-python-headless")
 
-    picks = read_json(PICKS_PATH, {})
+    # 제 사진을 갖는 항목만 본다 (다른 항목의 사진을 빌려 쓰는 것은 뺀다)
+    picks = {key: pick for key, pick in read_json(PICKS_PATH, {}).items() if pick.get("file")}
     plates = read_json(PLATES_PATH, {})
     sources = read_json(SOURCES_PATH, {})
 

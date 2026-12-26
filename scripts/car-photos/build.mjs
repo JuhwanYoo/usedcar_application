@@ -8,9 +8,16 @@
  *   npm run car-photos -- --offline       내려받지 않고 credits.json 으로 generated.ts 만 다시 만든다
  *
  * 입력  scripts/car-photos/picks.json
- *         { "<차종 id>/<세대 id>": { "file": "<위키미디어 공용 파일 이름>", "note": "<다른 모습일 때 설명>" } }
+ *         { "<사진 키>": { "file": "<위키미디어 공용 파일 이름>", "note": "<다른 모습일 때 설명>" } }
+ *         사진 키는 "<차종 id>/<세대 id>" 이고, 그 세대의 첫 모습을 가리킨다. 부분변경으로 겉모습이 달라진
+ *         세대는 "<차종 id>/<세대 id>@<연식>" 을 더 적는다. 그 연식부터는 이 사진이 나온다.
+ *           "bmw-5/g30":      { "file": "…" }     2017년식부터 (세대의 첫 모습)
+ *           "bmw-5/g30@2021": { "file": "…" }     2021년식부터 (부분변경 뒤)
+ *         어느 한쪽 모습의 사진을 구하지 못했으면 file 대신 use 에 같은 세대의 다른 키를 적어 그 사진을
+ *         빌려 쓴다. 이때는 무엇이 다른지 note 를 꼭 적는다(사진 아래에 함께 표시된다).
+ *           "k9/kh@2015":     { "use": "k9/kh", "note": "부분변경 전 모습" }
  *       scripts/car-photos/plates.json    사진에서 흐리게 할 곳 (번호판은 find-plates.py 가 찾는다)
- *         { "<차종 id>/<세대 id>": { "file": "<파일 이름>", "boxes": [[x, y, 폭, 높이], ...], "extra": [...], "people": [...] } }
+ *         { "<사진 키>": { "file": "<파일 이름>", "boxes": [[x, y, 폭, 높이], ...], "extra": [...], "people": [...] } }
  *         값은 사진 크기에 대한 비율이다. 검출기가 놓친 번호판은 extra 에, 배경에 찍힌 사람은 people 에 손으로 적는다
  * 출력  assets/cars/*.webp                 크기를 줄이고 번호판·행인을 흐리게 한 사진
  *       scripts/car-photos/credits.json    사진별 저작자·라이선스 기록
@@ -83,11 +90,38 @@ function readJson(path, fallback) {
   return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : fallback;
 }
 
-/** 'bmw-x7/g07' → 'bmw_x7__g07' (안드로이드 리소스 이름에 쓸 수 있는 글자만) */
+/** 사진 키: '<차종 id>/<세대 id>' 또는 '<차종 id>/<세대 id>@<연식>' */
+const KEY_PATTERN = /^([^/@]+)\/([^/@]+)(?:@(\d{4}))?$/;
+
+/** 'bmw-x7/g07' → 'bmw_x7__g07', 'bmw-5/g30@2021' → 'bmw_5__g30__2021' (안드로이드 리소스 이름에 쓸 수 있는 글자만) */
 function assetName(key) {
-  const [modelId, generationId] = key.split('/');
+  const [, modelId, generationId, fromYear] = KEY_PATTERN.exec(key);
   const clean = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '_');
-  return `${clean(modelId)}__${clean(generationId)}`;
+  return `${clean(modelId)}__${clean(generationId)}${fromYear ? `__${fromYear}` : ''}`;
+}
+
+/** 같은 세대의 사진 키인지 (연식만 다른지) */
+function sameGeneration(a, b) {
+  return a.split('@')[0] === b.split('@')[0];
+}
+
+/** picks.json 의 모양을 확인한다. 잘못된 곳이 있으면 멈춘다 */
+function checkPicks(picks) {
+  const names = new Map();
+  for (const [key, pick] of Object.entries(picks)) {
+    if (!KEY_PATTERN.test(key)) throw new Error(`키 형식이 잘못됐어요: ${key}`);
+    const name = assetName(key);
+    if (names.has(name)) throw new Error(`파일 이름이 겹쳐요: ${key} 와 ${names.get(name)}`);
+    names.set(name, key);
+    if (Boolean(pick.file) === Boolean(pick.use)) throw new Error(`file 과 use 가운데 하나만 적어야 해요: ${key}`);
+    if (!pick.use) continue;
+    const target = picks[pick.use];
+    if (!target?.file) throw new Error(`빌려 쓸 사진이 없어요: ${key} → ${pick.use}`);
+    if (pick.use === key || !sameGeneration(key, pick.use)) {
+      throw new Error(`같은 세대의 다른 사진만 빌려 쓸 수 있어요: ${key} → ${pick.use}`);
+    }
+    if (!pick.note) throw new Error(`빌려 쓰는 사진에는 무엇이 다른지 note 를 적어야 해요: ${key}`);
+  }
 }
 
 /** 잠깐 기다렸다 다시 보낼 만한 응답인지 (요청이 몰렸거나 서버가 바쁠 때) */
@@ -277,15 +311,18 @@ function writeGenerated(credits) {
     lines.push('export const CAR_PHOTOS: Record<string, CarPhotoInfo> = {');
     const assetFromGenerated = relative(dirname(GENERATED_PATH), ASSET_DIR).split('\\').join('/');
     for (const key of keys) {
-      const credit = credits[key];
+      // 빌려 쓰는 항목은 사진과 출처를 원래 항목에서 가져오고, 설명만 제 것을 쓴다
+      const photoKey = credits[key].use ?? key;
+      const credit = credits[photoKey];
+      const { note } = credits[key];
       lines.push(`  ${quote(key)}: {`);
-      lines.push(`    source: require(${quote(`${assetFromGenerated}/${assetName(key)}.webp`)}),`);
+      lines.push(`    source: require(${quote(`${assetFromGenerated}/${assetName(photoKey)}.webp`)}),`);
       lines.push(`    aspectRatio: ${(credit.width / credit.height).toFixed(3)},`);
       lines.push(`    author: ${quote(credit.author)},`);
       lines.push(`    license: ${quote(credit.license)},`);
       lines.push(`    licenseUrl: ${quote(credit.licenseUrl)},`);
       lines.push(`    sourceUrl: ${quote(credit.sourceUrl)},`);
-      if (credit.note) lines.push(`    note: ${quote(credit.note)},`);
+      if (note) lines.push(`    note: ${quote(note)},`);
       lines.push('  },');
     }
     lines.push('};');
@@ -301,20 +338,16 @@ async function main() {
   mkdirSync(CACHE_DIR, { recursive: true });
   const sources = readJson(SOURCES_PATH, {});
 
-  const names = new Map();
-  for (const key of Object.keys(picks)) {
-    if (!/^[^/]+\/[^/]+$/.test(key)) throw new Error(`키 형식이 잘못됐어요: ${key}`);
-    const name = assetName(key);
-    if (names.has(name)) throw new Error(`파일 이름이 겹쳐요: ${key} 와 ${names.get(name)}`);
-    names.set(name, key);
-  }
+  checkPicks(picks);
+  /** 사진 파일을 따로 갖는 항목 (다른 항목의 사진을 빌려 쓰지 않는 것) */
+  const ownKeys = Object.keys(picks).filter((key) => picks[key].file);
 
-  // 목록에서 빠진 사진은 기록과 파일을 지운다
+  // 목록에서 빠졌거나, 제 사진을 갖다가 빌려 쓰게 됐거나 그 반대가 된 항목은 기록을 지운다
   for (const key of Object.keys(credits)) {
-    if (!picks[key]) delete credits[key];
+    if (!picks[key] || Boolean(picks[key].use) !== Boolean(credits[key].use)) delete credits[key];
   }
 
-  const todo = Object.keys(picks).filter((key) => {
+  const todo = ownKeys.filter((key) => {
     if (offline) return false;
     if (onlyPrefix && !key.startsWith(onlyPrefix)) return false;
     if (force || onlyPrefix) return true;
@@ -327,7 +360,7 @@ async function main() {
       sameAreas(done, blurAreas(plates, key, picks[key].file));
     return !upToDate;
   });
-  console.log(`사진 ${Object.keys(picks).length}장 가운데 ${todo.length}장을 받습니다.`);
+  console.log(`사진 ${ownKeys.length}장 가운데 ${todo.length}장을 받습니다.`);
 
   const failures = [];
   for (let start = 0; start < todo.length; start += BATCH_SIZE) {
@@ -381,6 +414,13 @@ async function main() {
     console.log(`  ${Math.min(start + BATCH_SIZE, todo.length)}/${todo.length}`);
   }
 
+  // 다른 연식의 사진을 빌려 쓰는 항목은 사진을 만들지 않고, 어느 사진을 쓰는지만 적어 둔다
+  for (const [key, pick] of Object.entries(picks)) {
+    if (!pick.use) continue;
+    if (credits[pick.use]) credits[key] = { use: pick.use };
+    else delete credits[key];
+  }
+
   // 설명(note)은 내려받지 않아도 바로 반영한다
   for (const key of Object.keys(credits)) {
     if (picks[key].note) credits[key].note = picks[key].note;
@@ -388,7 +428,11 @@ async function main() {
   }
 
   // 쓰지 않는 사진 파일을 지운다
-  const wanted = new Set(Object.keys(credits).map((key) => `${assetName(key)}.webp`));
+  const wanted = new Set(
+    Object.keys(credits)
+      .filter((key) => !credits[key].use)
+      .map((key) => `${assetName(key)}.webp`),
+  );
   for (const file of readdirSync(ASSET_DIR)) {
     if (file.endsWith('.webp') && !wanted.has(file)) rmSync(join(ASSET_DIR, file));
   }
@@ -401,10 +445,14 @@ async function main() {
   }
   writeFileSync(SOURCES_PATH, `${JSON.stringify(sources, null, 2)}\n`);
 
-  const totalBytes = Object.values(sorted).reduce((sum, credit) => sum + (credit.bytes ?? 0), 0);
-  console.log(`사진 ${Object.keys(sorted).length}장, ${(totalBytes / 1024 / 1024).toFixed(1)}MB`);
+  const made = Object.keys(sorted).filter((key) => !sorted[key].use);
+  const totalBytes = made.reduce((sum, key) => sum + (sorted[key].bytes ?? 0), 0);
+  console.log(
+    `사진 ${made.length}장, ${(totalBytes / 1024 / 1024).toFixed(1)}MB` +
+      (made.length < Object.keys(sorted).length ? ` (빌려 쓰는 항목 ${Object.keys(sorted).length - made.length}개)` : ''),
+  );
 
-  const unchecked = Object.keys(sorted).filter((key) => !sorted[key].plates);
+  const unchecked = made.filter((key) => !sorted[key].plates);
   if (unchecked.length > 0) {
     console.warn(`\n번호판 확인을 거치지 않은 사진 ${unchecked.length}장: ${unchecked.slice(0, 8).join(', ')}${unchecked.length > 8 ? ' …' : ''}`);
     console.warn('  python3 scripts/car-photos/find-plates.py 를 실행한 뒤 npm run car-photos 를 다시 실행하세요.');
