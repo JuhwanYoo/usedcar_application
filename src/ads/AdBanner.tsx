@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
@@ -7,6 +7,9 @@ import { colors, radius, spacing } from '@/theme';
 import { getAdsModule } from './adsModule';
 import { useAdsReady } from './adsState';
 import { AD_UNIT_IDS, type AdPlacement } from './config';
+
+/** 광고를 불러오지 못했을 때 다시 시도하기까지 기다리는 시간 */
+const RETRY_AFTER_MS = 60_000;
 
 interface AdBannerProps {
   /** anchor: 탭 바 위 고정 배너 / inline: 목록 중간 배너 */
@@ -17,11 +20,18 @@ interface AdBannerProps {
  * AdMob 배너.
  * - 광고 SDK 를 쓸 수 없는 환경(웹, Expo Go)에서는 개발 중에만 자리 표시를 보여준다.
  * - 광고가 로드되기 전이나 로드에 실패했을 때는 자리를 차지하지 않는다.
+ * - 로드에 실패하면(오프라인, 광고 물량 없음 등) 1분 뒤에 다시 요청한다.
  */
 export function AdBanner({ placement }: AdBannerProps) {
   const ads = getAdsModule();
   const ready = useAdsReady();
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    if (!failed) return;
+    const timer = setTimeout(() => setFailed(false), RETRY_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, [failed]);
 
   if (!ads) return __DEV__ ? <AdPlaceholder placement={placement} /> : null;
   if (!ready || failed) return null;
