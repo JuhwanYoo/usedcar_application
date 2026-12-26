@@ -14,6 +14,7 @@ import { NumberField } from '@/components/ui/NumberField';
 import { Screen } from '@/components/ui/Screen';
 import { PRIVACY_POLICY_URL, SUPPORT_EMAIL } from '@/config/app';
 import { CATALOG_AS_OF, MODELS } from '@/data/catalog';
+import { PHOTO_COUNT } from '@/data/photos';
 import { DEFAULT_FUEL_PRICES, FUEL_PRICES_AS_OF, RULES_AS_OF } from '@/data/rules';
 import type { FuelPrices } from '@/domain/types';
 import { COMPARE_MAX, FUEL_PRICE_MAX, FUEL_PRICE_MIN } from '@/state/defaults';
@@ -98,6 +99,16 @@ export default function MoreScreen() {
           border
           testID="menu-guide"
         />
+        {PHOTO_COUNT > 0 ? (
+          <MenuRow
+            icon="images-outline"
+            title="사진 출처"
+            subtitle={`차량 사진 ${PHOTO_COUNT}장의 저작자와 라이선스`}
+            onPress={() => router.push('/photo-credits')}
+            border
+            testID="menu-photo-credits"
+          />
+        ) : null}
         {privacyOptions ? (
           <MenuRow
             icon="shield-checkmark-outline"

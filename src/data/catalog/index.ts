@@ -253,7 +253,12 @@ export function resolveCar(selection: CarSelection): ResolvedCar | null {
 
 /** 차량 전체 이름 (예: '현대 아반떼 CN7') */
 export function formatCarName(car: ResolvedCar): string {
+  return formatGenerationName(car.maker, car.generation);
+}
+
+/** 제조사 이름을 붙인 세대 이름 (예: 'BMW X7 (G07)') */
+export function formatGenerationName(maker: Maker, generation: Generation): string {
   // 세대 이름이 이미 제조사 이름으로 시작하면(예: 제네시스 DH) 한 번만 쓴다
-  if (car.generation.name.startsWith(car.maker.name)) return car.generation.name;
-  return `${car.maker.name} ${car.generation.name}`;
+  if (generation.name.startsWith(maker.name)) return generation.name;
+  return `${maker.name} ${generation.name}`;
 }

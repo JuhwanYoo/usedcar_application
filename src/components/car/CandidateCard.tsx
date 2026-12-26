@@ -1,8 +1,10 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { CarPhoto } from '@/components/car/CarPhoto';
 import { AppText } from '@/components/ui/AppText';
 import { BODY_LABEL, formatCarName, SEGMENT_LABEL } from '@/data/catalog';
+import { getGenerationPhoto } from '@/data/photos';
 import { formatKmShort, formatManwon, formatWonAsManwon } from '@/domain/format';
 import { describeCar } from '@/domain/selection';
 import type { ResolvedCar } from '@/domain/types';
@@ -19,6 +21,8 @@ interface CandidateCardProps {
   /** 카드를 눌렀을 때(시세 보기) */
   onPress: () => void;
   onToggleCompare: () => void;
+  /** 차량 사진 자리를 둔다. 사진이 없는 차는 빈 자리로 채운다 */
+  showPhoto?: boolean;
 }
 
 /** 예산 목록의 차량 한 대 */
@@ -29,6 +33,7 @@ export function CandidateCard({
   compared,
   onPress,
   onToggleCompare,
+  showPhoto,
 }: CandidateCardProps) {
   const name = formatCarName(car);
   return (
@@ -39,15 +44,22 @@ export function CandidateCard({
         accessibilityLabel={`${name}, ${describeCar(car)}, 추정 시세 ${formatManwon(priceManwon)}, 월 유지비 약 ${formatWonAsManwon(monthlyWon)}`}
         accessibilityHint="이 차의 시세를 자세히 봅니다"
         style={({ pressed }) => [styles.main, pressed ? styles.pressed : null]}>
-        <AppText variant="caption" color="textTertiary">
-          {SEGMENT_LABEL[car.model.segment]} · {BODY_LABEL[car.model.body]}
-        </AppText>
-        <AppText variant="h3" numberOfLines={1} style={styles.name}>
-          {name}
-        </AppText>
-        <AppText variant="label" weight="regular" color="textSecondary">
-          {describeCar(car)} · {formatKmShort(car.selection.mileageKm)}
-        </AppText>
+        <View style={styles.top}>
+          {showPhoto ? (
+            <CarPhoto photo={getGenerationPhoto(car.model.id, car.generation.id)} name={name} size="card" />
+          ) : null}
+          <View style={styles.topText}>
+            <AppText variant="caption" color="textTertiary" style={styles.kind}>
+              {SEGMENT_LABEL[car.model.segment]} · {BODY_LABEL[car.model.body]}
+            </AppText>
+            <AppText variant="h3" numberOfLines={showPhoto ? 2 : 1} style={showPhoto ? styles.nameWithPhoto : styles.name}>
+              {name}
+            </AppText>
+            <AppText variant="label" weight="regular" color="textSecondary">
+              {describeCar(car)} · {formatKmShort(car.selection.mileageKm)}
+            </AppText>
+          </View>
+        </View>
 
         <View style={styles.bottom}>
           <AppText variant="h2">{formatManwon(priceManwon)}</AppText>
@@ -91,11 +103,27 @@ const styles = StyleSheet.create({
   pressed: {
     opacity: 0.6,
   },
+  top: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: spacing.md,
+  },
+  topText: {
+    flex: 1,
+  },
+  kind: {
+    // 오른쪽 위 '비교' 버튼과 겹치지 않게 한다
+    paddingRight: 72,
+  },
   name: {
     marginTop: 2,
     marginBottom: 2,
-    // 오른쪽 위 '비교' 버튼과 겹치지 않게 한다
     paddingRight: 72,
+  },
+  // 사진이 있으면 이름이 '비교' 버튼 아래 줄에 오므로 폭을 다 쓴다
+  nameWithPhoto: {
+    marginTop: spacing.xs,
+    marginBottom: 2,
   },
   bottom: {
     flexDirection: 'row',

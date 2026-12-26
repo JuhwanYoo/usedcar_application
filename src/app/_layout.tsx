@@ -83,6 +83,7 @@ export default function RootLayout() {
             <Stack.Screen name="select-car/[modelId]" options={{ title: '세부 선택' }} />
             <Stack.Screen name="compare" options={{ title: '차량 비교' }} />
             <Stack.Screen name="guide" options={{ title: '계산 기준' }} />
+            <Stack.Screen name="photo-credits" options={{ title: '사진 출처' }} />
             <Stack.Screen name="+not-found" options={{ title: '화면을 찾을 수 없어요' }} />
           </Stack>
         </View>

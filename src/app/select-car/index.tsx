@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { type ReactNode, useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
+import { CarPhoto } from '@/components/car/CarPhoto';
 import { AppText } from '@/components/ui/AppText';
 import { Card } from '@/components/ui/Card';
 import { Chip } from '@/components/ui/Chip';
@@ -18,6 +19,7 @@ import {
   SEGMENT_LABEL,
 } from '@/data/catalog';
 import { normalizeSearchText, searchModels } from '@/data/catalog/search';
+import { getModelPhoto } from '@/data/photos';
 import type { CarModel, MakerId } from '@/domain/types';
 import { useAppStore } from '@/state/store';
 import { colors, fonts, radius, spacing } from '@/theme';
@@ -59,6 +61,8 @@ export default function SelectCarScreen() {
   // 검색 결과가 너무 많으면 앞쪽만 보여준다
   const models = searching ? found.slice(0, MAX_SEARCH_RESULTS) : found;
   const hiddenCount = found.length - models.length;
+  // 사진이 하나도 없는 목록에는 빈 사진 자리를 두지 않는다
+  const showPhotos = models.some((model) => getModelPhoto(model) !== null);
 
   return (
     <Screen safeBottom testID="select-car">
@@ -148,6 +152,13 @@ export default function SelectCarScreen() {
                 pressed ? styles.modelRowPressed : null,
               ]}
               testID={`model-${model.id}`}>
+              {showPhotos ? (
+                <CarPhoto
+                  photo={getModelPhoto(model)}
+                  name={`${getMaker(model.maker).name} ${model.name}`}
+                  size="thumb"
+                />
+              ) : null}
               <View style={styles.modelText}>
                 <AppText variant="body" weight="semibold">
                   {searching ? `${getMaker(model.maker).name} ${model.name}` : model.name}
@@ -246,7 +257,7 @@ const styles = StyleSheet.create({
   modelRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.sm,
+    gap: spacing.md,
     minHeight: 60,
     paddingHorizontal: spacing.xl,
     paddingVertical: spacing.md,

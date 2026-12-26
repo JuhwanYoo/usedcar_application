@@ -178,7 +178,7 @@ function PriceResult({ car }: { car: ResolvedCar }) {
 
   return (
     <Screen title="시세 조회" safeTop testID="price-result">
-      <CarSummaryCard car={car} onChange={() => router.push('/select-car')} />
+      <CarSummaryCard car={car} onChange={() => router.push('/select-car')} showPhoto />
 
       <Card>
         <AppText variant="label" color="textSecondary">

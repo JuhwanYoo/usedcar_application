@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { CarPhoto } from '@/components/car/CarPhoto';
 import { CostCompareChart } from '@/components/charts/CostCompareChart';
 import { getCostSegments } from '@/components/charts/costSegments';
 import { AppText } from '@/components/ui/AppText';
@@ -11,6 +12,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { InfoNote } from '@/components/ui/InfoNote';
 import { Screen } from '@/components/ui/Screen';
 import { BODY_LABEL, formatCarName, resolveCar, SEGMENT_LABEL } from '@/data/catalog';
+import { getGenerationPhoto } from '@/data/photos';
 import { makeSelectionKey } from '@/domain/budget';
 import { formatKm, formatKmShort, formatManwon, formatNumber, formatWonAsManwon } from '@/domain/format';
 import { EXPERIENCE_LABEL, GRADE_LABEL, SCOPE_LABEL } from '@/domain/selection';
@@ -160,6 +162,11 @@ export default function CompareScreen() {
     );
   }
 
+  // 사진이 있는 차가 한 대라도 있으면 모든 칸에 사진 자리를 둬서 줄을 맞춘다
+  const showPhotos = entries.some(
+    (entry) => getGenerationPhoto(entry.car.model.id, entry.car.generation.id) !== null,
+  );
+
   return (
     <Screen safeBottom testID="compare-screen">
       <Card title="연간 유지비" description="막대를 누르면 항목별 금액을 볼 수 있어요">
@@ -179,6 +186,13 @@ export default function CompareScreen() {
             <View style={styles.labelCell} />
             {entries.map((entry) => (
               <View key={entry.key} style={[styles.cell, styles.headCell]}>
+                {showPhotos ? (
+                  <CarPhoto
+                    photo={getGenerationPhoto(entry.car.model.id, entry.car.generation.id)}
+                    name={formatCarName(entry.car)}
+                    size="thumb"
+                  />
+                ) : null}
                 <AppText variant="label" weight="semibold" align="center" numberOfLines={3}>
                   {formatCarName(entry.car)}
                 </AppText>

@@ -16,6 +16,7 @@ import { Field } from '@/components/ui/Field';
 import { ScreenTitle } from '@/components/ui/Screen';
 import { SliderRow } from '@/components/ui/SliderRow';
 import { BODY_LABEL, BODY_ORDER, formatCarName, FUEL_LABEL, SEGMENT_LABEL } from '@/data/catalog';
+import { PHOTO_COUNT } from '@/data/photos';
 import {
   buildSegmentLadder,
   DEFAULT_LOWER_RATIO,
@@ -369,6 +370,7 @@ export default function BudgetScreen() {
               compared={compare.some((selection) => isSameCar(selection, item.candidate.car.selection))}
               onPress={() => onOpenCar(item.candidate)}
               onToggleCompare={() => onToggleCompare(item.candidate)}
+              showPhoto={PHOTO_COUNT > 0}
             />
           )
         }

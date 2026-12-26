@@ -1,8 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { CarPhoto } from '@/components/car/CarPhoto';
 import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -11,12 +12,14 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Screen } from '@/components/ui/Screen';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import {
+  formatGenerationName,
   formatGenerationYears,
   getGenerationYears,
   getMaker,
   getModel,
   getVariantsForYear,
 } from '@/data/catalog';
+import { getGenerationPhoto } from '@/data/photos';
 import { formatManwon } from '@/domain/format';
 import { estimatePrice, getNewPriceManwon } from '@/domain/price';
 import {
@@ -108,6 +111,8 @@ function DetailForm({ model }: { model: CarModel }) {
       ? { ...draft, mileageKm: current.mileageKm, accident: current.accident }
       : draft;
   const price = estimatePrice({ maker, model, generation, variant, selection }, now);
+  // 세대마다 생김새가 달라서 사진을 함께 보여준다. 사진이 하나도 없는 차종은 빈 자리를 두지 않는다
+  const showPhotos = model.generations.some((item) => getGenerationPhoto(model.id, item.id) !== null);
 
   const onSelectGeneration = (next: Generation) => {
     const year = getDefaultYear(next, now);
@@ -155,6 +160,15 @@ function DetailForm({ model }: { model: CarModel }) {
                 subtitle={formatGenerationYears(item)}
                 selected={item.id === generation.id}
                 onPress={() => onSelectGeneration(item)}
+                leading={
+                  showPhotos ? (
+                    <CarPhoto
+                      photo={getGenerationPhoto(model.id, item.id)}
+                      name={formatGenerationName(maker, item)}
+                      size="card"
+                    />
+                  ) : undefined
+                }
                 testID={`generation-${item.id}`}
               />
             ))}
@@ -223,12 +237,15 @@ function OptionRow({
   subtitle,
   selected,
   onPress,
+  leading,
   testID,
 }: {
   title: string;
   subtitle: string;
   selected: boolean;
   onPress: () => void;
+  /** 글자 앞에 두는 요소 (사진 등) */
+  leading?: ReactNode;
   testID?: string;
 }) {
   return (
@@ -243,6 +260,7 @@ function OptionRow({
         pressed ? styles.optionPressed : null,
       ]}
       testID={testID}>
+      {leading}
       <View style={styles.optionText}>
         <AppText variant="body" weight={selected ? 'semibold' : 'medium'} color={selected ? 'primaryInk' : 'text'}>
           {title}
