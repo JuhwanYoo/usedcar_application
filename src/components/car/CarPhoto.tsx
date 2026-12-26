@@ -9,9 +9,10 @@ import { colors, radius, spacing } from '@/theme';
 /**
  * thumb: 목록 한 줄에 들어가는 작은 사진
  * card: 카드 안에 들어가는 조금 큰 사진
+ * tile: 격자 칸의 윗부분을 채우는 사진 (모서리는 칸이 둥글게 자른다)
  * hero: 카드 폭을 다 쓰는 큰 사진
  */
-export type CarPhotoSize = 'thumb' | 'card' | 'hero';
+export type CarPhotoSize = 'thumb' | 'card' | 'tile' | 'hero';
 
 interface CarPhotoProps {
   /** 없으면 자동차 아이콘이 들어간 빈 자리를 보여준다 */
@@ -25,13 +26,29 @@ interface CarPhotoProps {
 const PLACEHOLDER_ICON_SIZE: Record<CarPhotoSize, number> = {
   thumb: 22,
   card: 28,
+  tile: 32,
   hero: 44,
 };
+
+/**
+ * 사진의 가로세로 비율은 1.3 ~ 2.0 사이에 퍼져 있고 절반쯤이 1.7 안팎이다.
+ * 작은 사진은 줄을 맞추려고 모두 이 비율로 잘라 보여준다(가운데를 남긴다).
+ */
+const SMALL_ASPECT = 1.7;
+
+/** 큰 사진은 잘리지 않게 원본 비율을 따르되, 너무 높아지거나 납작해지지 않게 이 범위 안에서만 바꾼다 */
+const HERO_MIN_ASPECT = 1.4;
+const HERO_MAX_ASPECT = 2;
+
+function heroAspect(photo: CarPhotoInfo | null): number {
+  if (!photo) return HERO_MAX_ASPECT;
+  return Math.min(HERO_MAX_ASPECT, Math.max(HERO_MIN_ASPECT, photo.aspectRatio));
+}
 
 /** 차량 사진. 사진이 없는 차는 같은 크기의 빈 자리로 채워서 줄이 흐트러지지 않게 한다 */
 export function CarPhoto({ photo, name, size, style }: CarPhotoProps) {
   return (
-    <View style={[styles.frame, styles[size], style]}>
+    <View style={[styles.frame, styles[size], size === 'hero' ? { aspectRatio: heroAspect(photo) } : null, style]}>
       {photo ? (
         <Image
           source={photo.source}
@@ -86,20 +103,22 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     backgroundColor: colors.surfaceMuted,
   },
-  // 사진은 대부분 가로 3:2 안팎이라 작은 사진은 3:2, 큰 사진은 위아래를 조금 잘라 16:9 로 보여준다
   thumb: {
-    width: 72,
-    height: 48,
+    width: 80,
+    aspectRatio: SMALL_ASPECT,
     borderRadius: radius.sm,
   },
   card: {
-    width: 96,
-    height: 64,
+    width: 104,
+    aspectRatio: SMALL_ASPECT,
     borderRadius: radius.sm,
+  },
+  tile: {
+    width: '100%',
+    aspectRatio: SMALL_ASPECT,
   },
   hero: {
     width: '100%',
-    aspectRatio: 16 / 9,
     borderRadius: radius.md,
   },
   image: {

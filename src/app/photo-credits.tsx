@@ -28,8 +28,9 @@ export default function PhotoCreditsScreen() {
     <View style={styles.header}>
       <Card>
         <AppText variant="body" color="textSecondary">
-          차량 사진은 위키미디어 공용(Wikimedia Commons)에 공개된 사진을 크기만 줄여서 실었어요. 사진의 저작권은 각
-          저작자에게 있고, 사진마다 아래에 적힌 라이선스를 따라요.
+          차량 사진은 위키미디어 공용(Wikimedia Commons)에 공개된 사진이에요. 크기를 줄이고 번호판과 배경에 찍힌
+          사람을 흐리게 한 것 말고는 그대로 실었어요. 사진의 저작권은 각 저작자에게 있고, 사진마다 아래에 적힌
+          라이선스를 따라요.
         </AppText>
         <AppText variant="body" color="textSecondary" style={styles.paragraph}>
           사진은 그 세대를 대표하는 한 장이에요. 실제 매물과 색상·트림·연식이 다를 수 있고, 해외에서 판매된 모델의

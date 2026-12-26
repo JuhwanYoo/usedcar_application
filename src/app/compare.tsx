@@ -191,6 +191,7 @@ export default function CompareScreen() {
                     photo={getGenerationPhoto(entry.car.model.id, entry.car.generation.id)}
                     name={formatCarName(entry.car)}
                     size="thumb"
+                    style={styles.headPhoto}
                   />
                 ) : null}
                 <AppText variant="label" weight="semibold" align="center" numberOfLines={3}>
@@ -314,6 +315,11 @@ const styles = StyleSheet.create({
     paddingTop: spacing.sm,
     paddingBottom: spacing.md,
     gap: spacing.sm,
+  },
+  // 칸 폭에 맞춘다. 좁은 화면에서 세 대를 놓아도 옆 칸으로 넘치지 않는다
+  headPhoto: {
+    width: '100%',
+    maxWidth: 104,
   },
   removeButton: {
     flexDirection: 'row',

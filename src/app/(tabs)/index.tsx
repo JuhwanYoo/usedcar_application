@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import { CarPhoto } from '@/components/car/CarPhoto';
 import { CarSummaryCard } from '@/components/car/CarSummaryCard';
 import { Meter } from '@/components/charts/Meter';
 import { PriceTrendChart } from '@/components/charts/PriceTrendChart';
@@ -25,6 +26,7 @@ import {
   getModel,
   SEGMENT_LABEL,
 } from '@/data/catalog';
+import { getModelPhoto } from '@/data/photos';
 import { POPULAR_MODEL_IDS } from '@/data/popular';
 import {
   formatKm,
@@ -78,6 +80,8 @@ function PriceIntro() {
   const popular = POPULAR_MODEL_IDS.map((id) => getModel(id)).filter(
     (model): model is CarModel => model !== undefined,
   );
+  // 사진이 하나도 없으면 빈 자리만 늘어서므로 글자만 보여준다
+  const showPhotos = popular.some((model) => getModelPhoto(model) !== null);
 
   return (
     <Screen title="시세 조회" subtitle="중고차 시세와 유지비를 한 번에" safeTop testID="price-intro">
@@ -92,26 +96,6 @@ function PriceIntro() {
           onPress={() => router.push('/select-car')}
           testID="open-select-car"
         />
-      </Card>
-
-      <Card title="많이 찾는 차" description="눌러서 바로 시세를 확인해 보세요">
-        <View style={styles.popularGrid}>
-          {popular.map((model) => (
-            <Pressable
-              key={model.id}
-              onPress={() => setSelection(createDefaultSelection(model, now))}
-              accessibilityRole="button"
-              accessibilityLabel={`${getMaker(model.maker).name} ${model.name} 시세 보기`}
-              style={({ pressed }) => [styles.popularItem, pressed ? styles.pressed : null]}>
-              <AppText variant="body" weight="semibold" numberOfLines={1}>
-                {model.name}
-              </AppText>
-              <AppText variant="caption" color="textTertiary" numberOfLines={1}>
-                {getMaker(model.maker).name} · {SEGMENT_LABEL[model.segment]} {BODY_LABEL[model.body]}
-              </AppText>
-            </Pressable>
-          ))}
-        </View>
       </Card>
 
       <Pressable
@@ -132,6 +116,35 @@ function PriceIntro() {
         </View>
         <Ionicons name="chevron-forward" size={20} color={colors.textTertiary} />
       </Pressable>
+
+      <Card title="많이 찾는 차" description="눌러서 바로 시세를 확인해 보세요">
+        <View style={styles.popularGrid}>
+          {popular.map((model) => {
+            const makerName = getMaker(model.maker).name;
+            return (
+              <Pressable
+                key={model.id}
+                onPress={() => setSelection(createDefaultSelection(model, now))}
+                accessibilityRole="button"
+                accessibilityLabel={`${makerName} ${model.name} 시세 보기`}
+                style={({ pressed }) => [styles.popularItem, pressed ? styles.pressed : null]}
+                testID={`popular-${model.id}`}>
+                {showPhotos ? (
+                  <CarPhoto photo={getModelPhoto(model)} name={`${makerName} ${model.name}`} size="tile" />
+                ) : null}
+                <View style={styles.popularText}>
+                  <AppText variant="body" weight="semibold" numberOfLines={1}>
+                    {model.name}
+                  </AppText>
+                  <AppText variant="caption" color="textTertiary" numberOfLines={1}>
+                    {makerName} · {SEGMENT_LABEL[model.segment]} {BODY_LABEL[model.body]}
+                  </AppText>
+                </View>
+              </Pressable>
+            );
+          })}
+        </View>
+      </Card>
     </Screen>
   );
 }
@@ -349,12 +362,15 @@ const styles = StyleSheet.create({
   popularItem: {
     flexGrow: 1,
     flexBasis: '45%',
+    borderRadius: radius.md,
+    backgroundColor: colors.surfaceMuted,
+    overflow: 'hidden',
+  },
+  popularText: {
     minHeight: 60,
     justifyContent: 'center',
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
-    borderRadius: radius.md,
-    backgroundColor: colors.surfaceMuted,
     gap: 2,
   },
   pressed: {

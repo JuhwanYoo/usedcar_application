@@ -49,9 +49,11 @@ export function CandidateCard({
             <CarPhoto photo={getGenerationPhoto(car.model.id, car.generation.id)} name={name} size="card" />
           ) : null}
           <View style={styles.topText}>
-            <AppText variant="caption" color="textTertiary" style={styles.kind}>
-              {SEGMENT_LABEL[car.model.segment]} · {BODY_LABEL[car.model.body]}
-            </AppText>
+            <View style={showPhoto ? styles.kindRow : null}>
+              <AppText variant="caption" color="textTertiary" numberOfLines={1} style={styles.kind}>
+                {SEGMENT_LABEL[car.model.segment]} · {BODY_LABEL[car.model.body]}
+              </AppText>
+            </View>
             <AppText variant="h3" numberOfLines={showPhoto ? 2 : 1} style={showPhoto ? styles.nameWithPhoto : styles.name}>
               {name}
             </AppText>
@@ -89,6 +91,11 @@ export function CandidateCard({
   );
 }
 
+/** '비교' 버튼의 높이 */
+const COMPARE_HEIGHT = 32;
+/** 카드 안쪽 여백과 '비교' 버튼 자리의 차이. 버튼은 글보다 이만큼 위에서 시작한다 */
+const COMPARE_INSET = spacing.lg - spacing.md;
+
 const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.surface,
@@ -115,14 +122,19 @@ const styles = StyleSheet.create({
     // 오른쪽 위 '비교' 버튼과 겹치지 않게 한다
     paddingRight: 72,
   },
+  // 사진이 있을 때: 분류 줄을 '비교' 버튼과 같은 높이 가운데에 두어, 이름이 버튼 아래에서 시작하게 한다
+  kindRow: {
+    minHeight: COMPARE_HEIGHT - 2 * COMPARE_INSET,
+    justifyContent: 'center',
+  },
   name: {
     marginTop: 2,
     marginBottom: 2,
     paddingRight: 72,
   },
-  // 사진이 있으면 이름이 '비교' 버튼 아래 줄에 오므로 폭을 다 쓴다
+  // 사진이 있으면 글 칸이 좁다. 이름을 '비교' 버튼 아래 줄로 내려서 폭을 다 쓴다
   nameWithPhoto: {
-    marginTop: spacing.xs,
+    marginTop: COMPARE_INSET + spacing.xs,
     marginBottom: 2,
   },
   bottom: {
@@ -140,7 +152,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    minHeight: 32,
+    minHeight: COMPARE_HEIGHT,
     paddingHorizontal: spacing.sm + 2,
     borderRadius: radius.pill,
     borderWidth: 1,

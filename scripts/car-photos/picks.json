@@ -1,1 +1,1604 @@
-{}
+{
+  "casper/ax1": {
+    "file": "Hyundai Casper Active AX1 Atlas White (1) (cropped).jpg"
+  },
+  "casper-electric/ax1-ev": {
+    "file": "Hyundai Inster DSC 8778 (cropped).jpg"
+  },
+  "accent/rb": {
+    "file": "2014 Hyundai Accent (RB2 MY14) Active sedan (2015-08-07) 01.jpg"
+  },
+  "avante/hd": {
+    "file": "20100731 hyundai avante 1.jpg"
+  },
+  "avante/md": {
+    "file": "0 Hyundai Avante (MD) 1.jpg"
+  },
+  "avante/ad": {
+    "file": "0 Hyundai Avante (AD) 1.jpg"
+  },
+  "avante/ad-fl": {
+    "file": "2019 Hyundai Avante facelift front.jpg"
+  },
+  "avante/cn7": {
+    "file": "Hyundai Avante CN7 white (1) (cropped).jpg"
+  },
+  "avante/cn7-fl": {
+    "file": "0 Hyundai Avante (CN7) FL 1.jpg"
+  },
+  "avante/cn8": {
+    "file": "Hyundai Avante 2.0 Inspiration CN8 Atlas White (3).jpg"
+  },
+  "i30/fd": {
+    "file": "Hyundai i30 front 20070928.jpg"
+  },
+  "i30/gd": {
+    "file": "2015 Hyundai i30 (GD3 Series II MY16) Active X 5-door hatchback (2015-08-07) 01.jpg"
+  },
+  "i30/pd": {
+    "file": "2018 Hyundai i30 SE Nav T-GDi 1.3 Front.jpg"
+  },
+  "veloster/fs": {
+    "file": "2013 Hyundai Veloster Sport GDi 1.6 Front.jpg"
+  },
+  "veloster/js": {
+    "file": "Hyundai Veloster 1.4T JS Ignite Flame (1) (cropped).jpg"
+  },
+  "ioniq/ae": {
+    "file": "2020 Hyundai Ioniq Hybrid, front 11.7.22.jpg"
+  },
+  "sonata/nf": {
+    "file": "20100801 hyundai sonata 01.jpg"
+  },
+  "sonata/yf": {
+    "file": "0 Hyundai Sonata (YF) 1.jpg"
+  },
+  "sonata/lf": {
+    "file": "0 Hyundai Sonata (LF) 1.jpg"
+  },
+  "sonata/lf-fl": {
+    "file": "2018 Hyundai Sonata (LF4 MY18) Active 2.4 sedan (2018-10-22) 01.jpg"
+  },
+  "sonata/dn8": {
+    "file": "2020 Hyundai Sonata SEL (Quartz White), front right.jpg"
+  },
+  "sonata/dn8-fl": {
+    "file": "0 Hyundai Sonata (DN8) fl 1.jpg"
+  },
+  "i40/vf": {
+    "file": "2015 Hyundai i40 Premium CRDi Blue Drive 1.7 Front.jpg"
+  },
+  "grandeur/tg": {
+    "file": "Hyundai Grandeur TG PE Slick Silver (front).jpg"
+  },
+  "grandeur/hg": {
+    "file": "00 HYUNDAI HG 1.jpg"
+  },
+  "grandeur/ig": {
+    "file": "Hyundai Grandeur 3.0 IG Khaki Metal (1).jpg"
+  },
+  "grandeur/ig-fl": {
+    "file": "Hyundai grandeur ig fl white (1) (cropped).jpg"
+  },
+  "grandeur/gn7": {
+    "file": "Hyundai Grandeur Calligraphy GN7 Yugi Bronze Matte (1).jpg"
+  },
+  "grandeur/gn7-fl": {
+    "file": "Hyundai Grandeur 2.5 Calligraphy GN7 PE Nocturne Gray Metallic (3).jpg"
+  },
+  "aslan/ag": {
+    "file": "Hyundai Aslan G330 AG white (1).jpg"
+  },
+  "equus/vi": {
+    "file": "00 hyundai equus vl 01.jpg"
+  },
+  "genesis-coupe/bk": {
+    "file": "2013 Hyundai Genesis Coupe 3.8 R-Spec -- 06-15-2012 1.JPG"
+  },
+  "venue/qx": {
+    "file": "2020-21 Hyundai Venue 1.6 Red colour front view in Brunei (cropped).jpg"
+  },
+  "kona/os": {
+    "file": "Hyundai kona front-side (cropped).jpg"
+  },
+  "kona/sx2": {
+    "file": "Hyundai Kona (SX2) IMG 8762 (cropped).jpg"
+  },
+  "kona-electric/os-ev": {
+    "file": "2020 Hyundai Kona Electric in Chalk White, front left.jpg"
+  },
+  "kona-electric/sx2-ev": {
+    "file": "23 Hyundai Kona Electric (SX2) 1.jpg"
+  },
+  "tucson/lm": {
+    "file": "Hyundai ix35 2.0 4WD Premium – Frontansicht (1), 29. Mai 2011, Heiligenhaus.jpg"
+  },
+  "tucson/tl": {
+    "file": "2015 Hyundai Tucson SE NAV CRDi 2.0 Front.jpg"
+  },
+  "tucson/nx4": {
+    "file": "00 HYUNDAI NX4 1.jpg"
+  },
+  "tucson/nx5": {
+    "file": "2027 Hyundai The all-new TUCSON (NX5) blue South Korea Front left.jpg"
+  },
+  "santafe/cm": {
+    "file": "2006-2007 Hyundai Santa Fe (CM) Elite wagon 01.jpg"
+  },
+  "santafe/dm": {
+    "file": "2016 Hyundai Santa-Fe (DM3 Series II) Elite CRDi wagon (2017-12-09) 01.jpg"
+  },
+  "santafe/tm": {
+    "file": "2019 Hyundai Santa Fe HTRAC Front.jpg"
+  },
+  "santafe/tm-fl": {
+    "file": "Hyundai Santa Fe (TM) PHEV FL 1X7A7084.jpg"
+  },
+  "santafe/mx5": {
+    "file": "2023 Hyundai Santa Fe (MX5) 1.jpg"
+  },
+  "maxcruz/nc": {
+    "file": "00 hyundai maxcruz 1.jpg"
+  },
+  "veracruz/en": {
+    "file": "0 Hyundai Veracruz 1.jpg"
+  },
+  "palisade/lx2": {
+    "file": "Hyundai Palisade Calligraphy in White (front left).jpg"
+  },
+  "palisade/lx2-fl": {
+    "file": "2023 Hyundai Palisade Ultimate Calligraphy in Typhoon Silver, front right, 2024-03-31.jpg"
+  },
+  "palisade/lx3": {
+    "file": "2026 Hyundai Palisade Calligraphy, front right, 09-12-2026.jpg"
+  },
+  "staria/us4": {
+    "file": "Hyundai Staria Tourer US4 Creamy White (1) (cropped).jpg"
+  },
+  "staria/us4-fl": {
+    "file": "Hyundai Staria US4 PE 1.6T Premium Plus Hybrid Clazzi Blue Pearl 01.jpg"
+  },
+  "ioniq5/ne": {
+    "file": "2021 Hyundai Ioniq 5 (France) front view.jpg"
+  },
+  "ioniq6/ce": {
+    "file": "0 Hyundai Ioniq 6 1.jpg"
+  },
+  "ioniq9/me": {
+    "file": "Hyundai IONIQ 9 Calligraphy ME1 Celadon Gray Matte (9) (cropped).jpg"
+  },
+  "morning/sa": {
+    "file": "2009 Kia Picanto Strike 1.1 Front.jpg"
+  },
+  "morning/ta": {
+    "file": "2012 Kia Picanto Halo Ecodynamics 1.2 Front.jpg"
+  },
+  "morning/ja": {
+    "file": "2018 Kia Picanto 3 Automatic 1.2 Front.jpg"
+  },
+  "morning/ja-fl": {
+    "file": "2022 Kia Picanto GT-Line 1.0 Front.jpg"
+  },
+  "morning/ja-fl2": {
+    "file": "2024 Kia Picanto (JA) Rutesheimer Autoschau 2025 DSC 9198.jpg"
+  },
+  "ray/tam": {
+    "file": "0 Kia Ray 1.jpg"
+  },
+  "ray/tam-fl": {
+    "file": "KIA THE NEW RAY 201806 001.jpg"
+  },
+  "ray/tam-fl2": {
+    "file": "Kia Ray TAM PE2 Clear White (8) (cropped).jpg"
+  },
+  "ray-ev/tam-ev": {
+    "file": "Kia Ray EV TAM EV PE Smoke Blue (3).jpg"
+  },
+  "pride/jb": {
+    "file": "Kia Rio DE 01.jpg"
+  },
+  "pride/ub": {
+    "file": "2012 Kia Rio (UB MY12) Si sedan (2016-01-04) 01.jpg"
+  },
+  "forte/td": {
+    "file": "2010 Kia Forte EX -- 10-26-2010 1.jpg"
+  },
+  "k3/yd": {
+    "file": "2014 Kia Cerato (YD MY15) S hatchback (2015-07-16) 01.jpg"
+  },
+  "k3/bd": {
+    "file": "2019 Kia Forte EX, front 5.19.20 (cropped).jpg"
+  },
+  "k3/bd-fl": {
+    "file": "00 KIA K3 FL 1.jpg"
+  },
+  "soul/am": {
+    "file": "Kia Soul AM Vanilla Beige (1) (cropped).jpg"
+  },
+  "soul/ps": {
+    "file": "Kia Soul 1.6 GDI Spirit (II) – Frontansicht, 17. April 2014, Düsseldorf.jpg"
+  },
+  "soul/sk3": {
+    "file": "2020 Kia Soul S, front 9.4.19.jpg"
+  },
+  "soul-ev/ps-ev": {
+    "file": "2019 Kia Soul EV Front.jpg"
+  },
+  "soul-ev/sk3-ev": {
+    "file": "2020 Kia Soul First Edition EV Front.jpg"
+  },
+  "k5/tf": {
+    "file": "2015 Kia Optima (TF MY15) Si sedan (2017-08-12) 01.jpg"
+  },
+  "k5/jf": {
+    "file": "2015 Kia Optima 3 ISG CRDi 1.7 Front.jpg"
+  },
+  "k5/dl3": {
+    "file": "Kia K5 Hybrid DL3 White (1) (cropped).jpg"
+  },
+  "k5/dl3-fl": {
+    "file": "2024 Kia K5 (DL3) 1.jpg"
+  },
+  "stinger/ck": {
+    "file": "2023 Kia Stinger GT-Line, front left, 07-21-2024 (cropped).jpg"
+  },
+  "k7/vg": {
+    "file": "0 Kia K7 (VG) hybrid 1.jpg"
+  },
+  "k7/yg": {
+    "file": "2017 Kia Cadenza Premium in Clear White, Front Left, 08-02-2022.jpg"
+  },
+  "k7/yg-fl": {
+    "file": "Kia K7 YG FL white (cropped).jpg"
+  },
+  "k8/gl3": {
+    "file": "Kia K8 Hybrid GL3 HEV white (1).jpg"
+  },
+  "k9/kh": {
+    "file": "Kia K9 3.3 GDi KH Mineral Silver (1).jpg"
+  },
+  "k9/rj": {
+    "file": "0 Kia K9 (RJ) 1.jpg"
+  },
+  "stonic/yb": {
+    "file": "2021 Kia Stonic 2 facelift 1.0 Front.jpg"
+  },
+  "niro/de": {
+    "file": "2017 Kia Niro First Edition S-A 1.6 Front.jpg"
+  },
+  "niro/sg2": {
+    "file": "Kia Niro (SG2) PHEV 1X7A6472 (cropped).jpg"
+  },
+  "niro/sg2-fl": {
+    "file": "2026 Kia Niro (SG2) Hybrid Auto Zuerich 2026 IMG 8519.jpg"
+  },
+  "niro-ev/de-ev": {
+    "file": "0 Kia Niro EV (DE) 1.jpg"
+  },
+  "niro-ev/sg2-ev": {
+    "file": "0 Kia Niro EV (SG2) 1.jpg"
+  },
+  "seltos/sp2": {
+    "file": "2021 Kia Seltos Base grey front view in Brunei.jpg"
+  },
+  "seltos/sp2-fl": {
+    "file": "2024 Kia Seltos EX, front right, 03-15-2026.jpg"
+  },
+  "seltos/sp3": {
+    "file": "Kia Seltos (SP3) IMG 7812.jpg"
+  },
+  "sportage/km": {
+    "file": "0 Kia Sportage (KM) 1.jpg"
+  },
+  "sportage/sl": {
+    "file": "2013 Kia Sportage 1 1.6 Front.jpg"
+  },
+  "sportage/ql": {
+    "file": "2019 Kia Sportage 2 CRDi ISG S-A 1.6 Front.jpg"
+  },
+  "sportage/nq5": {
+    "file": "00 Kia Sportage (NQ5) 1.jpg"
+  },
+  "sorento/xm": {
+    "file": "0 Kia Sorento (XM) 1.jpg"
+  },
+  "sorento/um": {
+    "file": "0 Kia Sorento (UM) 1.jpg"
+  },
+  "sorento/mq4": {
+    "file": "2023 Kia Sorento MQ4 1.jpg"
+  },
+  "sorento/mq4-fl": {
+    "file": "Kia Sorento 2.2 CRDi DCT AWD Platinum (IV, Facelift) – f 14102025.jpg"
+  },
+  "mohave/hm": {
+    "file": "00 Kia Mohave 1.jpg"
+  },
+  "mohave/hm-fl": {
+    "file": "Kia Mohave 3.0 D HM PE2 Snow White Pearl (34) (cropped).jpg"
+  },
+  "carens/un": {
+    "file": "2012 Kia Rondo7 (UN MY12) Si wagon (2015-07-14) 01.jpg"
+  },
+  "carens/rp": {
+    "file": "2017 Kia Carens 1 ISG 1.6 Front.jpg"
+  },
+  "carnival/vq": {
+    "file": "00 kia carnival r 1.jpg"
+  },
+  "carnival/yp": {
+    "file": "2018 Kia Carnival (YP MY19) S van (2018-10-01) 01.jpg"
+  },
+  "carnival/ka4": {
+    "file": "20201013 Kia Carnival Front Side (cropped).jpg"
+  },
+  "carnival/ka4-fl": {
+    "file": "2025 Kia Carnival Hybrid EX, front right, 10-12-2025.jpg"
+  },
+  "ev3/sv1": {
+    "file": "Kia EV3 Earth – f 21042025.jpg"
+  },
+  "ev4/ct": {
+    "file": "Kia EV4 GT-Line Automesse Ludwigsburg 2025 DSC 2535.jpg"
+  },
+  "ev5/ov": {
+    "file": "Kia EV5 OV Light Frost Blue 01.jpg"
+  },
+  "ev6/cv": {
+    "file": "Kia EV6 GT-Line CV Moonscape Gray Matte (1) (cropped).jpg"
+  },
+  "ev9/mv": {
+    "file": "Kia EV9 1X7A2472.jpg"
+  },
+  "tasman/tk": {
+    "file": "2025 Kia Tasman front.jpg"
+  },
+  "g70/ik": {
+    "file": "0 Genesis G70 1.jpg"
+  },
+  "g70/ik-fl": {
+    "file": "Genesis G70 IK PE Verbier White (1) (cropped).jpg"
+  },
+  "g80/bh": {
+    "file": "2013 Hyundai Genesis 3.8 sedan front left.jpg"
+  },
+  "g80/dh": {
+    "file": "2015 Hyundai Genesis 3.8L front.jpg"
+  },
+  "g80/dh-g80": {
+    "file": "2018 Genesis G80 3.8, Front Left, 09-30-2021.jpg"
+  },
+  "g80/rg3": {
+    "file": "2021 Genesis G80 2.5T AWD in Uyuni White, front right.jpg"
+  },
+  "g90/hi": {
+    "file": "00 genesis eq900 1 1.jpg"
+  },
+  "g90/hi-fl": {
+    "file": "2020 Genesis G90 3.3T (facelift) (2), front 1.23.20.jpg"
+  },
+  "g90/rs4": {
+    "file": "Genesis G90 3.5T RS4 Savile Silver (1) (cropped).jpg"
+  },
+  "gv60/jw": {
+    "file": "Genesis GV60 JW1 Uyuni White (1) (cropped).jpg"
+  },
+  "gv70/jk1": {
+    "file": "2022 Genesis GV70 AWD, front 12.15.21.jpg"
+  },
+  "gv80/jx1": {
+    "file": "2021 Genesis GV80 3.5T Advanced, front left, 09-09-2023.jpg"
+  },
+  "gv90/jg": {
+    "file": "Genesis GV90 JG1 Monash Silver (3).jpg"
+  },
+  "tivoli/x100": {
+    "file": "SsangYong Tivoli e-XDi 160 2WD Sapphire – Frontansicht, 12. September 2015, Münster.jpg"
+  },
+  "tivoli/x150": {
+    "file": "2020 SsangYong Tivoli FL Front.jpg"
+  },
+  "korando/c200": {
+    "file": "SsangYong Korando e-XDi 200 4WD Sapphire (V) – Frontansicht, 31. Dezember 2012, Düsseldorf.jpg"
+  },
+  "korando/c300": {
+    "file": "00 SsangYong korando 1.jpg"
+  },
+  "korando-ev/e100": {
+    "file": "KGM Korando e-Motion Auto Zuerich 2023 1X7A1044.jpg"
+  },
+  "torres/j100": {
+    "file": "0 SsangYong Torres 1.jpg"
+  },
+  "torres-evx/u100": {
+    "file": "KGM Torres EVX – f 01092025.jpg"
+  },
+  "actyon/c100": {
+    "file": "2007 SsangYong Actyon (C100) A230 wagon (2015-07-03) 01.jpg"
+  },
+  "actyon/j120": {
+    "file": "KGM Actyon AMA Marbach 2025 DSC 8612.jpg"
+  },
+  "rexton/y290": {
+    "file": "2014 Ssangyong Rexton EX 2.0 Front.jpg"
+  },
+  "rexton/y400": {
+    "file": "2018 SsangYong Rexton Ultimate Automatic 2.2 Front.jpg"
+  },
+  "rexton/y450": {
+    "file": "SsangYong Rexton (2nd generation) Facelift Automesse Ludwigsburg 2022 1X7A5964.jpg"
+  },
+  "korando-turismo/a150": {
+    "file": "00 SsangYong korando turismo 1.jpg"
+  },
+  "chairman-w/w200": {
+    "file": "20111014 ssangyong new chairman w 1.jpg"
+  },
+  "korando-sports/q100": {
+    "file": "0 SsangYong Actyon sports 1.jpg"
+  },
+  "korando-sports/q150": {
+    "file": "2017 SsangYong Musso EX 2.2 Front.jpg"
+  },
+  "rexton-sports/q200": {
+    "file": "2018 Ssangyong Musso Saracen Automatic 2.2 Front.jpg"
+  },
+  "rexton-sports/q250": {
+    "file": "Ssangyong Rexton Sports Q200 FL black (1).jpg"
+  },
+  "musso/q300": {
+    "file": "KGM Musso 2.0T Long Deck 4WD M9 Q300 Grand White (1).jpg"
+  },
+  "musso-ev/o100": {
+    "file": "KGM Musso EV 001 cropped.jpg"
+  },
+  "sm3/l38": {
+    "file": "Samsung SM3 (second generation) in White, front left.jpg"
+  },
+  "sm5/ex1": {
+    "file": "20110327 renault samsung sm5 new impression 1.jpg"
+  },
+  "sm5/l43": {
+    "file": "0 Samsung SM5 (third generation) 1.jpg"
+  },
+  "sm6/lfd": {
+    "file": "Renault Samsung SM6 2016 06 08 01.jpg"
+  },
+  "sm6/lfd-fl": {
+    "file": "00 samsung sm6 fl 1.jpg"
+  },
+  "sm7/ex2": {
+    "file": "00 SAMSUNG SM7 1.jpg"
+  },
+  "sm7/l47": {
+    "file": "RENAULT SAMSUNG SM7 L47 01.jpg"
+  },
+  "clio/b98": {
+    "file": "Renault Clio TCe 90 Luxe (IV) – Frontansicht, 17. Mai 2013, Münster.jpg"
+  },
+  "zoe/b10": {
+    "file": "Renault Zoe R110 Z.E. 50 Experience (Facelift) – f 22112020.jpg"
+  },
+  "qm3/j87": {
+    "file": "2014 Renault Captur Que S NRG 900cc Front.jpg"
+  },
+  "captur/jb": {
+    "file": "2020 Renault Captur S Edition Front (1).jpg"
+  },
+  "xm3/lj": {
+    "file": "Renault Arkana Mild Hybrid 140 EDC Techno (Facelift) – f 21042025.jpg"
+  },
+  "qm5/h45": {
+    "file": "Renault Koleos front.JPG"
+  },
+  "qm6/hzg": {
+    "file": "2023 Samsung QM6 FL2 1.jpg"
+  },
+  "grand-koleos/ah": {
+    "file": "Renault Grand Koleos 001.jpg"
+  },
+  "filante/oh": {
+    "file": "Renault Filante Hybrid E-Tech esprit Alpine 1955 AR2 Satin Universe White (4) (cropped).jpg"
+  },
+  "scenic/hcb": {
+    "file": "Renault Scénic E-Tech Electric 220 Long Range Techno – f 30062024.jpg"
+  },
+  "spark/m300": {
+    "file": "Chevrolet Spark LT+ 1.2 (Facelift) – Frontansicht, 4. Januar 2014, Düsseldorf.jpg"
+  },
+  "spark/m400": {
+    "file": "2016–2018 Chevrolet Spark LS (United States) front view (cropped).jpg"
+  },
+  "aveo/t300": {
+    "file": "2012 Chevrolet Aveo LTZ 1.4 Front.jpg"
+  },
+  "cruze/j300-lp": {
+    "file": "20100731 daewoo lacetti premiere 01.jpg"
+  },
+  "cruze/j300": {
+    "file": "2013 Chevrolet Cruze LTZ Automatic 1.8 Front.jpg"
+  },
+  "cruze/d2lc": {
+    "file": "2018 Chevrolet Cruze LT 1.4L front 1.22.19.jpg"
+  },
+  "malibu/v300": {
+    "file": "2013 Chevrolet Malibu Eco 1SA -- 02-29-2012 1.JPG"
+  },
+  "malibu/v400": {
+    "file": "2017 Chevrolet Malibu LT front 3.27.18.jpg"
+  },
+  "impala/gmx352": {
+    "file": "2014 Chevy Impala Europe.jpg"
+  },
+  "camaro/gen5": {
+    "file": "Chevrolet Camaro - Flickr - Alexandre Prévot (16) (cropped).jpg"
+  },
+  "camaro/gen6": {
+    "file": "2020 Camaro 2SS Front.jpg"
+  },
+  "bolt-ev/bolt": {
+    "file": "2017 Chevrolet Bolt EV Premier front 6.20.18.jpg"
+  },
+  "trax/u200": {
+    "file": "0 Chevrolet Trax (first generation) 1.jpg"
+  },
+  "trailblazer/9bqc": {
+    "file": "2021 Chevrolet TrailBlazer RS AWD, front 7.11.20.jpg"
+  },
+  "trax-crossover/9bqx": {
+    "file": "2024 Chevrolet Trax 2RS, front left, 12-10-2023.jpg"
+  },
+  "orlando/j309": {
+    "file": "2013 Chevrolet Orlando 1LT in Silver Ice Metallic, Front Left, 10-08-2022.jpg"
+  },
+  "captiva/c140": {
+    "file": "Chevrolet Captiva LTZ 2.2 D 4WD (Facelift) – Frontansicht, 18. März 2012, Wuppertal.jpg"
+  },
+  "equinox/eq": {
+    "file": "2017 Chevrolet Equinox front 5.27.18.jpg"
+  },
+  "equinox/eq-fl": {
+    "file": "Chevrolet Equinox LT (III, Facelift) – f 05102022.jpg"
+  },
+  "traverse/c1yc": {
+    "file": "2018 Chevrolet Traverse front 3.17.18.jpg"
+  },
+  "tahoe/t1uc": {
+    "file": "2022 Chevrolet Tahoe RST, front 3.7.22.jpg"
+  },
+  "colorado/gmt31xx": {
+    "file": "0 Chevrolet Colorado (second generation) 1.jpg"
+  },
+  "colorado/31xx-2": {
+    "file": "2023 Chevrolet Colorado WT 4WD in Sterling Grey Metallic, Front Right, 08-19-2023.jpg"
+  },
+  "bmw-1/f20": {
+    "file": "BMW 118i Urban Line (F20) – Frontansicht, 10. März 2012, Düsseldorf.jpg"
+  },
+  "bmw-1/f40": {
+    "file": "2019 BMW 118i SE 1.5 Front.jpg"
+  },
+  "bmw-1/f70": {
+    "file": "BMW 118d M Sportpaket (F70) – f 30032025.jpg"
+  },
+  "bmw-2gc/f44": {
+    "file": "BMW F44 1X7A6109.jpg"
+  },
+  "bmw-2gc/f74": {
+    "file": "BMW 220 (F74) IMG 5018.jpg"
+  },
+  "bmw-2at/f45": {
+    "file": "BMW 218i Active Tourer Advantage (F45) – Frontansicht, 15. März 2015, Düsseldorf.jpg"
+  },
+  "bmw-3/e90": {
+    "file": "Bmw e90 facelift front.jpg"
+  },
+  "bmw-3/f30": {
+    "file": "BMW 320d Luxury Line (F30) – Frontansicht, 24. Juni 2012, Düsseldorf.jpg"
+  },
+  "bmw-3/g20": {
+    "file": "0 BMW G20 (2022) 1.jpg"
+  },
+  "bmw-3gt/f34": {
+    "file": "BMW 318d GT Modern Line (F34) – Frontansicht, 31. August 2013, Münster.jpg"
+  },
+  "bmw-4/f32": {
+    "file": "2018 BMW 420i M Sport Automatic 2.0 Front (1).jpg"
+  },
+  "bmw-4/g22": {
+    "file": "2025 BMW G22 M440i IMG 2604.jpg"
+  },
+  "bmw-5/e60": {
+    "file": "2008 BMW 528i -- NHTSA 01.jpg"
+  },
+  "bmw-5/f10": {
+    "file": "BMW 5er (F10) – Frontansicht, 4. Mai 2011, Mettmann.jpg"
+  },
+  "bmw-5/g30": {
+    "file": "2018 BMW 520d xDrive M Sport Automatic 2.0 Front.jpg"
+  },
+  "bmw-5/g60": {
+    "file": "24 BMW G60 1.jpg"
+  },
+  "bmw-5gt/f07": {
+    "file": "BMW 550i GT -- 04-10-2011 1.jpg"
+  },
+  "bmw-6gt/g32": {
+    "file": "2018 BMW 630d GT M Sport Automatic 3.0 Front.jpg"
+  },
+  "bmw-7/f01": {
+    "file": "BMW 730d xDrive (F01) – Frontansicht, 31. Dezember 2012, Düsseldorf.jpg"
+  },
+  "bmw-7/g11": {
+    "file": "BMW, IAA 2017 (1Y7A2712) (cropped).jpg"
+  },
+  "bmw-7/g70": {
+    "file": "BMW 7-Series (G70) 750e 1X7A1893.jpg"
+  },
+  "bmw-z4/g29": {
+    "file": "2019 BMW Z4 M40i Front.jpg"
+  },
+  "bmw-x1/e84": {
+    "file": "BMW X1 xDrive18d (E84) – Frontansicht, 12. Juni 2011, Düsseldorf.jpg"
+  },
+  "bmw-x1/f48": {
+    "file": "BMW X1 xDrive25d (F48) - Frontansicht (cropped).jpg"
+  },
+  "bmw-x1/u11": {
+    "file": "2022 BMW X1 sDrive18d M Sport MHEV Automatic 2.0 Front.jpg"
+  },
+  "bmw-x2/f39": {
+    "file": "2018 BMW X2 xDrive20D M Sport X Automatic 2.0.jpg"
+  },
+  "bmw-x2/u10": {
+    "file": "BMW U10 1X7A2456.jpg"
+  },
+  "bmw-x3/f25": {
+    "file": "2011 BMW X3 (F25) xDrive28i wagon (2011-11-18) 01.jpg"
+  },
+  "bmw-x3/g01": {
+    "file": "2018 BMW X3 (G01) xDrive30i wagon (2018-11-02) 01.jpg"
+  },
+  "bmw-x3/g45": {
+    "file": "BMW G45 20 IMG 3794.jpg"
+  },
+  "bmw-x4/f26": {
+    "file": "BMW X4 xDrive35d M-Sportpaket (F26) – Frontansicht, 11. April 2015, Düsseldorf.jpg"
+  },
+  "bmw-x4/g02": {
+    "file": "2018 BMW X4 xDrive20d M Sport Automatic 2.0.jpg"
+  },
+  "bmw-x5/e70": {
+    "file": "2010-2011 BMW X5 (E70) xDrive35i wagon (2011-11-18) 01.jpg"
+  },
+  "bmw-x5/f15": {
+    "file": "2013-2018 BMW X5 (F15) sDrive25d wagon (2018-09-17) 01.jpg"
+  },
+  "bmw-x5/g05": {
+    "file": "2019 BMW X5 xDrive30d M Sport Automatic 3.0 Front.jpg"
+  },
+  "bmw-x6/e71": {
+    "file": "2008-2012 BMW X6 (E71) xDrive35d wagon (2018-09-03) 01.jpg"
+  },
+  "bmw-x6/f16": {
+    "file": "2018 BMW X6 xDrive30d M Sport Automatic 3.0 Front.jpg"
+  },
+  "bmw-x6/g06": {
+    "file": "BMW G06 IMG 3142.jpg"
+  },
+  "bmw-x7/g07": {
+    "file": "BMW G07 X7 xDrive 40i Design Pure Excellence Alpine White (1) (cropped).jpg"
+  },
+  "bmw-x7/g07-lci": {
+    "file": "BMW G07 X7 M60i DSC 8564.jpg"
+  },
+  "bmw-i3/i01": {
+    "file": "2018 BMW i3 facelift (1).jpg"
+  },
+  "bmw-i4/g26": {
+    "file": "BMW i4 eDrive40 Gran Coupé M Sportpaket (G26, Facelift) – f 18042025.jpg"
+  },
+  "bmw-i5/g60": {
+    "file": "2023 BMW i5 1.jpg"
+  },
+  "bmw-i7/g70": {
+    "file": "BMW i7 out by Augustas Didzgalvis.jpg"
+  },
+  "bmw-ix1/u11": {
+    "file": "BMW iX1 xDrive30 (U11) – f 05052024.jpg"
+  },
+  "bmw-ix3/g08": {
+    "file": "BMW iX3 G08 FL DSC 9319.jpg"
+  },
+  "bmw-ix3/na5": {
+    "file": "BMW iX3 50 xDrive M Sportpaket Pro (NA5) – f 17052026.jpg"
+  },
+  "bmw-ix/i20": {
+    "file": "BMW IX 1 crop.jpg"
+  },
+  "benz-a/w176": {
+    "file": "Mercedes-Benz A 180 BlueEFFICIENCY Urban (W 176) – Frontansicht, 3. März 2013, Düsseldorf.jpg"
+  },
+  "benz-a/w177": {
+    "file": "Mercedes-Benz W177 (2022) DSC 8808.jpg"
+  },
+  "benz-cla/c117": {
+    "file": "2014 Mercedes-Benz CLA250 Sport package front.jpg"
+  },
+  "benz-cla/c118": {
+    "file": "Mercedes-Benz C118 CLA 250 4MATIC AMG Line Obsidian Black (1).jpg"
+  },
+  "benz-cla/c178-ev": {
+    "file": "Mercedes-Benz CLA 220 4MATIC AMG Line (C 178) – f 11052026.jpg"
+  },
+  "benz-c/w204": {
+    "file": "Mercedes W204 front 20071102.jpg"
+  },
+  "benz-c/w205": {
+    "file": "2014 Mercedes-Benz C200 SE Executive Automatic 2.0 Front.jpg"
+  },
+  "benz-c/w206": {
+    "file": "Mercedes-Benz C 300 d AMG Line (W 206) – f 10032024.jpg"
+  },
+  "benz-e/w212": {
+    "file": "Mercedes E 250 CDI BlueEFFICIENCY Elegance 20090518 front.JPG"
+  },
+  "benz-e/w213": {
+    "file": "2016 Mercedes-Benz E220d AMG Line Premium+ 2.0 Front.jpg"
+  },
+  "benz-e/w214": {
+    "file": "Mercedes-Benz W214 1X7A0885.jpg"
+  },
+  "benz-cls/c218": {
+    "file": "2012 Mercedes-Benz CLS -- 09-05-2011 1.jpg"
+  },
+  "benz-cls/c257": {
+    "file": "0 Mercedes-Benz C257 1.jpg"
+  },
+  "benz-s/w221": {
+    "file": "Mercedes S-Klasse (W221) 20090611 front.JPG"
+  },
+  "benz-s/w222": {
+    "file": "2014 Mercedes-Benz S 350 BlueTEC (W 222) sedan (2016-01-04) 01.jpg"
+  },
+  "benz-s/w223": {
+    "file": "Mercedes-Benz W223 1X7A7340.jpg"
+  },
+  "benz-gla/x156": {
+    "file": "Mercedes-Benz GLA 200 CDI Urban (X 156) – Frontansicht (1), 16. März 2014, Düsseldorf.jpg"
+  },
+  "benz-gla/h247": {
+    "file": "Mercedes-Benz GLA 180 Edition AMG Line (H 247, Facelift) – f 12102024.jpg"
+  },
+  "benz-glb/x247": {
+    "file": "2020 Mercedes-Benz GLB 200 AMG Line Premium 2.0 Front.jpg"
+  },
+  "benz-glb/x248-ev": {
+    "file": "Mercedes-Benz X248 IMG 7618.jpg"
+  },
+  "benz-glk/x204": {
+    "file": "2010 Mercedes-Benz GLK350 1.jpg"
+  },
+  "benz-glc/x253": {
+    "file": "2015 Mercedes-Benz GLC 250 d (X 253) 4MATIC wagon (2016-03-05) 01.jpg"
+  },
+  "benz-glc/x254": {
+    "file": "2023 Mercedes-Benz GLC, front 11.11.23.jpg"
+  },
+  "benz-glc/x540-ev": {
+    "file": "Mercedes-Benz GLC with EQ Technology IMG 7650.jpg"
+  },
+  "benz-gle/w166m": {
+    "file": "Mercedes-Benz ML 250 BlueTEC (W 166) – Frontansicht, 26. Februar 2012, Velbert.jpg"
+  },
+  "benz-gle/w166": {
+    "file": "2016 Mercedes-Benz GLE 250 Diesel 4MATIC AMG Line Premium 2.1 Front.jpg"
+  },
+  "benz-gle/v167": {
+    "file": "2020 Mercedes-Benz GLE 350 4Matic front 6.16.19.jpg"
+  },
+  "benz-gls/x166": {
+    "file": "2016 Mercedes-Benz GLS 350d (X 166) 4MATIC wagon (2017-02-08) 01.jpg"
+  },
+  "benz-gls/x167": {
+    "file": "2020 Mercedes-Benz GLS 450, front 1.20.20.jpg"
+  },
+  "benz-g/w463": {
+    "file": "Mercedes-Benz W463 G 350 BlueTEC 01 (cropped).jpg"
+  },
+  "benz-g/w463a": {
+    "file": "Mercedes-Benz G 500 W 463 (2018) 1X7A0308.jpg"
+  },
+  "benz-eqa/h243": {
+    "file": "Mercedes-Benz H243 1X7A0092.jpg"
+  },
+  "benz-eqb/x243": {
+    "file": "Mercedes-Benz X243 300 1X7A0306.jpg"
+  },
+  "benz-eqc/n293": {
+    "file": "Mercedes-Benz EQC 400 4MATIC AMG Line (N 293) – f 02042021.jpg"
+  },
+  "benz-eqe/v295": {
+    "file": "Mercedes-Benz EQE 350+ AMG Line (V 295) – f 12022023.jpg"
+  },
+  "benz-eqe-suv/x294": {
+    "file": "EQE-300-SUV-Front (cropped).jpg"
+  },
+  "benz-eqs/v297": {
+    "file": "Mercedes-Benz V297 (2021–2024) DSC 7275 (cropped).jpg"
+  },
+  "benz-eqs-suv/x296": {
+    "file": "Mercedes-Benz X296 1X7A6215.jpg"
+  },
+  "audi-a3/8v": {
+    "file": "Audi A3 SportBack 2017 (front).jpg"
+  },
+  "audi-a3/8y": {
+    "file": "2024 Audi A3 8Y Sedan IMG 1019.jpg"
+  },
+  "audi-a4/b8": {
+    "file": "Audi A4 B8 front 20080414.jpg"
+  },
+  "audi-a4/b9": {
+    "file": "2020 Audi A4 S Line 35 TDi S-A facelift 2.0 Front.jpg"
+  },
+  "audi-a5/8t": {
+    "file": "2014 Audi A5 (8T MY14) 2.0 TDI quattro Sportback hatchback (2015-07-09) 01.jpg"
+  },
+  "audi-a5/f5": {
+    "file": "Audi A5 Sportback '17 (1).jpg"
+  },
+  "audi-a5/b10": {
+    "file": "Audi A5 B10 DSC 7314.jpg"
+  },
+  "audi-a6/c7": {
+    "file": "Audi A6 S-line (C7) – Frontansicht, 1. Mai 2012, Düsseldorf.jpg"
+  },
+  "audi-a6/c8": {
+    "file": "18 Audi A6 C8 sedans 1.jpg"
+  },
+  "audi-a6/c9": {
+    "file": "Audi A6 45 TFSI quattro S-line C9 Arkona White (1).jpg"
+  },
+  "audi-a7/4g": {
+    "file": "2017 Audi A7 Sportback Front.jpg"
+  },
+  "audi-a7/4k": {
+    "file": "2018 Audi A7 S Line 40 TDi S-A 2.0.jpg"
+  },
+  "audi-a8/d4": {
+    "file": "2011 Audi A8 -- 07-07-2011 1.jpg"
+  },
+  "audi-a8/d5": {
+    "file": "2018 Audi A8 50 TDi Quattro Automatic 3.0.jpg"
+  },
+  "audi-q2/ga": {
+    "file": "2017 Audi Q2 Sport TDi 1.6 Front.jpg"
+  },
+  "audi-q3/8u": {
+    "file": "2015 Audi Q3 S Line TDi Quattro S-A 2.0 Front.jpg"
+  },
+  "audi-q3/f3": {
+    "file": "Audi Q3 1Y7A4914.jpg"
+  },
+  "audi-q4/fz": {
+    "file": "Audi Q4 e-tron 50 quattro – f 22012023.jpg"
+  },
+  "audi-q5/8r": {
+    "file": "2014 Audi Q5 SE TDi Quattro Automatic 2.0 Front.jpg"
+  },
+  "audi-q5/fy": {
+    "file": "2017 Audi Q5 S Line TFSi Quattro 2.0 Front.jpg"
+  },
+  "audi-q5/gu": {
+    "file": "Audi Q5 2.0 TDI quattro S line (GU) – f 13102025.jpg"
+  },
+  "audi-q6/gf": {
+    "file": "Audi Q6 e-tron DSC 2909.jpg"
+  },
+  "audi-q7/4l": {
+    "file": "Audi q7 front white.jpg"
+  },
+  "audi-q7/4m": {
+    "file": "Audi Q7 3.0 TDI quattro S-line (II) – Frontansicht, 3. Januar 2016, Düsseldorf.jpg"
+  },
+  "audi-q8/4m8": {
+    "file": "2018 Audi Q8 S Line 50 TDi Quattro 3.0 Front.jpg"
+  },
+  "audi-etron/ge": {
+    "file": "2019 Audi e-Tron Front.jpg"
+  },
+  "audi-etron/ge-fl": {
+    "file": "Audi Q8 e-tron IAA 2023 1X7A0616.jpg"
+  },
+  "vw-polo/6r": {
+    "file": "2011 Volkswagen Polo S 60 1.2 Front.jpg"
+  },
+  "vw-golf/mk6": {
+    "file": "2010 Volkswagen Golf (5K MY11) 77TSI 5-door hatchback (2015-07-03) 01.jpg"
+  },
+  "vw-golf/mk7": {
+    "file": "0 Volkswagen Golf VII 1.jpg"
+  },
+  "vw-golf/mk8": {
+    "file": "2020 Volkswagen Golf Style 1.5 Front.jpg"
+  },
+  "vw-beetle/a5": {
+    "file": "VW Beetle 1.4 TSI Sport – Frontansicht, 3. März 2013, Düsseldorf.jpg"
+  },
+  "vw-jetta/a6": {
+    "file": "0 Volkswagen Jetta (Type 1B) 1.jpg"
+  },
+  "vw-jetta/a7": {
+    "file": "2019 Volkswagen Jetta front 7.11.18.jpg"
+  },
+  "vw-passat/nms": {
+    "file": "2012 Volkswagen Passat -- NHTSA 1.jpg"
+  },
+  "vw-passat/b8": {
+    "file": "VW Passat B8 Limousine 2.0 TDI Highline.JPG"
+  },
+  "vw-cc/cc": {
+    "file": "0 Volkswagen CC (1st generation) 1.jpg"
+  },
+  "vw-arteon/3h": {
+    "file": "2021 Volkswagen Arteon 2.0T SEL R-Line in Oryx White, front right.jpg"
+  },
+  "vw-troc/a1": {
+    "file": "2018 Volkswagen T-Roc SE TSi EVO 1.5 Front.jpg"
+  },
+  "vw-tiguan/5n": {
+    "file": "VW Tiguan Track & Field (Facelift) – Frontansicht, 31. Dezember 2012, Ratingen.jpg"
+  },
+  "vw-tiguan/ad": {
+    "file": "VW Tiguan Allspace Comfortline 4MOTION (II) – Frontansicht, 10. Mai 2018, Düsseldorf.jpg"
+  },
+  "vw-id4/e2": {
+    "file": "2020 Volkswagen ID.4 Pro (Netherlands) front view.jpg"
+  },
+  "vw-touareg/7p": {
+    "file": "VW Touareg V8 TDI (II) – Frontansicht (1), 2. Juli 2011, Düsseldorf.jpg"
+  },
+  "vw-touareg/cr": {
+    "file": "0 Volkswagen Touareg III 1.jpg"
+  },
+  "vw-atlas/ca1": {
+    "file": "2024 Volkswagen Atlas Execline in Oryx White Pearl, Front Right, 10-01-2023.jpg"
+  },
+  "tesla-3/m3": {
+    "file": "2021 Tesla Model 3, front 11.10.21.jpg"
+  },
+  "tesla-3/m3-fl": {
+    "file": "Tesla Model 3 (2023) IMG 9488 (cropped).jpg"
+  },
+  "tesla-y/my": {
+    "file": "Tesla Model Y IMG 9499 (cropped).jpg"
+  },
+  "tesla-y/my-fl": {
+    "file": "Tesla Model Y (Facelift) – f 05052026.jpg"
+  },
+  "tesla-s/ms": {
+    "file": "2016 Tesla Model S 75 Front.jpg"
+  },
+  "tesla-s/ms-fl": {
+    "file": "Tesla Model S Plaid Autofrühling Ulm IMG 9278 (cropped).jpg"
+  },
+  "tesla-x/mx": {
+    "file": "2017 Tesla Model X 100D in Catalina White, Front Left, 04-30-2023.jpg"
+  },
+  "tesla-x/mx-fl": {
+    "file": "Tesla Model X Plaid Shadow Grey 01.jpg"
+  },
+  "volvo-v40/m": {
+    "file": "2013 Volvo V40 (MY13) T4 Kinetic hatchback (2015-12-07) 01.jpg"
+  },
+  "volvo-s60/y20": {
+    "file": "2012 Volvo S60 -- NHTSA 1.jpg"
+  },
+  "volvo-s60/spa": {
+    "file": "0 Volvo S60 (3rd generation) 1.jpg"
+  },
+  "volvo-s90/spa": {
+    "file": "2018 Volvo S90 R-Design D4 Automatic 2.0 Front.jpg"
+  },
+  "volvo-v60cc/spa": {
+    "file": "2023 Volvo V60 Cross Country B5 Plus, front left, 02-06-2023.jpg"
+  },
+  "volvo-v90cc/spa": {
+    "file": "2017 Volvo V90 CRoss Country D5 PP Automatic 2.0 Front.jpg"
+  },
+  "volvo-xc40/cma": {
+    "file": "2018 Volvo XC40 First Edition T5 AWD Automatic 2.0 Front.jpg"
+  },
+  "volvo-xc40-ev/cma-ev": {
+    "file": "2021 Volvo XC40 P8 First Edition AWD Front.jpg"
+  },
+  "volvo-c40/cma-c": {
+    "file": "Volvo C40 Single Motor Extended Range Plus – f 29042024.jpg"
+  },
+  "volvo-ex30/sea": {
+    "file": "Volvo EX30 DSC 2725 (cropped).jpg"
+  },
+  "volvo-xc60/y20": {
+    "file": "2013 Volvo XC60 (MY13) T6 R-Design wagon (2016-01-04) 01.jpg"
+  },
+  "volvo-xc60/spa": {
+    "file": "2018 Volvo XC60 R-Design D5 P-Pulse 2.0 Front.jpg"
+  },
+  "volvo-xc90/p2": {
+    "file": "2008 Volvo XC90 (P28 MY08) LE 3.2 wagon (2011-04-02) 01.jpg"
+  },
+  "volvo-xc90/spa": {
+    "file": "2018 Volvo XC90 T6 R-Design wagon (2018-10-29) 01.jpg"
+  },
+  "volvo-ex90/spa2": {
+    "file": "Volvo EX90 IAA 2025 DSC 1520 (cropped).jpg"
+  },
+  "mini-cooper/r56": {
+    "file": "Mini Cooper (R56, Facelift) – Frontansicht (1), 17. Juli 2011, Düsseldorf.jpg"
+  },
+  "mini-cooper/f56": {
+    "file": "2015 MINI Cooper Hardtop 2 door -- NHTSA test 9062 - front.jpg"
+  },
+  "mini-cooper/f66": {
+    "file": "Mini Hatch (F66) IMG 8765.jpg"
+  },
+  "mini-electric/f56-se": {
+    "file": "2020 Mini Cooper S Electric Level 1 Front.jpg"
+  },
+  "mini-electric/j01": {
+    "file": "Mini Hatch (J01) Ditzingen Mobil IMG 9772 (cropped).jpg"
+  },
+  "mini-clubman/f54": {
+    "file": "Mini Cooper D Clubman (F54) – Frontansicht, 6. März 2016, Düsseldorf.jpg"
+  },
+  "mini-countryman/r60": {
+    "file": "2016 Mini Countryman (R60 LCI) Cooper hatchback (2018-09-03) 01.jpg"
+  },
+  "mini-countryman/f60": {
+    "file": "2018 Mini Countryman Cooper S 2.0 Front.jpg"
+  },
+  "mini-countryman/u25": {
+    "file": "BMW MINI COUNTRYMAN C (U25) front.jpg"
+  },
+  "mini-aceman/j05": {
+    "file": "Mini Aceman JCW Trim DSC 7951 (cropped).jpg"
+  },
+  "porsche-718/981": {
+    "file": "Porsche Cayman (981C) front.JPG"
+  },
+  "porsche-718/982": {
+    "file": "Porsche 718 Boxster (front), November 7, 2024.jpg"
+  },
+  "porsche-911/991-1": {
+    "file": "Porsche 991 silver IAA (cropped).jpg"
+  },
+  "porsche-911/991-2": {
+    "file": "Porsche 911 991.2 Carrera GTS red (1).jpg"
+  },
+  "porsche-911/992": {
+    "file": "Porsche 992 Turbo in Kuala Belait, Brunei (front).jpg"
+  },
+  "porsche-panamera/970": {
+    "file": "Porsche Panamera 4S (970) – Frontansicht, 20. September 2011, Wülfrath.jpg"
+  },
+  "porsche-panamera/971": {
+    "file": "JAIA18 Porsche Panamera 4 E-Hybrid 97ABE1 1.jpg"
+  },
+  "porsche-panamera/972": {
+    "file": "Porsche Panamera 4 (type 972) front.jpg"
+  },
+  "porsche-taycan/j1": {
+    "file": "Porsche Taycan 2022 black (1).jpg"
+  },
+  "porsche-macan/95b": {
+    "file": "2019 Porsche Macan S-A facelift 2.0 Front.jpg"
+  },
+  "porsche-macan-ev/xab": {
+    "file": "Porsche Macan 4 IMG 2153.jpg"
+  },
+  "porsche-cayenne/958": {
+    "file": "2010-2011 Porsche Cayenne (92A MY11) S wagon (2011-08-03) 01.jpg"
+  },
+  "porsche-cayenne/9y0": {
+    "file": "2019 Porsche Cayenne V6 Tiptronic 3.0 Front.jpg"
+  },
+  "lexus-ct/a10": {
+    "file": "Lexus CT 200h Japan 2011 front.jpg"
+  },
+  "lexus-is/xe20": {
+    "file": "Lexus IS250 front.JPG"
+  },
+  "lexus-is/xe30": {
+    "file": "Lexus IS300h 2013 japan Front1.JPG"
+  },
+  "lexus-es/xv40": {
+    "file": "2007-Lexus-ES350-1.jpg"
+  },
+  "lexus-es/xv60": {
+    "file": "2013 Lexus ES 300h (AVV60R) Sports Luxury sedan (2015-12-07) 01.jpg"
+  },
+  "lexus-es/xv70": {
+    "file": "00 lexus es300h 1.jpg"
+  },
+  "lexus-es/es8": {
+    "file": "Lexus ES 350h AXZH21 Luxury Sonic Chrome 01.jpg"
+  },
+  "lexus-gs/l10": {
+    "file": "0 Lexus GS 350 (GRL10) 1.jpg"
+  },
+  "lexus-ls/xf40": {
+    "file": "Lexus LS460 01.JPG"
+  },
+  "lexus-ls/xf50": {
+    "file": "Lexus LS 500h \"version L\" (6AA-GVF50-AEVQH(L)) front.jpg"
+  },
+  "lexus-ux/za10": {
+    "file": "Lexus UX 250h F Sport – f 01052019.jpg"
+  },
+  "lexus-nx/az10": {
+    "file": "2017 Lexus NX 300h Luxury CVT 2.5 Front.jpg"
+  },
+  "lexus-nx/az20": {
+    "file": "2023 Lexus NX 450h, front 4.5.23.jpg"
+  },
+  "lexus-rx/al10": {
+    "file": "2013 Lexus RX 450h F Sport CVT 3.5 Front.jpg"
+  },
+  "lexus-rx/al20": {
+    "file": "Lexus RX 450h F Sport (IV) – Frontansicht, 14. Februar 2016, Düsseldorf.jpg"
+  },
+  "lexus-rx/al30": {
+    "file": "2022 Lexus RX 450h+ AWD (Japan) front view.jpg"
+  },
+  "lexus-lm/aw10": {
+    "file": "Lexus LM 350h AWD AAWH10 Sonic Titanium - front (1).jpg"
+  },
+  "toyota-prius-c/nhp10": {
+    "file": "2012 Toyota Prius c (NHP10R) hatchback (2015-07-03) 01.jpg"
+  },
+  "toyota-prius/xw30": {
+    "file": "2009 Toyota Prius 01.jpg"
+  },
+  "toyota-prius/xw50": {
+    "file": "2016 Toyota Prius (ZVW50L) Hybrid liftback (2016-04-02) 01.jpg"
+  },
+  "toyota-prius/xw60": {
+    "file": "2023 Toyota Prius Z 2.0L HEV (1) (cropped).jpg"
+  },
+  "toyota-86/zn6": {
+    "file": "2017 Toyota GT86 PRO D-4S 2.0 (1).jpg"
+  },
+  "toyota-86/zn8": {
+    "file": "2022 Toyota GR86 Premium in Halo, Front Right, 04-10-2022.jpg"
+  },
+  "toyota-camry/xv40": {
+    "file": "0 Toyota Camry 40 1.jpg"
+  },
+  "toyota-camry/xv50": {
+    "file": "0 Toyota Camry 50u 1.jpg"
+  },
+  "toyota-camry/xv70": {
+    "file": "2019 Toyota Camry LE in white, front left.jpg"
+  },
+  "toyota-camry/xv80": {
+    "file": "Toyota Camry E in Emotional Red 01.jpg"
+  },
+  "toyota-avalon/xx40": {
+    "file": "2013 Toyota Avalon XLE in Magnetic Grey Metallic, front left, 2024-11-20.jpg"
+  },
+  "toyota-avalon/xx50": {
+    "file": "2020 Toyota Avalon Limited, front 6.13.21.jpg"
+  },
+  "toyota-crown/s235": {
+    "file": "2023 Toyota Crown Platinum in Oxygen White, Front Left, 03-05-2023.jpg"
+  },
+  "toyota-rav4/xa30": {
+    "file": "2008 Toyota RAV4 XTR D4-D 2.2 Front.jpg"
+  },
+  "toyota-rav4/xa40": {
+    "file": "2013 Toyota RAV4 XLE AWD front left.jpg"
+  },
+  "toyota-rav4/xa50": {
+    "file": "2019 Toyota RAV4 LE 2.5L front 4.14.19.jpg"
+  },
+  "toyota-rav4/xa60": {
+    "file": "Toyota RAV4 2026 20260202.jpg"
+  },
+  "toyota-highlander/xu70": {
+    "file": "2021 Toyota Highlander XLE AWD, front 12.12.20.jpg"
+  },
+  "toyota-sienna/xl30": {
+    "file": "0 Toyota Sienna (XL30) 1.jpg"
+  },
+  "toyota-sienna/xl40": {
+    "file": "2021 Toyota Sienna Hybrid Limited, front 1.14.21.jpg"
+  },
+  "toyota-alphard/ah40": {
+    "file": "Toyota Alphard (AH40) 20240511 01.jpg"
+  },
+  "honda-civic/fd": {
+    "file": "2006-2009 Honda Civic VTi sedan (2018-10-19) 01.jpg"
+  },
+  "honda-civic/fb": {
+    "file": "2012 Honda Civic EX-L Sedan in Taffeta White, front right, 2025-06-14.jpg"
+  },
+  "honda-civic/fc": {
+    "file": "Honda Civic Limousine 1.5 VTEC Turbo Executive CVT (X) – f 26122020.jpg"
+  },
+  "honda-accord/cp": {
+    "file": "0 Honda Accord (2007, North America) 1.jpg"
+  },
+  "honda-accord/cr": {
+    "file": "00 honda accord 1.jpg"
+  },
+  "honda-accord/cv": {
+    "file": "2018 Honda Accord 12.17.17.jpg"
+  },
+  "honda-accord/cy": {
+    "file": "2023 Honda Accord EX in Platinum White Pearl, front right, 04-26-2025.jpg"
+  },
+  "honda-hrv/ru": {
+    "file": "2018 Honda HR-V VTi-S wagon (2018-08-27) 01.jpg"
+  },
+  "honda-crv/re": {
+    "file": "Honda CR-V 2.2 i-DTEC Executive 50 Jahre Edition (III, Facelift) – Frontansicht, 18. März 2012, Wuppertal.jpg"
+  },
+  "honda-crv/rm": {
+    "file": "2017 Honda CR-V SE i-VETEC Automatic 2.0 facelift Front.jpg"
+  },
+  "honda-crv/rw": {
+    "file": "2018 Honda CR-V (RW MY18) +Sport 2WD wagon (2018-10-22) 01.jpg"
+  },
+  "honda-crv/rs": {
+    "file": "Honda CR-V e-HEV Elegance AWD (VI) – f 14072024.jpg"
+  },
+  "honda-pilot/yf4": {
+    "file": "2012 Honda Pilot EX-L 4WD, front left, 09-13-2026.jpg"
+  },
+  "honda-pilot/yf6": {
+    "file": "Honda Pilot (third generation) DSC 6080.jpg"
+  },
+  "honda-pilot/yg1": {
+    "file": "2023 Honda Pilot Touring, front.jpg"
+  },
+  "honda-odyssey/rl5": {
+    "file": "2013 Honda Odyssey EX, Front Right, 10-16-2020.jpg"
+  },
+  "honda-odyssey/rl6": {
+    "file": "2018 Honda Odyssey Touring 3.5L, front 8.18.19.jpg"
+  },
+  "lr-freelander/l359": {
+    "file": "2010-2011 Land Rover Freelander 2 (LF) XS Si6 wagon (2011-10-31) 01.jpg"
+  },
+  "lr-evoque/l538": {
+    "file": "2017 Range Rover Evoque HSE 2.0 Front.jpg"
+  },
+  "lr-evoque/l551": {
+    "file": "2019 Land Rover Range Rover Evoque R-Dynamic S 2.0 Front.jpg"
+  },
+  "lr-discovery-sport/l550": {
+    "file": "2019 Land Rover Discovery Sport R-Dynamic SE 2.0 Front.jpg"
+  },
+  "lr-velar/l560": {
+    "file": "2018 Land Rover Range Rover Velar front 3.17.18.jpg"
+  },
+  "lr-discovery/l319-3": {
+    "file": "2004 Land Rover Discovery 3 TDV6 HSE 2.7 Front.jpg"
+  },
+  "lr-discovery/l319": {
+    "file": "2009-2010 Land Rover Discovery 4 TDV6 SE wagon 01.jpg"
+  },
+  "lr-discovery/l462": {
+    "file": "2018 Land Rover Discovery Luxury HSE TD6 3.0 Front.jpg"
+  },
+  "lr-defender/l663": {
+    "file": "Land Rover Defender 110 D40 SE L663 Pangea Green (1) (cropped).jpg"
+  },
+  "lr-range-rover-sport/l320": {
+    "file": "2005 Land Rover Range Rover Sport (L320 MY06) TDV6 wagon (2015-12-07) 01.jpg"
+  },
+  "lr-range-rover-sport/l494": {
+    "file": "2019 Land Rover Range Rover Sport HSE SDV6 3.0 Front.jpg"
+  },
+  "lr-range-rover-sport/l461": {
+    "file": "Range Rover Sport Series III Rasant Automobilmesse Metzingen 2024 IMG 2195.jpg"
+  },
+  "lr-range-rover/l405": {
+    "file": "Range Rover L403 2016 (1).jpg"
+  },
+  "lr-range-rover/l460": {
+    "file": "2022 Land Rover Range Rover SE P440e AWD Automatic 3.0 Front.jpg"
+  },
+  "jeep-renegade/bu": {
+    "file": "Jeep Renegade 1.6 MultiJet 2WD Longitude – Frontansicht, 9. November 2014, Düsseldorf.jpg"
+  },
+  "jeep-avenger/jj": {
+    "file": "Jeep Avenger 4xe The North Face Edition Auto Zuerich 2024 DSC 6154.jpg"
+  },
+  "jeep-compass/mk": {
+    "file": "2015 Jeep Compass (MK MY16) Limited wagon (2015-12-07) 01.jpg"
+  },
+  "jeep-compass/mp": {
+    "file": "2018 Jeep Compass Latitude 2.4L front 4.20.19.jpg"
+  },
+  "jeep-cherokee/kl": {
+    "file": "2019 Jeep Cherokee Latitude front 5.27.18.jpg"
+  },
+  "jeep-wrangler/jk": {
+    "file": "2015 Jeep Wrangler X CRD Automatic 2.8 Front.jpg"
+  },
+  "jeep-wrangler/jl": {
+    "file": "2018 Jeep Wrangler Sport S 2-door, front left, 09-30-2023.jpg"
+  },
+  "jeep-wrangler/jl-fl": {
+    "file": "2025 Jeep Wrangler 2-Door Sport in Joose, front right, 2025-08-24.jpg"
+  },
+  "jeep-grand-cherokee/wk2": {
+    "file": "2013 Jeep Grand Cherokee (WK2 MY14) Laredo CRD 4WD wagon (2015-07-24) 01.jpg"
+  },
+  "jeep-grand-cherokee/wl": {
+    "file": "2022 Jeep Grand Cherokee Summit Reserve 4x4 in Bright White, Front Left, 01-16-2022.jpg"
+  },
+  "jeep-gladiator/jt": {
+    "file": "2021 Jeep Gladiator Sport in Bright White, front left.jpg"
+  },
+  "ford-mustang/s197": {
+    "file": "Ford Mustang front Tx-re.jpg"
+  },
+  "ford-mustang/s550": {
+    "file": "2019 Ford Mustang Fastback facelift 2.3 Front.jpg"
+  },
+  "ford-mustang/s650": {
+    "file": "Ford Mustang S650 2.3 EcoBoost Oxford White 01.jpg"
+  },
+  "ford-mondeo/cd391": {
+    "file": "2015 Ford Fusion SE, Front Right, 09-26-2021.jpg"
+  },
+  "ford-taurus/d258": {
+    "file": "13 Ford Taurus (2013-2015) 1.jpg"
+  },
+  "ford-kuga/c520": {
+    "file": "2017 Ford Kuga Titanium 1.5 Front.jpg"
+  },
+  "ford-bronco/u725": {
+    "file": "6th Gen 2026 Ford Bronco Outer Banks U725 China Front Three Quarter View.jpg"
+  },
+  "ford-explorer/u502": {
+    "file": "Ford Explorer 3.5 V6 AWD Limited (V) – Frontansicht, 10. September 2011, Düsseldorf.jpg"
+  },
+  "ford-explorer/u625": {
+    "file": "2020 Ford Explorer XLT (2), front 9.7.20.jpg"
+  },
+  "ford-expedition/u553": {
+    "file": "Ford Expedition Platinum U553 FL Oxford White (1).jpg"
+  },
+  "ford-ranger/t6": {
+    "file": "Ford Ranger 3.2 TDCi Wildtrack (2019) (cropped).jpg"
+  },
+  "ford-ranger/p703": {
+    "file": "Ford Ranger (T6, P703) Wildtrak IMG 7320.jpg"
+  },
+  "lincoln-mkz/cd533": {
+    "file": "2017 Lincoln MKZ 'Select' 2.0T front 5.19.19.jpg"
+  },
+  "lincoln-continental/d544": {
+    "file": "Lincoln Continental P4220637.jpg"
+  },
+  "lincoln-mkc/cx482": {
+    "file": "2019 Lincoln MKC 'Select' 2.0L front 6.9.19.jpg"
+  },
+  "lincoln-corsair/cx483": {
+    "file": "2020 Lincoln Corsair base, front 12.12.20.jpg"
+  },
+  "lincoln-mkx/u388": {
+    "file": "2011 Lincoln MKX -- 03-09-2011 1.jpg"
+  },
+  "lincoln-mkx/u540-mkx": {
+    "file": "Lincoln MKX 2.7 AWD Reserve U540 White Platinum Metallic Tri-coat (1) (cropped).jpg"
+  },
+  "lincoln-nautilus/u540": {
+    "file": "2019 Lincoln Nautilus \"Reserve\" 2.7L front (2) 4.22.19.jpg"
+  },
+  "lincoln-nautilus/cdx707": {
+    "file": "2024 Lincoln Nautilus Reserve III, front right, 03-15-2026.jpg"
+  },
+  "lincoln-aviator/u611": {
+    "file": "Lincoln Aviator 3.0L Reserve U611 FL Pristine White Metallic Tri-Coat (1).jpg"
+  },
+  "lincoln-navigator/u554": {
+    "file": "2018 Lincoln Navigator Reserve, front left, 03-15-2024.jpg"
+  },
+  "cadillac-ats/a1sl": {
+    "file": "2016 Cadillac ATS 2.0 Turbo AWD, front right.jpg"
+  },
+  "cadillac-ct4/a2ll": {
+    "file": "2023 Cadillac CT4 Luxury+ in Summit White, front left.jpg"
+  },
+  "cadillac-cts/gmx322": {
+    "file": "Cadillac CTS front.JPG"
+  },
+  "cadillac-cts/a1ll": {
+    "file": "Cadillac CTS 2.0T Premium A1LL Black Raven (1).jpg"
+  },
+  "cadillac-ct5/a2ll5": {
+    "file": "2021 Cadillac CT5 Sport 350T AWD in Black Raven, Front Right, 12-25-2021.jpg"
+  },
+  "cadillac-ct6/o1sl": {
+    "file": "Cadillac CT6 3.6 Premium 6KM69 Phantom Gray Metallic (1) (cropped).jpg"
+  },
+  "cadillac-xt4/e2ul": {
+    "file": "Cadillac XT4 MG 0793.jpg"
+  },
+  "cadillac-srx/gmt166": {
+    "file": "Cadillac SRX front Tx-re.jpg"
+  },
+  "cadillac-xt5/c1ul": {
+    "file": "2019 Cadillac XT5 Luxury 3.6L front 3.24.19.jpg"
+  },
+  "cadillac-xt6/c1tl": {
+    "file": "2020 Cadillac XT6 Premium, front 3.2.20.jpg"
+  },
+  "cadillac-lyriq/bev3": {
+    "file": "2023 Cadillac Lyriq in Satin Steel Metallic, front left.jpg"
+  },
+  "cadillac-escalade/gmt900": {
+    "file": "3rd Cadillac Escalade -- 08-16-2010.jpg"
+  },
+  "cadillac-escalade/k2xl": {
+    "file": "JAIA18 Cadillac Escalade Platinum GMT K2XL 1.jpg"
+  },
+  "cadillac-escalade/t1xl": {
+    "file": "2021 Cadillac Escalade Premium Luxury, front 3.7.22.jpg"
+  },
+  "peugeot-208/a9": {
+    "file": "Peugeot 208 e-HDi FAP 115 Stop & Start Allure – Frontansicht, 23. September 2012, Hilden.jpg"
+  },
+  "peugeot-208/p21": {
+    "file": "2020 Peugeot 208 GT Line PureTech 1.2 Front.jpg"
+  },
+  "peugeot-2008/a94": {
+    "file": "Peugeot 2008 82 VTi Access – Frontansicht, 28. Mai 2014, Düsseldorf.jpg"
+  },
+  "peugeot-2008/p24": {
+    "file": "2020 Peugeot 2008 Allure Front.jpg"
+  },
+  "peugeot-308/t9": {
+    "file": "Peugeot 308 82 VTi Active (II) – Frontansicht, 4. Januar 2014, Düsseldorf.jpg"
+  },
+  "peugeot-308/p51": {
+    "file": "2023 Peugeot 308 1.2 PureTech GT (Front 1).jpg"
+  },
+  "peugeot-408/p54": {
+    "file": "2024 Peugeot 408 GT in Obsession Blue, front left.jpg"
+  },
+  "peugeot-508/w2": {
+    "file": "Peugeot 508 – Frontansicht, 12. Juni 2011, Ratingen.jpg"
+  },
+  "peugeot-508/r8": {
+    "file": "Peugeot 508 Allure (II) – f 01052019.jpg"
+  },
+  "peugeot-3008/t84": {
+    "file": "Peugeot 3008 Business-Line (Facelift) – Frontansicht, 30. November 2014, Düsseldorf.jpg"
+  },
+  "peugeot-3008/p84": {
+    "file": "Peugeot 3008 BlueHDi 180 EAT8 GT (II) – Frontansicht, 25. November 2018, Düsseldorf.jpg"
+  },
+  "peugeot-3008/p64": {
+    "file": "Peugeot 3008 C DSC 8318.jpg"
+  },
+  "peugeot-5008/p87": {
+    "file": "2017 Peugeot 5008 GT Line 1.2 Front.jpg"
+  },
+  "byd-dolphin/dolphin": {
+    "file": "BYD DOLPHIN EV FRONT.jpg"
+  },
+  "byd-atto3/atto3": {
+    "file": "BYD Atto 3 front-left (cropped).jpg"
+  },
+  "byd-seal/seal": {
+    "file": "2022 BYD Seal.jpg"
+  },
+  "byd-sealion7/sealion7": {
+    "file": "BYD Sealion 07 EV DSC 8264 (cropped).jpg"
+  },
+  "polestar-2/p2": {
+    "file": "Polestar 2 1X7A0135.jpg"
+  },
+  "polestar-4/p4": {
+    "file": "Polestar 4 DSC 8232 (cropped).jpg"
+  },
+  "jaguar-xe/x760": {
+    "file": "Jaguar XE 2016 front three-quarter.jpg"
+  },
+  "jaguar-xf/x250": {
+    "file": "2013 Jaguar XF (X250 MY13) Luxury 2.2 sedan (2015-08-07) 01.jpg"
+  },
+  "jaguar-xf/x260": {
+    "file": "WMC P JAIA17 Jaguar XF Prestige 20d 1.jpg"
+  },
+  "jaguar-xj/x351": {
+    "file": "2016 Jaguar XJL Portfolio V6 Diesel Automatic 3.0 Front.jpg"
+  },
+  "jaguar-epace/x540": {
+    "file": "2018 Jaguar E-Pace R-Dynamic SE Diesel AWD 2.0 Front.jpg"
+  },
+  "jaguar-fpace/x761": {
+    "file": "2018 Jaguar F-PACE Portfolio, front left, 06-14-2026.jpg"
+  },
+  "jaguar-ipace/x590": {
+    "file": "2018 Jaguar I-Pace EV400 AWD Front.jpg"
+  },
+  "maserati-ghibli/m157": {
+    "file": "Gray Maserati Ghibli front.jpg"
+  },
+  "maserati-quattroporte/m156": {
+    "file": "Maserati Quattroporte VI 1X7A6793.jpg"
+  },
+  "maserati-grecale/m182": {
+    "file": "Maserati Grecale GT 1X7A6371.jpg"
+  },
+  "maserati-levante/m161": {
+    "file": "2020 Maserati Levante V6 GranSport S Q4 3.0 Front.jpg"
+  },
+  "nissan-cube/z12": {
+    "file": "2009 Nissan Cube, front 4.3.23.jpg"
+  },
+  "nissan-leaf/ze0": {
+    "file": "2017 Nissan LEAF (ZE0 MY17) hatchback (2018-11-02) 01.jpg"
+  },
+  "nissan-leaf/ze1": {
+    "file": "2018 Nissan Leaf Tekna Front.jpg"
+  },
+  "nissan-altima/l32": {
+    "file": "2010 Nissan Altima 3.5 SR in Winter Frost Pearl, front left, 07-17-2026.jpg"
+  },
+  "nissan-altima/l33": {
+    "file": "2015 Nissan Altima in Java Metallic, front left, 10-11-2025.jpg"
+  },
+  "nissan-altima/l34": {
+    "file": "2020 Nissan Altima 2.5 S in White, front right.jpg"
+  },
+  "nissan-maxima/a36": {
+    "file": "Nissan Maxima SV (A36) – Frontansicht, 1. Oktober 2016, New York.jpg"
+  },
+  "nissan-juke/f15": {
+    "file": "2017 Nissan Juke Visia 1.6 Front.jpg"
+  },
+  "nissan-qashqai/j11": {
+    "file": "2015 Nissan Qashqai Acenta dCi - 1461cc 1.5 (110PS) Diesel - White - 04-2024, Front.jpg"
+  },
+  "nissan-rogue/s35": {
+    "file": "2008 Nissan Rogue (S35) 1.jpg"
+  },
+  "nissan-xtrail/t32": {
+    "file": "2017 Nissan X-Trail Tekna Dig-T facelift 1.6 Front.jpg"
+  },
+  "nissan-murano/z51": {
+    "file": "2009 Nissan Murano 2.5 dCi in Indonesia 01.jpg"
+  },
+  "nissan-murano/z52": {
+    "file": "2015 Nissan Murano SV AWD, front left (cropped).jpg"
+  },
+  "nissan-pathfinder/r52": {
+    "file": "2018 Nissan Pathfinder (R52 MY18) ST-L wagon (2018-09-28) 01.jpg"
+  },
+  "infiniti-g/v36": {
+    "file": "2012 Infiniti G37 (V36) sedan IMG 8274.jpg"
+  },
+  "infiniti-q50/v37": {
+    "file": "2019 Infiniti Q50 3.0t Luxe AWD in Graphite Shadow, front right.jpg"
+  },
+  "infiniti-q70/y51": {
+    "file": "Infiniti M37 S (Y51) – Frontansicht, 28. Mai 2011, Düsseldorf.jpg"
+  },
+  "infiniti-qx50/j55": {
+    "file": "2019 Infiniti QX50 Pure AWD in Lunar White, front right.jpg"
+  },
+  "infiniti-qx60/l50": {
+    "file": "2017 Infiniti QX60, front 4.7.23.jpg"
+  },
+  "infiniti-qx70/s51": {
+    "file": "Infiniti FX50 S (S51, Facelift) – Frontansicht, 28. April 2012, Düsseldorf.jpg"
+  }
+}

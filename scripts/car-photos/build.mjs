@@ -2,21 +2,26 @@
 /**
  * 차량 사진을 내려받아 앱에 넣을 파일로 만든다.
  *
- *   npm run car-photos                    picks.json 에 적힌 사진을 모두 처리
+ *   npm run car-photos                    picks.json 에 적힌 사진 가운데 바뀐 것만 처리
  *   npm run car-photos -- --only bmw-x7   키가 이 글자로 시작하는 사진만 새로 받는다(나머지는 그대로 둔다)
+ *   npm run car-photos -- --force         모든 사진을 다시 받아 다시 만든다
  *   npm run car-photos -- --offline       내려받지 않고 credits.json 으로 generated.ts 만 다시 만든다
  *
  * 입력  scripts/car-photos/picks.json
  *         { "<차종 id>/<세대 id>": { "file": "<위키미디어 공용 파일 이름>", "note": "<다른 모습일 때 설명>" } }
- * 출력  assets/cars/*.webp                 크기를 줄인 사진
+ *       scripts/car-photos/plates.json    사진에서 흐리게 할 곳 (번호판은 find-plates.py 가 찾는다)
+ *         { "<차종 id>/<세대 id>": { "file": "<파일 이름>", "boxes": [[x, y, 폭, 높이], ...], "extra": [...], "people": [...] } }
+ *         값은 사진 크기에 대한 비율이다. 검출기가 놓친 번호판은 extra 에, 배경에 찍힌 사람은 people 에 손으로 적는다
+ * 출력  assets/cars/*.webp                 크기를 줄이고 번호판·행인을 흐리게 한 사진
  *       scripts/car-photos/credits.json    사진별 저작자·라이선스 기록
  *       src/data/photos/generated.ts       앱이 읽는 목록
  *
  * 사진은 위키미디어 공용(https://commons.wikimedia.org)에서 받는다. 상업적 이용과 수정이 허용되는
  * 라이선스(CC BY, CC BY-SA, CC0, 공개 도메인)가 아니면 받지 않고 멈춘다.
  *
- * 위키미디어는 자동화 도구가 연락처가 담긴 User-Agent 를 쓰기를 권한다. 필요하면
- * CAR_PHOTOS_USER_AGENT 환경 변수로 바꿀 수 있다. 프록시 뒤에서는 NODE_USE_ENV_PROXY=1 을 붙여 실행한다.
+ * 위키미디어는 자동화 도구가 연락처(웹 주소나 이메일)가 담긴 User-Agent 를 보내도록 요구한다. 연락처가
+ * 없으면 요청이 거절(429)된다. 기본값은 이 저장소 주소이고, CAR_PHOTOS_USER_AGENT 환경 변수로 바꿀 수 있다.
+ * 프록시 뒤에서는 NODE_USE_ENV_PROXY=1 을 붙여 실행한다.
  */
 
 import { Buffer } from 'node:buffer';
@@ -30,13 +35,17 @@ import sharp from 'sharp';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
 const PICKS_PATH = join(HERE, 'picks.json');
+const PLATES_PATH = join(HERE, 'plates.json');
 const CREDITS_PATH = join(HERE, 'credits.json');
 const CACHE_DIR = join(HERE, '.cache');
+/** 어느 사진이 어느 캐시 파일인지 (find-plates.py 가 읽는다) */
+const SOURCES_PATH = join(CACHE_DIR, 'sources.json');
 const ASSET_DIR = join(ROOT, 'assets', 'cars');
 const GENERATED_PATH = join(ROOT, 'src', 'data', 'photos', 'generated.ts');
 
 const API = 'https://commons.wikimedia.org/w/api.php';
-const USER_AGENT = process.env.CAR_PHOTOS_USER_AGENT || 'car-photo-builder/1.0 (asset build script)';
+const USER_AGENT =
+  process.env.CAR_PHOTOS_USER_AGENT || 'ChagapCarPhotosBot/1.0 (https://github.com/JuhwanYoo/usedcar_application)';
 
 /** 위키미디어에 요청하는 미리보기 폭. 정해진 단계 값이어야 한다 */
 const FETCH_WIDTH = 960;
@@ -45,13 +54,26 @@ const OUTPUT_WIDTH = 640;
 const WEBP_QUALITY = 62;
 const AUTHOR_MAX_LENGTH = 80;
 const BATCH_SIZE = 40;
-const REQUEST_GAP_MS = 150;
+const REQUEST_GAP_MS = 300;
+const MAX_ATTEMPTS = 8;
+const MAX_WAIT_MS = 60_000;
+/** 번호판을 흐릴 때: 찾은 자리보다 넓히는 정도와 흐림 세기(자리 높이에 대한 비율) */
+const PLATE_MARGIN_X = 0.12;
+const PLATE_MARGIN_Y = 0.2;
+const PLATE_BLUR_RATIO = 0.45;
+const PLATE_MIN_BLUR = 3;
+/**
+ * 배경에 찍힌 사람을 흐릴 때의 세기(자리의 짧은 변에 대한 비율).
+ * 번호판처럼 한 가지 색으로 뭉개면 네모가 도드라져서, 누구인지 알아볼 수 없을 만큼만 번지게 한다.
+ */
+const PERSON_BLUR_RATIO = 0.3;
 
 /** 상업적 이용과 수정이 허용되는 라이선스 */
 const ALLOWED_LICENSE = /^(CC0|Public domain|CC BY(-SA)? \d\.\d)/;
 
 const args = process.argv.slice(2);
 const offline = args.includes('--offline');
+const force = args.includes('--force');
 const onlyIndex = args.indexOf('--only');
 const onlyPrefix = onlyIndex >= 0 ? args[onlyIndex + 1] : null;
 
@@ -68,11 +90,19 @@ function assetName(key) {
   return `${clean(modelId)}__${clean(generationId)}`;
 }
 
+/** 잠깐 기다렸다 다시 보낼 만한 응답인지 (요청이 몰렸거나 서버가 바쁠 때) */
+function retryWaitMs(response, attempt) {
+  if (response.status !== 429 && response.status < 500) return null;
+  const retryAfter = Number(response.headers.get('retry-after'));
+  const wait = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 1000 * 2 ** attempt;
+  return Math.min(wait, MAX_WAIT_MS) + Math.random() * 1000;
+}
+
 async function request(url, init, attempt = 1) {
   const response = await fetch(url, { ...init, headers: { 'User-Agent': USER_AGENT, ...(init?.headers ?? {}) } });
-  if ((response.status === 429 || response.status >= 500) && attempt < 5) {
-    const retryAfter = Number(response.headers.get('retry-after'));
-    const wait = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 2000 * 2 ** attempt;
+  const wait = retryWaitMs(response, attempt);
+  if (wait !== null && attempt < MAX_ATTEMPTS) {
+    await response.arrayBuffer().catch(() => {});
     console.warn(`  ${response.status} — ${Math.round(wait / 1000)}초 뒤 다시 시도`);
     await sleep(wait);
     return request(url, init, attempt + 1);
@@ -132,8 +162,17 @@ async function fetchInfo(titles) {
     iiextmetadatafilter: 'Artist|LicenseShortName|LicenseUrl|AttributionRequired|Copyrighted',
     titles: titles.map((title) => `File:${title}`).join('|'),
   });
-  const response = await request(API, { method: 'POST', body });
-  const data = await response.json();
+  let data;
+  for (let attempt = 1; ; attempt += 1) {
+    const response = await request(API, { method: 'POST', body });
+    data = await response.json();
+    if (!data.error) break;
+    // 서버가 바쁘다는 응답이면 조금 기다렸다 다시 묻는다
+    if (!/maxlag|busy|ratelimited/.test(data.error.code ?? '') || attempt >= MAX_ATTEMPTS) {
+      throw new Error(`위키미디어 API 오류: ${data.error.code} ${data.error.info ?? ''}`);
+    }
+    await sleep(5000 * attempt);
+  }
   // 밑줄·대소문자가 정리된 이름으로 돌아오므로, 물어본 이름과 다시 맞춘다
   const renamed = new Map();
   for (const item of data.query?.normalized ?? []) renamed.set(item.from, item.to);
@@ -154,6 +193,69 @@ async function download(url, cachePath) {
   writeFileSync(cachePath, buffer);
   await sleep(REQUEST_GAP_MS);
   return buffer;
+}
+
+/**
+ * 이 사진에서 흐리게 할 곳. 사진 파일이 바뀌었으면 예전 위치는 쓰지 않는다.
+ * 번호판은 find-plates.py 가 찾은 곳(boxes)과 손으로 더한 곳(extra)을 합친 것이고,
+ * 사람은 손으로 적은 곳(people)이다. 번호판 확인을 아직 거치지 않은 사진이면 null 을 돌려준다.
+ */
+function blurAreas(plates, key, file) {
+  const entry = plates[key];
+  if (!entry || entry.file !== file) {
+    return null;
+  }
+  return { plates: [...entry.boxes, ...(entry.extra ?? [])], people: entry.people ?? [] };
+}
+
+/** 지난번에 만든 사진(credits.json 의 기록)이 지금 흐리게 할 곳과 같은지 */
+function sameAreas(done, areas) {
+  return (
+    JSON.stringify(done.plates ?? null) === JSON.stringify(areas?.plates ?? null) &&
+    JSON.stringify(done.people ?? []) === JSON.stringify(areas?.people ?? [])
+  );
+}
+
+/**
+ * 크기를 줄이고, 번호판과 행인 자리를 알아볼 수 없게 흐린다.
+ * areas 의 plates·people 은 사진 폭·높이에 대한 비율로 적은 [x, y, 폭, 높이] 목록이다.
+ */
+async function render(original, areas) {
+  const { data, info } = await sharp(original)
+    .rotate()
+    .resize({ width: OUTPUT_WIDTH, withoutEnlargement: true })
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const raw = { width: info.width, height: info.height, channels: info.channels };
+
+  const boxes = [
+    ...(areas?.plates ?? []).map((box) => ({ box, person: false })),
+    ...(areas?.people ?? []).map((box) => ({ box, person: true })),
+  ];
+  const overlays = [];
+  for (const { box, person } of boxes) {
+    const [x, y, w, h] = box;
+    // 번호판 테두리까지 덮도록 조금 넉넉하게 잡는다
+    const left = Math.max(0, Math.floor((x - w * PLATE_MARGIN_X) * raw.width));
+    const top = Math.max(0, Math.floor((y - h * PLATE_MARGIN_Y) * raw.height));
+    const right = Math.min(raw.width, Math.ceil((x + w * (1 + PLATE_MARGIN_X)) * raw.width));
+    const bottom = Math.min(raw.height, Math.ceil((y + h * (1 + PLATE_MARGIN_Y)) * raw.height));
+    const width = right - left;
+    const height = bottom - top;
+    if (width < 2 || height < 2) continue;
+    const region = await sharp(data, { raw })
+      .extract({ left, top, width, height })
+      .blur(Math.max(PLATE_MIN_BLUR, person ? Math.min(width, height) * PERSON_BLUR_RATIO : height * PLATE_BLUR_RATIO))
+      .raw()
+      .toBuffer();
+    overlays.push({ input: region, raw: { width, height, channels: raw.channels }, left, top });
+  }
+
+  return sharp(data, { raw })
+    .composite(overlays)
+    .webp({ quality: WEBP_QUALITY, effort: 5 })
+    .toBuffer({ resolveWithObject: true });
 }
 
 function quote(text) {
@@ -193,9 +295,11 @@ function writeGenerated(credits) {
 
 async function main() {
   const picks = readJson(PICKS_PATH, {});
+  const plates = readJson(PLATES_PATH, {});
   const credits = readJson(CREDITS_PATH, {});
   mkdirSync(ASSET_DIR, { recursive: true });
   mkdirSync(CACHE_DIR, { recursive: true });
+  const sources = readJson(SOURCES_PATH, {});
 
   const names = new Map();
   for (const key of Object.keys(picks)) {
@@ -213,9 +317,15 @@ async function main() {
   const todo = Object.keys(picks).filter((key) => {
     if (offline) return false;
     if (onlyPrefix && !key.startsWith(onlyPrefix)) return false;
+    if (force || onlyPrefix) return true;
     const done = credits[key];
-    const upToDate = done && done.file === picks[key].file && existsSync(join(ASSET_DIR, `${assetName(key)}.webp`));
-    return onlyPrefix ? true : !upToDate;
+    const upToDate =
+      done &&
+      done.file === picks[key].file &&
+      existsSync(join(ASSET_DIR, `${assetName(key)}.webp`)) &&
+      // 흐리게 할 곳이 새로 생겼거나 바뀌었으면 다시 만든다
+      sameAreas(done, blurAreas(plates, key, picks[key].file));
+    return !upToDate;
   });
   console.log(`사진 ${Object.keys(picks).length}장 가운데 ${todo.length}장을 받습니다.`);
 
@@ -245,11 +355,9 @@ async function main() {
         const sourceUrl = image.thumburl ?? image.url;
         const cacheName = `${createHash('sha1').update(sourceUrl).digest('hex')}.img`;
         const original = await download(sourceUrl, join(CACHE_DIR, cacheName));
-        const output = await sharp(original)
-          .rotate()
-          .resize({ width: OUTPUT_WIDTH, withoutEnlargement: true })
-          .webp({ quality: WEBP_QUALITY, effort: 5 })
-          .toBuffer({ resolveWithObject: true });
+        sources[key] = { file: pick.file, cache: cacheName };
+        const areas = blurAreas(plates, key, pick.file);
+        const output = await render(original, areas);
         writeFileSync(join(ASSET_DIR, `${assetName(key)}.webp`), output.data);
 
         credits[key] = {
@@ -261,6 +369,8 @@ async function main() {
           width: output.info.width,
           height: output.info.height,
           bytes: output.data.length,
+          ...(areas ? { plates: areas.plates } : {}),
+          ...(areas && areas.people.length > 0 ? { people: areas.people } : {}),
           ...(pick.note ? { note: pick.note } : {}),
         };
       } catch (error) {
@@ -286,9 +396,19 @@ async function main() {
   const sorted = Object.fromEntries(Object.keys(credits).sort().map((key) => [key, credits[key]]));
   writeFileSync(CREDITS_PATH, `${JSON.stringify(sorted, null, 2)}\n`);
   writeGenerated(sorted);
+  for (const key of Object.keys(sources)) {
+    if (!picks[key] || sources[key].file !== picks[key].file) delete sources[key];
+  }
+  writeFileSync(SOURCES_PATH, `${JSON.stringify(sources, null, 2)}\n`);
 
   const totalBytes = Object.values(sorted).reduce((sum, credit) => sum + (credit.bytes ?? 0), 0);
   console.log(`사진 ${Object.keys(sorted).length}장, ${(totalBytes / 1024 / 1024).toFixed(1)}MB`);
+
+  const unchecked = Object.keys(sorted).filter((key) => !sorted[key].plates);
+  if (unchecked.length > 0) {
+    console.warn(`\n번호판 확인을 거치지 않은 사진 ${unchecked.length}장: ${unchecked.slice(0, 8).join(', ')}${unchecked.length > 8 ? ' …' : ''}`);
+    console.warn('  python3 scripts/car-photos/find-plates.py 를 실행한 뒤 npm run car-photos 를 다시 실행하세요.');
+  }
   if (failures.length > 0) {
     console.error(`\n받지 못한 사진 ${failures.length}장:`);
     for (const failure of failures) console.error(`  ${failure}`);

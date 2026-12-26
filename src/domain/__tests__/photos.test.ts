@@ -10,6 +10,8 @@ import {
 } from '@/data/photos';
 import { CAR_PHOTOS } from '@/data/photos/generated';
 
+import buildRecords from '../../../scripts/car-photos/credits.json';
+
 function photo(overrides: Partial<CarPhotoInfo> = {}): CarPhotoInfo {
   return {
     source: 1,
@@ -116,6 +118,23 @@ describe('실린 사진 데이터', () => {
       expect(info.aspectRatio).toBeGreaterThan(1);
       expect(info.aspectRatio).toBeLessThan(2.6);
       expect(info.source).toBeTruthy();
+    }
+  });
+
+  it('모든 사진이 번호판 확인을 거쳤다', () => {
+    // credits.json 의 plates 는 build.mjs 가 흐리게 처리한 번호판 자리다. 번호판이 없는 사진은 빈 목록으로 남는다.
+    // people 은 배경에 찍힌 사람을 흐린 자리이고, 그런 사진에만 있다.
+    const records: Record<string, { plates?: number[][]; people?: number[][] }> = buildRecords;
+    const unchecked = entries.map(([key]) => key).filter((key) => !Array.isArray(records[key]?.plates));
+    expect(unchecked).toEqual([]);
+    for (const [key] of entries) {
+      for (const box of [...(records[key]?.plates ?? []), ...(records[key]?.people ?? [])]) {
+        expect([key, box.length]).toEqual([key, 4]);
+        for (const value of box) {
+          expect(value).toBeGreaterThanOrEqual(0);
+          expect(value).toBeLessThanOrEqual(1);
+        }
+      }
     }
   });
 });
