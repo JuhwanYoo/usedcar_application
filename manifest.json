@@ -1,0 +1,30 @@
+{
+  "name": "차값 - 중고차 시세·유지비 계산",
+  "short_name": "차값",
+  "description": "중고차 예상 시세와 보험료·자동차세·유지비를 한 번에 계산하고, 같은 예산으로 살 수 있는 차를 비교해요.",
+  "lang": "ko",
+  "start_url": "/usedcar_application/",
+  "scope": "/usedcar_application/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F6F9",
+  "theme_color": "#F4F6F9",
+  "icons": [
+    {
+      "src": "/usedcar_application/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/usedcar_application/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/usedcar_application/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
