@@ -77,6 +77,10 @@ export default function GuideScreen() {
           {percent(1 - PRICE_MODEL.accidentFactor.major)}를 적용해요.
         </Bullet>
         <Bullet>실제 거래 데이터가 아니에요. 옵션·색상·관리 상태·지역에 따라 실제 시세와 차이가 날 수 있어요.</Bullet>
+        <Bullet>
+          시세 화면의 엔카·케이카 매물 보기 버튼을 누르면 같은 차종·연식의 매물 검색 화면이 브라우저에서 열려요. 두
+          회사는 차값과 제휴하지 않은 다른 회사이고, 차값은 그 매물이나 가격을 가져오지 않아요.
+        </Bullet>
       </Section>
 
       <Section title="자동차세" tag="세법">

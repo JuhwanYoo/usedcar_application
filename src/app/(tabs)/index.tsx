@@ -5,6 +5,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { CarPhoto } from '@/components/car/CarPhoto';
 import { CarSummaryCard } from '@/components/car/CarSummaryCard';
+import { ListingLinks } from '@/components/car/ListingLinks';
 import { Meter } from '@/components/charts/Meter';
 import { PriceTrendChart } from '@/components/charts/PriceTrendChart';
 import { AppText } from '@/components/ui/AppText';
@@ -218,6 +219,8 @@ function PriceResult({ car }: { car: ResolvedCar }) {
             </AppText>
           </View>
         </View>
+
+        <ListingLinks car={car} />
       </Card>
 
       <Card title="차량 상태" description="값을 바꾸면 시세가 바로 다시 계산돼요">
