@@ -8,7 +8,7 @@
  *
  * 카탈로그의 모든 차종이 이 표에 있어야 한다 — 테스트로 확인한다.
  */
-import type { MakerId } from '@/domain/types';
+import type { FuelType, MakerId } from '@/domain/types';
 
 /** 엔카 검색 조건 */
 export interface EncarQuery {
@@ -20,7 +20,10 @@ export interface EncarQuery {
    * 이름은 엔카 필터의 표기 그대로다(끝에 공백이 붙은 것도 있다).
    */
   groups: (string | string[])[];
-  /** 묶음 안에 엔진차가 섞여 있을 때 전기차만 찾는다 */
+  /**
+   * 전기차만 찾는다. 우리 차종은 전기차뿐인데 엔카 묶음에 엔진차가 섞여 있을 때 적는다(예: 코나 일렉트릭).
+   * 한 차종에 엔진차와 전기차가 함께 있는 경우(G80 등)는 적지 않아도 전기차를 고르면 자동으로 붙는다.
+   */
   electric?: boolean;
 }
 
@@ -34,11 +37,13 @@ export interface KcarQuery {
   models?: string[];
 }
 
-/** 세대나 연식에 따라 조건이 달라지는 경우. 적힌 조건이 모두 맞을 때 적용한다 */
+/** 세대·연식·연료에 따라 조건이 달라지는 경우. 적힌 조건이 모두 맞을 때 적용한다 */
 export interface ListingRuleOverride {
   generations?: string[];
   fromYear?: number;
   untilYear?: number;
+  /** 고른 엔진·연료 구성의 연료 (예: 엔진차와 한 차종인 전기차) */
+  fuels?: FuelType[];
   encar?: EncarQuery;
   kcar?: KcarQuery;
   /** 케이카 PC 화면의 검색어만 바꾼다 (이름이 바뀐 차) */
@@ -94,7 +99,14 @@ export const LISTING_RULES: Record<string, ListingRule> = {
   avante: { encar: { groups: ['아반떼'] }, kcar: { words: '현대 아반떼', groups: ['001,019'] } },
   i30: { encar: { groups: ['i30'] }, kcar: { words: '현대 i30', groups: ['001,001'] } },
   veloster: { encar: { groups: ['벨로스터'] }, kcar: { words: '현대 벨로스터', groups: ['001,048'] } },
-  ioniq: { encar: { groups: ['아이오닉'] }, kcar: { words: '현대 아이오닉', models: ['001,053,138', '001,053,164', '001,053,139', '001,053,161', '001,053,165', '001,053,172'] } },
+  ioniq: {
+    encar: { groups: ['아이오닉'] },
+    kcar: { words: '현대 아이오닉', models: ['001,053,138', '001,053,164', '001,053,139', '001,053,161', '001,053,165', '001,053,172'] },
+    when: [
+      { fuels: ['hybrid'], kcar: { words: '현대 아이오닉 하이브리드', models: ['001,053,138', '001,053,164', '001,053,161', '001,053,165'] } },
+      { fuels: ['ev'], kcar: { words: '현대 아이오닉 일렉트릭', models: ['001,053,139', '001,053,172'] } },
+    ],
+  },
   sonata: { encar: { groups: ['쏘나타'] }, kcar: { words: '현대 쏘나타', groups: ['001,018'] } },
   i40: { encar: { groups: ['i40'] }, kcar: { words: '현대 i40', groups: ['001,049'] } },
   grandeur: { encar: { groups: ['그랜저'] }, kcar: { words: '현대 그랜저', groups: ['001,004'] } },
@@ -150,6 +162,7 @@ export const LISTING_RULES: Record<string, ListingRule> = {
     when: [
       { generations: ['bh'], encar: { maker: 'hyundai', groups: [['제네시스', '제네시스']] }, kcar: { words: '현대 제네시스', models: ['001,025,088'] } },
       { generations: ['dh'], encar: { maker: 'hyundai', groups: [['제네시스', '제네시스 DH']] }, kcar: { words: '현대 제네시스 DH', models: ['001,025,124'] } },
+      { generations: ['rg3'], fuels: ['ev'], kcar: { words: '제네시스 G80 일렉트리파이드', models: ['007,002,010'] } },
     ],
   },
   g90: {
@@ -160,12 +173,24 @@ export const LISTING_RULES: Record<string, ListingRule> = {
     ],
   },
   gv60: { encar: { groups: ['GV60'] }, kcar: { words: '제네시스 GV60', groups: ['007,007'] } },
-  gv70: { encar: { groups: ['GV70'] }, kcar: { words: '제네시스 GV70', groups: ['007,006'] } },
+  gv70: {
+    encar: { groups: ['GV70'] },
+    kcar: { words: '제네시스 GV70', groups: ['007,006'] },
+    when: [
+      { fuels: ['ev'], kcar: { words: '제네시스 eGV70', models: ['007,006,013'] } },
+    ],
+  },
   gv80: { encar: { groups: ['GV80'] }, kcar: { words: '제네시스 GV80', groups: ['007,005'] } },
   gv90: { encar: { groups: ['GV90'] }, kcar: { words: '제네시스 GV90', groups: ['007,008'] } },
   // ── KG모빌리티 ──
   tivoli: { encar: { groups: ['티볼리'] }, kcar: { words: 'KGM 티볼리', groups: ['004,012'] } },
-  korando: { encar: { groups: [['코란도', '코란도 C', '뉴코란도 C', '뉴 스타일 코란도 C', '뷰티풀 코란도']] }, kcar: { words: 'KGM 코란도', models: ['004,011,099', '004,011,106', '004,011,110', '004,011,115'] } },
+  korando: {
+    encar: { groups: [['코란도', '코란도 C', '뉴코란도 C', '뉴 스타일 코란도 C', '뷰티풀 코란도']] },
+    kcar: { words: 'KGM 코란도', models: ['004,011,099', '004,011,106', '004,011,110', '004,011,115'] },
+    when: [
+      { generations: ['c200'], kcarWords: 'KGM 코란도 C' },
+    ],
+  },
   'korando-ev': {
     encar: { groups: ['코란도'], electric: true },
     kcar: { words: 'KGM 코란도 EV', models: ['004,011,120', '004,011,129'] },
@@ -176,7 +201,16 @@ export const LISTING_RULES: Record<string, ListingRule> = {
   torres: { encar: { groups: ['토레스'] }, kcar: { words: 'KGM 토레스', groups: ['004,013'] } },
   'torres-evx': { encar: { groups: ['토레스'], electric: true }, kcar: { words: 'KGM 토레스 EVX', models: ['004,013,123'] } },
   actyon: { encar: { groups: [['액티언', '액티언', '액티언 2세대']] }, kcar: { words: 'KGM 액티언', models: ['004,006,017', '004,006,130', '004,006,135'] } },
-  rexton: { encar: { groups: [['렉스턴', '렉스턴 W', 'G4 렉스턴', '올 뉴 렉스턴', '렉스턴 뉴 아레나']] }, kcar: { words: 'KGM 렉스턴', models: ['004,003,103', '004,003,111', '004,003,117', '004,003,122'] } },
+  rexton: {
+    encar: { groups: [['렉스턴', '렉스턴 W', 'G4 렉스턴', '올 뉴 렉스턴', '렉스턴 뉴 아레나']] },
+    kcar: { words: 'KGM 렉스턴', models: ['004,003,103', '004,003,111', '004,003,117', '004,003,122'] },
+    when: [
+      { generations: ['y290'], kcarWords: 'KGM 렉스턴 W' },
+      { generations: ['y400'], kcarWords: 'KGM G4 렉스턴' },
+      { generations: ['y450'], kcarWords: 'KGM 올 뉴 렉스턴' },
+      { generations: ['y450'], fromYear: 2023, kcarWords: 'KGM 렉스턴 뉴 아레나' },
+    ],
+  },
   'korando-turismo': { encar: { groups: [['코란도', '코란도 투리스모']] }, kcar: { words: 'KGM 코란도 투리스모', models: ['004,011,105'] } },
   'chairman-w': { encar: { groups: [['체어맨', '체어맨 W', '뉴체어맨 W']] }, kcar: { words: 'KGM 체어맨 W', models: ['004,008,022', '004,008,100'] } },
   'korando-sports': {
@@ -186,8 +220,14 @@ export const LISTING_RULES: Record<string, ListingRule> = {
       { generations: ['q100'], encar: { groups: [['액티언', '액티언 스포츠']] }, kcar: { words: 'KGM 액티언 스포츠', models: ['004,006,019'] } },
     ],
   },
-  'rexton-sports': { encar: { groups: [['렉스턴', '렉스턴 스포츠', '렉스턴 스포츠 칸', '더 뉴 렉스턴 스포츠', '더 뉴 렉스턴 스포츠 칸'], ['무쏘', '무쏘 스포츠 (Q260)', '무쏘 스포츠 칸 (Q261)']] }, kcar: { words: 'KGM 렉스턴 스포츠', models: ['004,003,113', '004,003,114', '004,003,118', '004,003,119', '004,003,126', '004,003,127', '004,005,133', '004,005,132'] } },
-  musso: { encar: { groups: [['무쏘', '무쏘 (Q300)']] }, kcar: { words: 'KGM 무쏘', models: ['004,005,136'] } },
+  'rexton-sports': {
+    encar: { groups: [['렉스턴', '렉스턴 스포츠', '렉스턴 스포츠 칸', '더 뉴 렉스턴 스포츠', '더 뉴 렉스턴 스포츠 칸'], ['무쏘', '무쏘 스포츠 (Q260)', '무쏘 스포츠 칸 (Q261)']] },
+    kcar: { words: 'KGM 렉스턴 스포츠', models: ['004,003,113', '004,003,114', '004,003,118', '004,003,119', '004,003,126', '004,003,127', '004,005,133', '004,005,132'] },
+    when: [
+      { fromYear: 2025, kcarWords: 'KGM 무쏘 Q250' },
+    ],
+  },
+  musso: { encar: { groups: [['무쏘', '무쏘 (Q300)']] }, kcar: { words: 'KGM 무쏘 Q300', models: ['004,005,136'] } },
   'musso-ev': { encar: { groups: ['무쏘'], electric: true }, kcar: { words: 'KGM 무쏘 EV', models: ['004,005,131'] } },
   // ── 르노코리아 ──
   sm3: { encar: { groups: ['SM3'] }, kcar: { words: '르노코리아 SM3', groups: ['005,001'] } },
@@ -289,9 +329,9 @@ export const LISTING_RULES: Record<string, ListingRule> = {
   'benz-eqa': { encar: { groups: ['EQA'] }, kcar: { words: '벤츠 EQA', groups: ['013,040'] } },
   'benz-eqb': { encar: { groups: ['EQB'] }, kcar: { words: '벤츠 EQB', groups: ['013,042'] } },
   'benz-eqc': { encar: { groups: ['EQC'] }, kcar: { words: '벤츠 EQC', groups: ['013,039'] } },
-  'benz-eqe': { encar: { groups: [['EQE', 'EQE V295']] }, kcar: { words: '벤츠 EQE', models: ['013,044,098'] } },
+  'benz-eqe': { encar: { groups: [['EQE', 'EQE V295']] }, kcar: { words: '벤츠 EQE V295', models: ['013,044,098'] } },
   'benz-eqe-suv': { encar: { groups: [['EQE', 'EQE SUV X294']] }, kcar: { words: '벤츠 EQE SUV', models: ['013,044,102'] } },
-  'benz-eqs': { encar: { groups: [['EQS', 'EQS V297']] }, kcar: { words: '벤츠 EQS', models: ['013,041,095'] } },
+  'benz-eqs': { encar: { groups: [['EQS', 'EQS V297']] }, kcar: { words: '벤츠 EQS V297', models: ['013,041,095'] } },
   'benz-eqs-suv': { encar: { groups: [['EQS', 'EQS SUV X296']] }, kcar: { words: '벤츠 EQS SUV', models: ['013,041,099'] } },
   // ── 아우디 ──
   'audi-a3': { encar: { groups: ['A3'] }, kcar: { words: '아우디 A3', groups: ['011,001'] } },
@@ -353,9 +393,15 @@ export const LISTING_RULES: Record<string, ListingRule> = {
   'volvo-ex90': { encar: { groups: ['EX90'] }, kcar: { words: '볼보 EX90', groups: ['017,027'] } },
   // ── 미니 ──
   'mini-cooper': { encar: { groups: ['쿠퍼'] }, kcar: { words: '미니 쿠퍼', groups: ['054,001'] } },
-  'mini-electric': { encar: { groups: [['쿠퍼', '쿠퍼 일렉트릭', '쿠퍼 일렉트릭 4세대']] }, kcar: { words: '미니 쿠퍼 일렉트릭', models: ['054,013,149', '054,013,157'] } },
+  'mini-electric': { encar: { groups: [['쿠퍼', '쿠퍼 일렉트릭', '쿠퍼 일렉트릭 4세대']] }, kcar: { words: '미니 일렉트릭', models: ['054,013,149', '054,013,157'] } },
   'mini-clubman': { encar: { groups: ['클럽맨'] }, kcar: { words: '미니 클럽맨', groups: ['054,002'] } },
-  'mini-countryman': { encar: { groups: ['컨트리맨'] }, kcar: { words: '미니 컨트리맨', groups: ['054,003'] } },
+  'mini-countryman': {
+    encar: { groups: ['컨트리맨'] },
+    kcar: { words: '미니 컨트리맨', groups: ['054,003'] },
+    when: [
+      { fuels: ['ev'], kcar: { words: '미니 컨트리맨 일렉트릭', models: ['054,013,158'] } },
+    ],
+  },
   'mini-aceman': { encar: { groups: ['에이스맨'] }, kcar: { words: '미니 에이스맨', models: ['054,013,159'] } },
   // ── 포르쉐 ──
   'porsche-718': {
@@ -418,7 +464,7 @@ export const LISTING_RULES: Record<string, ListingRule> = {
   'jeep-renegade': { encar: { groups: ['레니게이드'] }, kcar: { words: '지프 레니게이드', groups: ['083,006'] } },
   'jeep-avenger': { encar: { groups: ['어벤저'] }, kcar: { words: '지프 어벤저', groups: ['083,009'] } },
   'jeep-compass': { encar: { groups: ['컴패스'] }, kcar: { words: '지프 컴패스', groups: ['083,005'] } },
-  'jeep-cherokee': { encar: { groups: [['체로키', '체로키', '체로키(KL)']] }, kcar: { words: '지프 체로키', models: ['083,002,002', '083,002,007'] } },
+  'jeep-cherokee': { encar: { groups: [['체로키', '체로키', '체로키(KL)']] }, kcar: { words: '지프 체로키 KL', models: ['083,002,002', '083,002,007'] } },
   'jeep-wrangler': { encar: { groups: ['랭글러'] }, kcar: { words: '지프 랭글러', groups: ['083,001'] } },
   'jeep-grand-cherokee': { encar: { groups: [['체로키', '그랜드 체로키', '그랜드 체로키(WL)']] }, kcar: { words: '지프 그랜드 체로키', models: ['083,002,003', '083,002,016', '083,002,018'] } },
   'jeep-gladiator': { encar: { groups: ['글래디에이터'] }, kcar: { words: '지프 글래디에이터', groups: ['083,008'] } },

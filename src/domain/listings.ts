@@ -106,20 +106,31 @@ function kcarUrl(condition: Record<string, string>, device: ListingDevice): stri
 
 // ── 차 → 주소 ─────────────────────────────────────────────────────────────
 
-/** 고른 세대와 연식에 맞는 두 서비스의 검색 조건. 표에 없는 차종이면 null */
+/** 고른 세대·연식·연료에 맞는 두 서비스의 검색 조건. 표에 없는 차종이면 null */
 export function getListingQueries(car: ResolvedCar): { encar: EncarQuery; kcar: KcarQuery } | null {
   const rule = LISTING_RULES[car.model.id];
   if (!rule) return null;
 
   const { year } = car.selection;
+  const { fuel } = car.variant;
   let { encar, kcar } = rule;
   for (const override of rule.when ?? []) {
     if (override.generations && !override.generations.includes(car.generation.id)) continue;
     if (override.fromYear !== undefined && year < override.fromYear) continue;
     if (override.untilYear !== undefined && year > override.untilYear) continue;
+    if (override.fuels && !override.fuels.includes(fuel)) continue;
     if (override.encar) encar = override.encar;
     if (override.kcar) kcar = override.kcar;
     if (override.kcarWords) kcar = { ...kcar, words: override.kcarWords };
+  }
+
+  // 엔진차와 전기차가 한 차종인 경우(G80, GV70 등) 전기차를 골랐으면 전기차만 찾는다.
+  // 전기차뿐인 차종에는 붙이지 않는다(붙여도 결과는 같고, 조건은 적을수록 덜 어긋난다).
+  const sharesModelWithEngineCars = car.model.generations.some((generation) =>
+    generation.variants.some((variant) => variant.fuel !== 'ev'),
+  );
+  if (fuel === 'ev' && sharesModelWithEngineCars && !encar.electric) {
+    encar = { ...encar, electric: true };
   }
   return { encar, kcar };
 }

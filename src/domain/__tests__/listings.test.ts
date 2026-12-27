@@ -1,4 +1,4 @@
-import { getGenerationYears, getModel, MAKERS, MODELS, resolveCar } from '@/data/catalog';
+import { getGenerationYears, getModel, getVariantsForYear, MAKERS, MODELS, resolveCar } from '@/data/catalog';
 import { ENCAR_MAKERS, LISTING_RULES, type EncarQuery, type KcarQuery } from '@/data/listingSites';
 
 import {
@@ -10,22 +10,22 @@ import {
   type ListingDevice,
 } from '../listings';
 import { createDefaultSelection } from '../selection';
-import type { ResolvedCar } from '../types';
+import type { FuelType, ResolvedCar } from '../types';
 
 const NOW = new Date(2026, 11, 27);
 
-/** 차종·세대·연식을 지정해 고른 차 */
-function pick(modelId: string, generationId: string, year: number): ResolvedCar {
+/** 차종·세대·연식(필요하면 연료까지)을 지정해 고른 차 */
+function pick(modelId: string, generationId: string, year: number, fuel?: FuelType): ResolvedCar {
   const model = getModel(modelId);
   if (!model) throw new Error(`카탈로그에 없는 차종: ${modelId}`);
   const generation = model.generations.find((g) => g.id === generationId);
   if (!generation) throw new Error(`${modelId} 에 없는 세대: ${generationId}`);
-  const base = createDefaultSelection(model, NOW);
-  const variant = generation.variants.find((v) => (v.years?.[0] ?? generation.years[0]) <= year);
+  const variant = getVariantsForYear(generation, year).find((v) => !fuel || v.fuel === fuel);
+  if (!variant) throw new Error(`${modelId} ${generationId} ${year}년식에 없는 구성: ${fuel ?? '아무거나'}`);
   const car = resolveCar({
-    ...base,
+    ...createDefaultSelection(model, NOW),
     generationId,
-    variantId: (variant ?? generation.variants[0]).id,
+    variantId: variant.id,
     year,
   });
   if (!car) throw new Error(`고를 수 없는 차: ${modelId} ${generationId} ${year}`);
@@ -87,7 +87,8 @@ describe('매물 검색 표', () => {
         const hasCondition =
           override.generations !== undefined ||
           override.fromYear !== undefined ||
-          override.untilYear !== undefined;
+          override.untilYear !== undefined ||
+          override.fuels !== undefined;
         expect(`${id}:${hasCondition}`).toBe(`${id}:true`);
         for (const generationId of override.generations ?? []) {
           expect(`${id}:${generationIds.includes(generationId)}`).toBe(`${id}:true`);
@@ -161,6 +162,16 @@ describe('엔카 검색 주소', () => {
     );
     // 엔진차 쪽은 묶음 전체를 본다
     expect(encarAction(pick('kona', 'os', 2020))).not.toContain('FuelType');
+  });
+
+  it('엔진차와 한 차종인 전기차를 고르면 전기차만 찾고, 전기차뿐인 차종에는 조건을 붙이지 않는다', () => {
+    expect(encarAction(pick('g80', 'rg3', 2023, 'ev'))).toBe(
+      '(And.Hidden.N._.(C.CarType.Y._.(C.Manufacturer.제네시스._.ModelGroup.G80.))_.FuelType.전기._.Year.range(202300..202399).)',
+    );
+    expect(encarAction(pick('g80', 'rg3', 2023, 'gasoline'))).not.toContain('FuelType');
+    expect(encarAction(pick('peugeot-208', 'p21', 2022, 'ev'))).toContain('_.FuelType.전기._.');
+    expect(encarAction(pick('ioniq5', 'ne', 2023))).not.toContain('FuelType');
+    expect(encarAction(pick('tesla-3', 'm3', 2022))).not.toContain('FuelType');
   });
 
   it('제네시스 BH·DH 는 현대 아래의 제네시스에서, G80 은 제네시스 브랜드에서 찾는다', () => {
@@ -244,6 +255,38 @@ describe('케이카 검색 주소', () => {
     expect(kcarCondition(pick('benz-gls', 'x167', 2021), 'phone').wr_in_multi_mnuftr_modelGrp).toBe('013,037');
   });
 
+  it('전기차 이름이 따로 있는 차종은 전기차를 골랐을 때 그 이름으로 찾는다', () => {
+    // 케이카는 전기차 GV70 을 eGV70 이라고 적어서 검색어 GV70 에는 잡히지 않는다
+    expect(kcarCondition(pick('gv70', 'jk1', 2023, 'ev'), 'desktop').wr_txt_idx).toBe('제네시스 eGV70');
+    expect(kcarCondition(pick('gv70', 'jk1', 2023, 'ev'), 'phone')).toEqual({
+      wr_gt_mfg_dt: '202301',
+      wr_lt_mfg_dt: '202312',
+      wr_in_multi_mnuftr_modelGrp_model: '007,006,013',
+    });
+    expect(kcarCondition(pick('gv70', 'jk1', 2023, 'gasoline'), 'desktop').wr_txt_idx).toBe('제네시스 GV70');
+    expect(kcarCondition(pick('gv70', 'jk1', 2023, 'gasoline'), 'phone').wr_in_multi_mnuftr_modelGrp).toBe(
+      '007,006',
+    );
+    expect(kcarCondition(pick('g80', 'rg3', 2023, 'ev'), 'desktop').wr_txt_idx).toBe(
+      '제네시스 G80 일렉트리파이드',
+    );
+    expect(kcarCondition(pick('ioniq', 'ae', 2019, 'ev'), 'phone').wr_in_multi_mnuftr_modelGrp_model).toBe(
+      '001,053,139|001,053,172',
+    );
+    expect(kcarCondition(pick('ioniq', 'ae', 2019, 'hybrid'), 'desktop').wr_txt_idx).toBe('현대 아이오닉 하이브리드');
+  });
+
+  it('세대마다 이름이 다른 차종은 뒤에 적힌 조건이 앞의 조건을 덮어쓴다', () => {
+    // 렉스턴: 검색어 '렉스턴' 은 렉스턴 스포츠까지 잡아서 세대 이름으로 찾는다
+    expect(kcarCondition(pick('rexton', 'y400', 2019), 'desktop').wr_txt_idx).toBe('KGM G4 렉스턴');
+    expect(kcarCondition(pick('rexton', 'y450', 2021), 'desktop').wr_txt_idx).toBe('KGM 올 뉴 렉스턴');
+    expect(kcarCondition(pick('rexton', 'y450', 2024), 'desktop').wr_txt_idx).toBe('KGM 렉스턴 뉴 아레나');
+    // 검색어만 바뀌고 휴대폰 화면의 코드 조건은 그대로다
+    expect(kcarCondition(pick('rexton', 'y450', 2024), 'phone').wr_in_multi_mnuftr_modelGrp_model).toBe(
+      '004,003,103|004,003,111|004,003,117|004,003,122',
+    );
+  });
+
   it('코드를 모르는 차는 휴대폰 화면에서도 검색어로 찾는다', () => {
     expect(buildKcarCondition({ words: '미니 에이스맨' }, 2025, 'phone')).toEqual({
       wr_gt_mfg_dt: '202501',
@@ -259,24 +302,29 @@ describe('모든 차종 · 세대 · 연식', () => {
     for (const model of MODELS) {
       for (const generation of model.generations) {
         for (const year of getGenerationYears(generation)) {
-          const car = pick(model.id, generation.id, year);
-          const label = `${model.id}/${generation.id}/${year}`;
-          expect(`${label}:${getListingQueries(car) !== null}`).toBe(`${label}:true`);
+          const fuels = [...new Set(getVariantsForYear(generation, year).map((v) => v.fuel))];
+          for (const fuel of fuels) {
+            const car = pick(model.id, generation.id, year, fuel);
+            const label = `${model.id}/${generation.id}/${year}/${fuel}`;
+            expect(`${label}:${getListingQueries(car) !== null}`).toBe(`${label}:true`);
 
-          const action = encarAction(car);
-          expect(`${label}:${action.startsWith('(And.Hidden.N._.(C.CarType.')}`).toBe(`${label}:true`);
-          expect(`${label}:${action.endsWith(`_.Year.range(${year}00..${year}99).)`)}`).toBe(`${label}:true`);
+            const action = encarAction(car);
+            expect(`${label}:${action.startsWith('(And.Hidden.N._.(C.CarType.')}`).toBe(`${label}:true`);
+            expect(`${label}:${action.endsWith(`_.Year.range(${year}00..${year}99).)`)}`).toBe(`${label}:true`);
+            // 전기차 조건은 전기차를 골랐을 때만 붙는다
+            if (fuel !== 'ev') expect(`${label}:${action.includes('FuelType')}`).toBe(`${label}:false`);
 
-          const desktop = kcarCondition(car, 'desktop');
-          expect(`${label}:${desktop.wr_gt_mfg_dt}-${desktop.wr_lt_mfg_dt}`).toBe(`${label}:${year}-${year}`);
-          expect(`${label}:${desktop.wr_txt_idx.length > 0}`).toBe(`${label}:true`);
+            const desktop = kcarCondition(car, 'desktop');
+            expect(`${label}:${desktop.wr_gt_mfg_dt}-${desktop.wr_lt_mfg_dt}`).toBe(`${label}:${year}-${year}`);
+            expect(`${label}:${desktop.wr_txt_idx.length > 0}`).toBe(`${label}:true`);
 
-          const phone = kcarCondition(car, 'phone');
-          expect(`${label}:${phone.wr_gt_mfg_dt}-${phone.wr_lt_mfg_dt}`).toBe(`${label}:${year}01-${year}12`);
-          const narrowed =
-            phone.wr_in_multi_mnuftr_modelGrp ?? phone.wr_in_multi_mnuftr_modelGrp_model ?? phone.wr_txt_idx;
-          expect(`${label}:${typeof narrowed}`).toBe(`${label}:string`);
-          count += 1;
+            const phone = kcarCondition(car, 'phone');
+            expect(`${label}:${phone.wr_gt_mfg_dt}-${phone.wr_lt_mfg_dt}`).toBe(`${label}:${year}01-${year}12`);
+            const narrowed =
+              phone.wr_in_multi_mnuftr_modelGrp ?? phone.wr_in_multi_mnuftr_modelGrp_model ?? phone.wr_txt_idx;
+            expect(`${label}:${typeof narrowed}`).toBe(`${label}:string`);
+            count += 1;
+          }
         }
       }
     }
