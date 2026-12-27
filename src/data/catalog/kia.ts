@@ -9,10 +9,11 @@ export const KIA: CarModel[] = [
     name: '모닝',
     segment: 'light',
     body: 'hatchback',
+    resale: 0.78,
     generations: [
       gen('sa', '뉴 모닝 (SA)', 2008, 2011, [
         v('g10', '1.0 가솔린', 'gasoline', 999, 15.0, 716, 1100),
-      ]),
+      ], 0.95),
       gen('ta', '올 뉴 모닝 (TA)', 2011, 2017, [
         v('g10', '1.0 가솔린', 'gasoline', 998, 15.2, 915, 1400),
       ]),
@@ -33,7 +34,7 @@ export const KIA: CarModel[] = [
     name: '레이',
     segment: 'light',
     body: 'hatchback',
-    resale: 0.6,
+    resale: 0.65,
     generations: [
       gen('tam', '레이', 2011, 2017, [v('g10', '1.0 가솔린', 'gasoline', 998, 13.5, 1139, 1560)]),
       gen('tam-fl', '더 뉴 레이', 2017, 2022, [
@@ -92,7 +93,7 @@ export const KIA: CarModel[] = [
     name: 'K3',
     segment: 'compact',
     body: 'sedan',
-    resale: 0.95,
+    resale: 0.85,
     generations: [
       gen('yd', 'K3 (YD)', 2012, 2018, [
         v('g16', '1.6 가솔린', 'gasoline', 1591, 14.0, 1345, 2095),
@@ -192,7 +193,7 @@ export const KIA: CarModel[] = [
     name: 'K7',
     segment: 'semiLarge',
     body: 'sedan',
-    resale: 1.05,
+    resale: 1.1,
     generations: [
       gen('vg', 'K7 (VG)', 2009, 2016, [
         v('g24', '2.4 가솔린', 'gasoline', 2359, 11.3, 2935, 3200),
@@ -219,7 +220,7 @@ export const KIA: CarModel[] = [
     name: 'K8',
     segment: 'semiLarge',
     body: 'sedan',
-    resale: 0.95,
+    resale: 1.25,
     generations: [
       gen('gl3', 'K8 (GL3)', 2021, null, [
         v('g25', '2.5 가솔린', 'gasoline', 2497, 12.0, 3279, 4565),
@@ -267,7 +268,7 @@ export const KIA: CarModel[] = [
     name: '니로',
     segment: 'small',
     body: 'suv',
-    resale: 0.85,
+    resale: 1,
     generations: [
       gen('de', '니로 (DE)', 2016, 2022, [
         v('h16', '1.6 하이브리드', 'hybrid', 1580, 19.5, 2355, 3017),
@@ -324,14 +325,14 @@ export const KIA: CarModel[] = [
       gen('km', '뉴 스포티지 (KM)', 2005, 2010, [
         v('d20', '2.0 디젤', 'diesel', 1991, 12.8, 1830, 2500),
         v('g20', '2.0 가솔린', 'gasoline', 1975, 10.4, 1600, 2100),
-      ]),
+      ], 1.1),
       gen('sl', '스포티지 R (SL)', 2010, 2015, [
         v('d20', '2.0 디젤', 'diesel', 1995, 13.8, 2205, 2965),
-      ]),
+      ], 1.1),
       gen('ql', '더 SUV 스포티지 (QL)', 2015, 2021, [
         v('d20', '2.0 디젤', 'diesel', 1995, 14.4, 2346, 3105),
         v('g20', '2.0 가솔린', 'gasoline', 1999, 10.5, 2120, 2705),
-      ]),
+      ], 1.15),
       gen('nq5', '디 올 뉴 스포티지 (NQ5)', 2021, null, [
         v('g16t', '1.6 터보 가솔린', 'gasoline', 1598, 12.5, 2442, 3715),
         v('d20', '2.0 디젤', 'diesel', 1998, 14.6, 2634, 3385, [2021, 2024]),
@@ -346,7 +347,7 @@ export const KIA: CarModel[] = [
     name: '쏘렌토',
     segment: 'midsize',
     body: 'suv',
-    resale: 0.68,
+    resale: 0.8,
     generations: [
       gen(
         'xm',
@@ -357,7 +358,7 @@ export const KIA: CarModel[] = [
           v('d20', '2.0 디젤', 'diesel', 1995, 14.4, 2645, 3300),
           v('d22', '2.2 디젤', 'diesel', 2199, 13.8, 2833, 3800),
         ],
-        0.9,
+        0.95,
       ),
       gen(
         'um',
@@ -369,7 +370,7 @@ export const KIA: CarModel[] = [
           v('d22', '2.2 디젤', 'diesel', 2199, 13.4, 2925, 3790),
           v('g20t', '2.0 터보 가솔린', 'gasoline', 1998, 9.6, 2855, 3270, [2017, 2020]),
         ],
-        0.85,
+        0.95,
       ),
       gen('mq4', '쏘렌토 4세대 (MQ4)', 2020, 2023, [
         v('d22', '2.2 디젤', 'diesel', 2151, 14.3, 2948, 4193),
@@ -423,15 +424,15 @@ export const KIA: CarModel[] = [
     name: '카니발',
     segment: 'large',
     body: 'mpv',
-    resale: 0.7,
+    resale: 0.75,
     generations: [
       gen('vq', '카니발 R (VQ)', 2010, 2014, [
         v('d22', '2.2 디젤 9인승', 'diesel', 2199, 12.8, 2700, 3560),
-      ]),
+      ], 1),
       gen('yp', '올 뉴 카니발 (YP)', 2014, 2020, [
         v('d22', '2.2 디젤 9인승', 'diesel', 2199, 11.5, 3020, 3920),
         v('g33', '3.3 가솔린 9인승', 'gasoline', 3342, 8.3, 3540, 3700),
-      ]),
+      ], 1),
       gen('ka4', '카니발 4세대 (KA4)', 2020, 2023, [
         v('d22', '2.2 디젤 9인승', 'diesel', 2151, 13.1, 3280, 4354),
         v('g35', '3.5 가솔린 9인승', 'gasoline', 3470, 9.1, 3160, 4236),
@@ -502,6 +503,7 @@ export const KIA: CarModel[] = [
     name: 'EV9',
     segment: 'large',
     body: 'suv',
+    resale: 0.85,
     generations: [
       gen('mv', 'EV9 (MV)', 2023, null, [
         v('std', '스탠다드 2WD', 'ev', 0, 4.2, 6197, 6891, [2025, null]),

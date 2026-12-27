@@ -10,6 +10,7 @@ import type { FuelType, Generation, Variant } from '@/domain/types';
  * @param min 기본 트림 신차가(만원)
  * @param max 최상위 트림 신차가(만원)
  * @param years 이 구성의 판매 연식 범위(세대 범위와 다를 때만)
+ * @param resale 이 구성만 감가 속도가 다를 때(예: 내연기관 차의 전기차 버전). 세대·차종 값 대신 쓴다
  */
 export function v(
   id: string,
@@ -20,8 +21,18 @@ export function v(
   min: number,
   max: number,
   years?: [number, number | null],
+  resale?: number,
 ): Variant {
-  return { id, label, fuel, cc, efficiency, priceManwon: [min, max], ...(years ? { years } : {}) };
+  return {
+    id,
+    label,
+    fuel,
+    cc,
+    efficiency,
+    priceManwon: [min, max],
+    ...(years ? { years } : {}),
+    ...(resale !== undefined ? { resale } : {}),
+  };
 }
 
 /** 세대 한 줄 정의. to 가 null 이면 현재 판매 중 */

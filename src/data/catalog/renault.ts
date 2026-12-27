@@ -103,7 +103,7 @@ export const RENAULT: CarModel[] = [
     name: 'QM3',
     segment: 'small',
     body: 'suv',
-    resale: 1.15,
+    resale: 1.4,
     generations: [
       gen('j87', 'QM3', 2013, 2019, [v('d15', '1.5 디젤', 'diesel', 1461, 17.3, 2220, 2570)]),
     ],
@@ -173,6 +173,7 @@ export const RENAULT: CarModel[] = [
     name: '그랑 콜레오스',
     segment: 'midsize',
     body: 'suv',
+    resale: 1.4,
     generations: [
       gen('ah', '그랑 콜레오스', 2024, null, [
         v('g20t', '2.0 터보 가솔린', 'gasoline', 1969, 11.1, 3442, 4345),

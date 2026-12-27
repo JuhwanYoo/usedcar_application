@@ -29,7 +29,7 @@ export const GENESIS: CarModel[] = [
     name: 'G80',
     segment: 'semiLarge',
     body: 'sedan',
-    resale: 0.95,
+    resale: 1.25,
     generations: [
       gen('bh', '제네시스 (BH)', 2008, 2013, [
         v('g33', '3.3 가솔린', 'gasoline', 3342, 10.0, 4050, 5500),
@@ -43,13 +43,13 @@ export const GENESIS: CarModel[] = [
         v('g33', '3.3 가솔린', 'gasoline', 3342, 9.6, 4810, 5700),
         v('g38', '3.8 가솔린', 'gasoline', 3778, 9.2, 6170, 7170),
         v('d22', '2.2 디젤', 'diesel', 2199, 13.8, 5170, 5700, [2018, 2020]),
-      ]),
+      ], 1.3),
       gen('rg3', 'G80 (RG3)', 2020, null, [
         v('g25t', '2.5 터보 가솔린', 'gasoline', 2497, 10.8, 5247, 6800),
         v('g35t', '3.5 터보 가솔린', 'gasoline', 3470, 9.2, 5907, 7800),
         v('d22', '2.2 디젤', 'diesel', 2151, 14.6, 5497, 6500, [2020, 2022]),
-        v('ev', '일렉트리파이드 G80 (전기)', 'ev', 0, 4.3, 8281, 8919, [2021, null]),
-      ]),
+        v('ev', '일렉트리파이드 G80 (전기)', 'ev', 0, 4.3, 8281, 8919, [2021, null], 1),
+      ], 1.4),
     ],
   },
   {
@@ -92,13 +92,13 @@ export const GENESIS: CarModel[] = [
     name: 'GV70',
     segment: 'midsize',
     body: 'suv',
-    resale: 0.85,
+    resale: 1.3,
     generations: [
       gen('jk1', 'GV70 (JK1)', 2020, null, [
         v('g25t', '2.5 터보 가솔린', 'gasoline', 2497, 10.7, 4880, 6300),
         v('g35t', '3.5 터보 가솔린', 'gasoline', 3470, 8.6, 5830, 7200),
         v('d22', '2.2 디젤', 'diesel', 2151, 13.6, 5130, 6400, [2020, 2023]),
-        v('ev', '일렉트리파이드 GV70 (전기)', 'ev', 0, 4.4, 7332, 7723, [2022, null]),
+        v('ev', '일렉트리파이드 GV70 (전기)', 'ev', 0, 4.4, 7332, 7723, [2022, null], 0.9),
       ]),
     ],
   },
@@ -108,7 +108,7 @@ export const GENESIS: CarModel[] = [
     name: 'GV80',
     segment: 'large',
     body: 'suv',
-    resale: 0.85,
+    resale: 1.2,
     generations: [
       gen('jx1', 'GV80 (JX1)', 2020, null, [
         v('g25t', '2.5 터보 가솔린', 'gasoline', 2497, 9.7, 6037, 7700),

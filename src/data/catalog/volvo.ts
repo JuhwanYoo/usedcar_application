@@ -132,7 +132,7 @@ export const VOLVO: CarModel[] = [
     name: 'XC60',
     segment: 'midsize',
     body: 'suv',
-    resale: 0.75,
+    resale: 0.95,
     generations: [
       gen(
         'y20',
@@ -158,7 +158,7 @@ export const VOLVO: CarModel[] = [
     name: 'XC90',
     segment: 'large',
     body: 'suv',
-    resale: 0.75,
+    resale: 1,
     generations: [
       gen(
         'p2',

@@ -9,7 +9,7 @@ export const HYUNDAI: CarModel[] = [
     name: '캐스퍼',
     segment: 'light',
     body: 'suv',
-    resale: 0.7,
+    resale: 0.6,
     generations: [
       gen('ax1', '캐스퍼 (AX1)', 2021, null, [
         v('g10', '1.0 가솔린', 'gasoline', 998, 14.3, 1385, 1960),
@@ -23,7 +23,7 @@ export const HYUNDAI: CarModel[] = [
     name: '캐스퍼 일렉트릭',
     segment: 'small',
     body: 'suv',
-    resale: 0.9,
+    resale: 0.6,
     generations: [
       gen('ax1-ev', '캐스퍼 일렉트릭', 2024, null, [v('ev', '전기', 'ev', 0, 5.6, 2740, 3150)]),
     ],
@@ -48,16 +48,16 @@ export const HYUNDAI: CarModel[] = [
     name: '아반떼',
     segment: 'compact',
     body: 'sedan',
-    resale: 0.85,
+    resale: 0.68,
     generations: [
       gen('hd', '아반떼 HD', 2006, 2010, [
         v('g16', '1.6 가솔린', 'gasoline', 1591, 13.8, 1120, 1790),
         v('d16', '1.6 디젤', 'diesel', 1582, 16.5, 1500, 1940),
-      ]),
+      ], 0.9),
       gen('md', '아반떼 MD', 2010, 2015, [
         v('g16', '1.6 가솔린', 'gasoline', 1591, 14.0, 1340, 1990),
         v('d16', '1.6 디젤', 'diesel', 1582, 16.2, 1745, 2180, [2013, 2015]),
-      ]),
+      ], 0.75),
       gen('ad', '아반떼 AD', 2015, 2018, [
         v('g16', '1.6 가솔린', 'gasoline', 1591, 13.7, 1410, 2165),
         v('d16', '1.6 디젤', 'diesel', 1582, 18.4, 1650, 2430),
@@ -346,16 +346,16 @@ export const HYUNDAI: CarModel[] = [
     name: '투싼',
     segment: 'compact',
     body: 'suv',
-    resale: 0.8,
+    resale: 0.9,
     generations: [
       gen('lm', '투싼 ix (LM)', 2009, 2015, [
         v('d20', '2.0 디젤', 'diesel', 1995, 13.8, 2135, 3011),
         v('g20', '2.0 가솔린', 'gasoline', 1998, 10.3, 1870, 2400),
-      ]),
+      ], 1.1),
       gen('tl', '올 뉴 투싼 (TL)', 2015, 2020, [
         v('d20', '2.0 디젤', 'diesel', 1995, 14.4, 2340, 3110),
         v('g16t', '1.6 터보 가솔린', 'gasoline', 1591, 11.9, 2250, 2900),
-      ]),
+      ], 1.1),
       gen('nx4', '디 올 뉴 투싼 (NX4)', 2020, 2026, [
         v('g16t', '1.6 터보 가솔린', 'gasoline', 1598, 12.5, 2435, 3440),
         v('d20', '2.0 디젤', 'diesel', 1998, 14.8, 2626, 3567),
@@ -373,7 +373,7 @@ export const HYUNDAI: CarModel[] = [
     name: '싼타페',
     segment: 'midsize',
     body: 'suv',
-    resale: 0.85,
+    resale: 0.95,
     generations: [
       gen('cm', '싼타페 CM', 2005, 2012, [
         v('d22', '2.2 디젤 (VGT)', 'diesel', 2188, 12.0, 2220, 3400, [2005, 2009]),
@@ -388,12 +388,12 @@ export const HYUNDAI: CarModel[] = [
         v('d20', '2.0 디젤', 'diesel', 1995, 13.8, 2895, 3945),
         v('d22', '2.2 디젤', 'diesel', 2199, 13.6, 3410, 4110),
         v('g20t', '2.0 터보 가솔린', 'gasoline', 1998, 9.5, 2815, 3480),
-      ]),
+      ], 1),
       gen('tm-fl', '더 뉴 싼타페 TM', 2020, 2023, [
         v('d22', '2.2 디젤', 'diesel', 2151, 14.2, 3122, 4276),
         v('g25t', '2.5 터보 가솔린', 'gasoline', 2497, 10.8, 2975, 4007),
         v('h16t', '1.6 터보 하이브리드', 'hybrid', 1598, 15.3, 3414, 4497, [2021, 2023]),
-      ]),
+      ], 1.05),
       gen('mx5', '디 올 뉴 싼타페 (MX5)', 2023, null, [
         v('g25t', '2.5 터보 가솔린', 'gasoline', 2497, 11.0, 3546, 4725),
         v('h16t', '1.6 터보 하이브리드', 'hybrid', 1598, 15.5, 3888, 5036),
@@ -434,7 +434,7 @@ export const HYUNDAI: CarModel[] = [
     name: '팰리세이드',
     segment: 'large',
     body: 'suv',
-    resale: 0.75,
+    resale: 0.9,
     generations: [
       gen('lx2', '팰리세이드 (LX2)', 2018, 2022, [
         v('d22', '2.2 디젤', 'diesel', 2199, 12.6, 3622, 4408),
@@ -490,7 +490,7 @@ export const HYUNDAI: CarModel[] = [
     name: '아이오닉 6',
     segment: 'midsize',
     body: 'sedan',
-    resale: 1.05,
+    resale: 1.2,
     generations: [
       gen('ce', '아이오닉 6 (CE)', 2022, null, [
         v('std', '스탠다드', 'ev', 0, 6.2, 5200, 5400),

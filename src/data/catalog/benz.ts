@@ -53,7 +53,7 @@ export const BENZ: CarModel[] = [
     name: 'C클래스',
     segment: 'midsize',
     body: 'sedan',
-    resale: 0.95,
+    resale: 1.05,
     generations: [
       gen('w204', 'C클래스 (W204)', 2007, 2014, [
         v('c200', 'C200 K · C200 CGI', 'gasoline', 1796, 11.2, 4690, 5340),
@@ -93,7 +93,7 @@ export const BENZ: CarModel[] = [
         v('e220d', 'E220d 4MATIC', 'diesel', 1993, 15.0, 8290, 8640),
         v('e300', 'E300 4MATIC', 'gasoline', 1999, 11.6, 8990, 9390),
         v('e450', 'E450 4MATIC', 'gasoline', 2999, 11.4, 12300, 12300),
-      ]),
+      ], 0.85),
     ],
   },
   {
@@ -226,7 +226,7 @@ export const BENZ: CarModel[] = [
     name: 'GLE',
     segment: 'large',
     body: 'suv',
-    resale: 0.9,
+    resale: 1,
     keywords: ['M클래스', 'ML'],
     generations: [
       gen('w166m', 'M클래스 (W166)', 2012, 2015, [
@@ -308,7 +308,7 @@ export const BENZ: CarModel[] = [
     name: 'EQC',
     segment: 'midsize',
     body: 'suv',
-    resale: 0.9,
+    resale: 1,
     generations: [
       gen('n293', 'EQC (N293)', 2019, 2022, [v('ev', 'EQC400 4MATIC', 'ev', 0, 3.2, 9550, 10140)]),
     ],

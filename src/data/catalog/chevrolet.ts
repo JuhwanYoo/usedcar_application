@@ -10,6 +10,7 @@ export const CHEVROLET: CarModel[] = [
     name: '스파크',
     segment: 'light',
     body: 'hatchback',
+    resale: 1.2,
     generations: [
       gen('m300', '스파크 (M300)', 2011, 2015, [
         v('g10', '1.0 가솔린', 'gasoline', 995, 14.8, 870, 1300),
@@ -61,7 +62,7 @@ export const CHEVROLET: CarModel[] = [
     name: '말리부',
     segment: 'midsize',
     body: 'sedan',
-    resale: 1.25,
+    resale: 1.35,
     generations: [
       gen('v300', '말리부 (8세대)', 2011, 2016, [
         v('g20', '2.0 가솔린', 'gasoline', 1998, 11.6, 2185, 3100),

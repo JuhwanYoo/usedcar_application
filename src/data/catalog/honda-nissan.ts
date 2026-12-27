@@ -140,7 +140,7 @@ export const NISSAN: CarModel[] = [
     name: '리프',
     segment: 'compact',
     body: 'hatchback',
-    resale: 1.1,
+    resale: 1.3,
     generations: [
       gen('ze0', '리프 (1세대)', 2014, 2018, [v('ev', '전기', 'ev', 0, 5.2, 4590, 5480)]),
       gen('ze1', '리프 (2세대)', 2019, 2020, [v('ev', '전기', 'ev', 0, 5.1, 4190, 4830)]),

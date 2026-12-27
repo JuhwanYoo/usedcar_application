@@ -10,7 +10,7 @@ export const KGM: CarModel[] = [
     name: '티볼리',
     segment: 'small',
     body: 'suv',
-    resale: 1.2,
+    resale: 1.25,
     generations: [
       gen('x100', '티볼리 (X100)', 2015, 2019, [
         v('g16', '1.6 가솔린', 'gasoline', 1597, 11.4, 1606, 2400),
@@ -60,7 +60,7 @@ export const KGM: CarModel[] = [
     name: '토레스',
     segment: 'midsize',
     body: 'suv',
-    resale: 1.15,
+    resale: 1.6,
     generations: [
       gen('j100', '토레스 (J100)', 2022, null, [
         v('g15t', '1.5 터보 가솔린', 'gasoline', 1497, 11.2, 2740, 3711),

@@ -120,16 +120,30 @@ export const PRICE_MODEL = {
    * 국산 가솔린 중형 세단, 평균 주행거리, 무사고 기준으로 잡은 곡선.
    */
   baseRetention: [
-    0.95, 0.9, 0.845, 0.79, 0.735, 0.68, 0.62, 0.56, 0.5, 0.43, 0.37, 0.32, 0.275, 0.235, 0.2,
-    0.17, 0.145, 0.125, 0.108, 0.094, 0.082,
+    0.95, 0.9, 0.845, 0.79, 0.735, 0.68, 0.62, 0.56, 0.5, 0.43, 0.37, 0.32, 0.285, 0.25, 0.215,
+    0.185, 0.16, 0.138, 0.12, 0.104, 0.09,
+  ],
+  /**
+   * 수입차용 잔존율 곡선. 독일 중형 세단 가솔린, 평균 주행거리, 무사고 기준.
+   * 신차 할인이 크고 초기 감가가 빨라 첫 3년에 많이 떨어지고, 그 뒤로는 국산차보다 완만하게 내려간다.
+   * (국산 곡선에 지수만 곱하던 방식은 3~6년 차 수입차를 15~20% 높게, 10년 넘은 차는 낮게 잡았다.)
+   */
+  importRetention: [
+    0.88, 0.78, 0.69, 0.61, 0.55, 0.495, 0.445, 0.4, 0.36, 0.32, 0.28, 0.24, 0.205, 0.175, 0.15,
+    0.128, 0.11, 0.095, 0.082, 0.071, 0.062,
   ],
   /**
    * 감가 속도 보정. 잔존율에 지수로 곱해진다(1보다 크면 더 빨리 떨어진다).
+   *
+   * 2026년 12월에 공개 시세(엔카 월간 시세, 헤이딜러 차종별 시세 안내)와 맞춰 본 값이다. 결과는 아래
+   * PRICE_CALIBRATION, 기준표와 허용 오차는 src/domain/__tests__/marketReferences.ts, marketCalibration.test.ts 참고.
+   * - 경차·소형·준중형은 가격표의 중간값보다 높은 트림·옵션으로 팔린 차가 많고 수요가 꾸준해 덜 떨어진다.
+   * - 디젤은 수요가 줄어 더 떨어지고, 하이브리드는 신차가가 높은 만큼 비율로는 가솔린과 거의 같다.
    */
   segmentFactor: {
-    light: 1,
-    small: 1,
-    compact: 0.97,
+    light: 0.7,
+    small: 0.93,
+    compact: 0.85,
     midsize: 1,
     semiLarge: 1.05,
     large: 1.15,
@@ -144,17 +158,26 @@ export const PRICE_MODEL = {
   } as Record<BodyType, number>,
   fuelFactor: {
     gasoline: 1,
-    diesel: 1.05,
+    diesel: 1.1,
     lpg: 1.08,
-    hybrid: 0.9,
-    ev: 1.4,
-  } as Record<FuelType, number>,
-  originFactor: {
-    domestic: 1,
-    import: 1.45,
+    hybrid: 0.97,
+  } as Record<Exclude<FuelType, 'ev'>, number>,
+  /**
+   * 전기차의 감가 속도 보정. 다른 연료의 fuelFactor 자리에 들어간다.
+   * 수입차는 곡선 자체가 초기에 많이 떨어지므로 국산 전기차보다 작게 잡는다.
+   */
+  evFactor: {
+    domestic: 1.8,
+    import: 1.3,
   } as Record<Origin, number>,
-  /** 전기차는 구매 보조금만큼 실구매가가 낮았던 점을 반영 */
-  evSubsidyPriceFactor: 0.85,
+  /**
+   * 전기차는 구매 보조금만큼 실구매가가 낮았던 점을 반영해 한 번 더 곱한다.
+   * 수입 전기차는 보조금이 적거나 없는 차가 많아 거의 깎지 않는다.
+   */
+  evSubsidyPriceFactor: {
+    domestic: 0.9,
+    import: 0.97,
+  } as Record<Origin, number>,
   /** 평균 연간 주행거리(km). 연식 대비 주행거리가 많고 적음을 판단하는 기준 */
   averageAnnualKm: 15_000,
   /** 평균보다 1만km 많을 때마다 깎는 비율 */
@@ -167,13 +190,30 @@ export const PRICE_MODEL = {
     minor: 0.95,
     major: 0.85,
   } as Record<AccidentHistory, number>,
-  /** 시세 범위 폭: 기본 ±6%에 차령 1년마다 0.5%p 추가, 최대 ±12% */
-  rangeBase: 0.06,
+  /**
+   * 시세 범위 폭: 기본 ±8%에 차령 1년마다 0.5%p 추가, 최대 ±15%.
+   * 공개 시세와 대조했을 때 기준표에 없는 차의 평균 오차가 10% 안팎이어서 그보다 좁게 잡지 않는다.
+   */
+  rangeBase: 0.08,
   rangePerYear: 0.005,
-  rangeMax: 0.12,
+  rangeMax: 0.15,
   /** 최저 시세: 신차가의 5% 또는 100만원 중 큰 값 */
   floorRatio: 0.05,
   floorManwon: 100,
+} as const;
+
+/**
+ * 시세 계수를 공개 시세와 맞춰 본 결과. 계산 기준 화면에 그대로 나온다.
+ * 계수나 기준표를 고치면 marketCalibration.test.ts 가 이 값과 어긋나는지 알려 준다.
+ */
+export const PRICE_CALIBRATION = {
+  asOf: '2026년 12월',
+  /** 비교한 공개 시세 건수 (52개 차종) */
+  referenceCount: 119,
+  /** 맞춰 본 차종에서 남은 평균 오차 */
+  fittedError: 0.05,
+  /** 맞추는 데 쓰지 않은 차종 14건으로 따로 잰 평균 오차 */
+  unseenError: 0.1,
 } as const;
 
 // ─────────────────────────────────────────────────────────────

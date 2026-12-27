@@ -72,6 +72,8 @@ export interface Variant {
   priceManwon: [number, number];
   /** 이 구성이 판매된 연식 범위. 없으면 세대 전체 */
   years?: [number, number | null];
+  /** 이 구성만 잔존가치 보정이 다를 때(예: 내연기관 차의 전기차 버전). 없으면 세대·모델 값 사용 */
+  resale?: number;
 }
 
 /** 세대 (예: 아반떼 CN7) */

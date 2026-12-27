@@ -11,6 +11,7 @@ import {
   FUEL_PRICES_AS_OF,
   INSURANCE_MODEL,
   MAINTENANCE_MODEL,
+  PRICE_CALIBRATION,
   PRICE_MODEL,
   REGISTRATION_EXTRA_WON,
   RULES_AS_OF,
@@ -42,6 +43,7 @@ function describeEvRelief(): string {
 export default function GuideScreen() {
   const [small, mid, large] = CAR_TAX.brackets;
   const retention = PRICE_MODEL.baseRetention;
+  const importRetention = PRICE_MODEL.importRetention;
 
   return (
     <Screen safeBottom testID="guide-screen">
@@ -53,9 +55,17 @@ export default function GuideScreen() {
       <Section title="시세" tag="추정">
         <Bullet>신차 가격 × 연식별 잔존율 × 주행거리 보정 × 사고 이력 보정으로 계산해요.</Bullet>
         <Bullet>
-          잔존율은 국산 가솔린 중형 세단을 기준(1년 {percent(retention[1])}, 3년 {percent(retention[3])}, 5년{' '}
-          {percent(retention[5])}, 10년 {percent(retention[10])})으로 하고, 차급·차체·연료·국산/수입·차종별 인기에 따라
-          더 빠르거나 느리게 떨어지도록 보정해요.
+          잔존율은 국산차와 수입차를 따로 봐요. 국산 가솔린 중형 세단은 1년 {percent(retention[1])}, 3년{' '}
+          {percent(retention[3])}, 5년 {percent(retention[5])}, 10년 {percent(retention[10])}, 수입 중형 세단은 1년{' '}
+          {percent(importRetention[1])}, 3년 {percent(importRetention[3])}, 5년 {percent(importRetention[5])}, 10년{' '}
+          {percent(importRetention[10])}를 기준으로 하고, 차급·차체·연료·차종별 인기에 따라 더 빠르거나 느리게
+          떨어지도록 보정해요.
+        </Bullet>
+        <Bullet>
+          이 기준은 {PRICE_CALIBRATION.asOf}에 중고차 회사들이 공개한 시세 자료{' '}
+          {formatNumber(PRICE_CALIBRATION.referenceCount)}건과 맞춰 봤어요. 맞춰 본 차종은 평균{' '}
+          {percent(PRICE_CALIBRATION.fittedError)} 안쪽, 그 밖의 차종은 평균 {percent(PRICE_CALIBRATION.unseenError)}{' '}
+          안팎 차이가 났어요. 전기차, 나온 지 1~2년 된 차, 가장 높은 트림은 차이가 더 클 수 있어요.
         </Bullet>
         <Bullet>
           주행거리는 1년에 {formatNumber(PRICE_MODEL.averageAnnualKm)}km를 평균으로 보고, 1만km 차이마다{' '}

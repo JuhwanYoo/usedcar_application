@@ -2,8 +2,9 @@
  * 중고차 시세 추정.
  *
  * 실거래 데이터가 아니라 "신차가 × 잔존율" 모델로 계산한 추정치다.
- * 잔존율은 차령 기준 기본 곡선에 차급·차체·연료·국산/수입·차종별 보정을 지수로 적용하고,
+ * 잔존율은 차령 기준 곡선(국산·수입 따로)에 차급·차체·연료·차종별 보정을 지수로 적용하고,
  * 주행거리와 사고 이력으로 한 번 더 보정한다. 계수는 src/data/rules.ts 의 PRICE_MODEL 참고.
+ * 계수는 공개된 시세 자료와 맞춰 보았고, 그 기준표는 __tests__/marketReferences.ts 에 있다.
  *
  * 나중에 실제 시세 데이터를 붙일 때는 estimatePrice 와 같은 모양의 결과를 돌려주는
  * 함수를 만들어 바꿔 끼우면 된다.
@@ -69,9 +70,8 @@ export function getDefaultMileageKm(modelYear: number, now: Date): number {
   return Math.max(1000, Math.round(getExpectedMileageKm(modelYear, now) / 1000) * 1000);
 }
 
-/** 기본 잔존율 곡선에서 차령에 해당하는 값을 선형 보간 */
-function baseRetentionAt(ageYears: number): number {
-  const table = PRICE_MODEL.baseRetention;
+/** 잔존율 곡선에서 차령에 해당하는 값을 선형 보간 */
+function retentionAt(table: readonly number[], ageYears: number): number {
   const last = table.length - 1;
   if (ageYears >= last) {
     // 표 범위를 넘으면 매년 10%씩 더 떨어지는 것으로 본다
@@ -82,20 +82,28 @@ function baseRetentionAt(ageYears: number): number {
   return table[lower] + (table[lower + 1] - table[lower]) * ratio;
 }
 
-/** 감가 속도 지수: 1보다 크면 평균보다 빨리 떨어진다 */
+/** 국산·수입에 맞는 곡선에서 읽은 차령별 잔존율 (차종 보정 전) */
+export function getCurveRetention(model: CarModel, ageYears: number): number {
+  const table =
+    getMaker(model.maker).origin === 'import'
+      ? PRICE_MODEL.importRetention
+      : PRICE_MODEL.baseRetention;
+  return retentionAt(table, ageYears);
+}
+
+/** 감가 속도 지수: 1보다 크면 같은 곡선에서 평균보다 빨리 떨어진다 */
 export function getDepreciationExponent(
   model: CarModel,
   generation: Generation,
   variant: Variant,
 ): number {
-  const origin = getMaker(model.maker).origin;
-  const resale = generation.resale ?? model.resale ?? 1;
+  const resale = variant.resale ?? generation.resale ?? model.resale ?? 1;
+  const fuel =
+    variant.fuel === 'ev'
+      ? PRICE_MODEL.evFactor[getMaker(model.maker).origin]
+      : PRICE_MODEL.fuelFactor[variant.fuel];
   return (
-    PRICE_MODEL.segmentFactor[model.segment] *
-    PRICE_MODEL.bodyFactor[model.body] *
-    PRICE_MODEL.fuelFactor[variant.fuel] *
-    PRICE_MODEL.originFactor[origin] *
-    resale
+    PRICE_MODEL.segmentFactor[model.segment] * PRICE_MODEL.bodyFactor[model.body] * fuel * resale
   );
 }
 
@@ -125,10 +133,12 @@ function estimateRaw(car: ResolvedCar, now: Date): RawEstimate {
   const ageYears = getAgeYears(selection.year, now);
 
   let ageFactor = Math.pow(
-    baseRetentionAt(ageYears),
+    getCurveRetention(model, ageYears),
     getDepreciationExponent(model, generation, variant),
   );
-  if (variant.fuel === 'ev') ageFactor *= PRICE_MODEL.evSubsidyPriceFactor;
+  if (variant.fuel === 'ev') {
+    ageFactor *= PRICE_MODEL.evSubsidyPriceFactor[getMaker(model.maker).origin];
+  }
 
   const expectedMileageKm = ageYears * PRICE_MODEL.averageAnnualKm;
   const excessKm = selection.mileageKm - expectedMileageKm;

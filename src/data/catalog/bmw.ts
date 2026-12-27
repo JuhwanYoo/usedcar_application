@@ -62,6 +62,7 @@ export const BMW: CarModel[] = [
     name: '3시리즈',
     segment: 'midsize',
     body: 'sedan',
+    resale: 0.95,
     generations: [
       gen('e90', '3시리즈 (E90)', 2005, 2012, [
         v('320i', '320i', 'gasoline', 1995, 11.2, 4520, 5000),
@@ -136,12 +137,12 @@ export const BMW: CarModel[] = [
         v('520d', '520d', 'diesel', 1995, 14.0, 6630, 7380),
         v('530i', '530i', 'gasoline', 1998, 11.2, 6990, 8050),
         v('540i', '540i xDrive', 'gasoline', 2998, 10.2, 9750, 10400),
-      ]),
+      ], 0.82),
       gen('g60', '5시리즈 (G60)', 2023, null, [
         v('520i', '520i', 'gasoline', 1998, 12.1, 6880, 7490),
         v('523d', '523d', 'diesel', 1995, 14.8, 7580, 8330),
         v('530i', '530i xDrive', 'gasoline', 1998, 11.1, 8420, 8870),
-      ]),
+      ], 0.9),
     ],
   },
   {
@@ -315,7 +316,7 @@ export const BMW: CarModel[] = [
         v('30d', 'xDrive30d', 'diesel', 2993, 10.8, 10160, 12000),
         v('40i', 'xDrive40i', 'gasoline', 2998, 9.0, 10550, 12500),
         v('m60i', 'M50i · M60i', 'gasoline', 4395, 6.9, 13890, 15300),
-      ]),
+      ], 0.8),
     ],
   },
   {
@@ -468,7 +469,7 @@ export const MINI: CarModel[] = [
     name: '쿠퍼',
     segment: 'small',
     body: 'hatchback',
-    resale: 0.8,
+    resale: 0.85,
     generations: [
       gen('r56', '쿠퍼 (R56)', 2007, 2014, [
         v('cooper', '쿠퍼 (1.6)', 'gasoline', 1598, 13.7, 2590, 3500),
@@ -494,7 +495,7 @@ export const MINI: CarModel[] = [
     body: 'hatchback',
     resale: 0.9,
     generations: [
-      gen('f56-se', '미니 일렉트릭 (F56)', 2022, 2023, [
+      gen('f56-se', '미니 일렉트릭 (F56)', 2022, 2024, [
         v('ev', '쿠퍼 SE', 'ev', 0, 4.5, 4560, 4990),
       ]),
       gen('j01', '쿠퍼 일렉트릭 (J01)', 2025, null, [v('ev', '쿠퍼 SE', 'ev', 0, 5.0, 5250, 5610)]),

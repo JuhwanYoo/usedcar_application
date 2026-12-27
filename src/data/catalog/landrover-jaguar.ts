@@ -233,7 +233,7 @@ export const JAGUAR: CarModel[] = [
     name: 'I-PACE',
     segment: 'midsize',
     body: 'suv',
-    resale: 0.9,
+    resale: 1.05,
     keywords: ['아이페이스'],
     generations: [
       gen('x590', 'I-PACE', 2019, 2023, [v('ev', 'EV400', 'ev', 0, 3.5, 11040, 12800)]),
