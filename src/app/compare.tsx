@@ -13,6 +13,7 @@ import { InfoNote } from '@/components/ui/InfoNote';
 import { Screen } from '@/components/ui/Screen';
 import { BODY_LABEL, formatCarName, resolveCar, SEGMENT_LABEL } from '@/data/catalog';
 import { getGenerationPhoto } from '@/data/photos';
+import { estimateBatteryWarranty, formatBatteryWarrantyLeft, type BatteryWarrantyEstimate } from '@/domain/battery';
 import { makeSelectionKey } from '@/domain/budget';
 import { formatKm, formatKmShort, formatManwon, formatNumber, formatWonAsManwon } from '@/domain/format';
 import { EXPERIENCE_LABEL, GRADE_LABEL, SCOPE_LABEL } from '@/domain/selection';
@@ -30,6 +31,8 @@ interface Entry {
   car: ResolvedCar;
   cost: OwnershipCost;
   tco: TcoResult;
+  /** 남은 배터리 보증. 전기차가 아니거나 보증 조건을 모르면 null */
+  battery: BatteryWarrantyEstimate | null;
 }
 
 interface RowDef {
@@ -37,6 +40,14 @@ interface RowDef {
   value: (entry: Entry) => string;
   /** 낮을수록 좋은 값. 주면 가장 낮은 차에 '최저' 표시를 붙인다 */
   lowerIsBetter?: (entry: Entry) => number;
+  /** 주면, 비교하는 차 가운데 이 조건에 맞는 차가 있을 때만 이 줄을 보여 준다 */
+  onlyIfAny?: (entry: Entry) => boolean;
+}
+
+/** 전기차의 남은 배터리 보증. 전기차가 아니면 '-', 조건을 모르면 '확인 필요' */
+function describeBattery(entry: Entry): string {
+  if (entry.car.variant.fuel !== 'ev') return '-';
+  return entry.battery ? formatBatteryWarrantyLeft(entry.battery) : '확인 필요';
 }
 
 interface SectionDef {
@@ -61,6 +72,11 @@ const SECTIONS: SectionDef[] = [
       {
         label: '배기량',
         value: (e) => (e.car.variant.cc > 0 ? `${formatNumber(e.car.variant.cc)}cc` : '-'),
+      },
+      {
+        label: '배터리 보증',
+        value: describeBattery,
+        onlyIfAny: (e) => e.car.variant.fuel === 'ev',
       },
     ],
   },
@@ -146,6 +162,7 @@ export default function CompareScreen() {
       car,
       cost: calcOwnershipCost(car, profile, fuelPrices, now),
       tco: calcTco(car, profile, fuelPrices, now, TCO_YEARS),
+      battery: estimateBatteryWarranty(car, now, profile.annualKm),
     });
   }
 
@@ -220,6 +237,7 @@ export default function CompareScreen() {
                 </AppText>
               </View>
               {section.rows.map((row) => {
+                if (row.onlyIfAny && !entries.some(row.onlyIfAny)) return null;
                 const bestIndex = findBestIndex(entries, row);
                 return (
                   <View key={row.label} style={[styles.row, styles.bodyRow]}>

@@ -5,6 +5,8 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { CarPhoto } from '@/components/car/CarPhoto';
 import { CarSummaryCard } from '@/components/car/CarSummaryCard';
+import { EvBatteryCard } from '@/components/car/EvBatteryCard';
+import { EvChecklistCard } from '@/components/car/EvChecklistCard';
 import { ListingLinks } from '@/components/car/ListingLinks';
 import { Meter } from '@/components/charts/Meter';
 import { PriceTrendChart } from '@/components/charts/PriceTrendChart';
@@ -281,6 +283,9 @@ function PriceResult({ car }: { car: ResolvedCar }) {
         </View>
       </Card>
 
+      {/* 주행거리 슬라이더를 끄는 동안에도 남은 거리가 바로 따라오도록 끌고 있는 값을 쓴다 */}
+      <EvBatteryCard car={shownCar} now={now} annualKm={annualKm} />
+
       <Card title="시세 계산 내역">
         <ListRow
           label="신차 가격"
@@ -315,6 +320,8 @@ function PriceResult({ car }: { car: ResolvedCar }) {
         description={`해마다 ${formatKm(annualKm)}씩 탄다고 가정 · 단위 만원`}>
         <PriceTrendChart points={projection} />
       </Card>
+
+      <EvChecklistCard car={car} />
 
       <View style={styles.actions}>
         <Button

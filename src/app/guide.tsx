@@ -5,6 +5,7 @@ import { AppText } from '@/components/ui/AppText';
 import { Card } from '@/components/ui/Card';
 import { InfoNote } from '@/components/ui/InfoNote';
 import { Screen } from '@/components/ui/Screen';
+import { BATTERY_WARRANTY_AS_OF } from '@/data/batteryWarranty';
 import {
   ACQUISITION_TAX,
   CAR_TAX,
@@ -16,6 +17,7 @@ import {
   REGISTRATION_EXTRA_WON,
   RULES_AS_OF,
 } from '@/data/rules';
+import { BATTERY_WARRANTY_ENDING_YEARS } from '@/domain/battery';
 import { formatNumber, formatPercent, formatWon, formatWonAsManwon } from '@/domain/format';
 import { spacing } from '@/theme';
 
@@ -168,7 +170,31 @@ export default function GuideScreen() {
           수입차는 × {MAINTENANCE_MODEL.originFactor.import}, 전기차는 × {MAINTENANCE_MODEL.fuelFactor.ev}, 차령이 오래될수록
           더 많이 드는 것으로 보정해요.
         </Bullet>
-        <Bullet>사고 수리나 큰 고장(변속기·엔진 등) 비용은 들어 있지 않아요.</Bullet>
+        <Bullet>사고 수리나 큰 고장(변속기·엔진, 전기차의 고전압 배터리 등) 비용은 들어 있지 않아요.</Bullet>
+      </Section>
+
+      <Section title="전기차 배터리 보증" tag="제조사 기준">
+        <Bullet>
+          전기차를 고르면 시세 화면에 제조사의 고전압 배터리 보증과 남은 기간·거리를 보여 줘요. 보증 조건은{' '}
+          {BATTERY_WARRANTY_AS_OF}에 제조사 안내와 출시 자료로 확인했고, 처음 산 사람에게만 주는 조건은 빼고 중고로 산
+          사람에게 적용되는 기준을 넣었어요.
+        </Bullet>
+        <Bullet>
+          보증은 처음 등록한 날부터 세는데 차값은 연식만 알아요. 그래서 연식의 한가운데(7월)에 등록한 것으로 보고 남은
+          기간을 계산해요. 실제와 반년쯤 다를 수 있어요.
+        </Bullet>
+        <Bullet>
+          남은 거리는 보증 거리에서 입력한 주행거리를 뺀 값이에요. 운전자 정보의 연간 주행거리로 기간과 거리 중 어느
+          쪽이 먼저 끝나는지도 따져요.
+        </Bullet>
+        <Bullet>
+          보증을 받을 수 있는 기간이 {BATTERY_WARRANTY_ENDING_YEARS}년보다 짧거나 올해 끝나면 곧 끝남, 기간이나
+          거리를 넘겼으면 만료 추정으로 표시해요.
+        </Bullet>
+        <Bullet>
+          확인하지 못한 차는 숫자 없이 안내만 보여 줘요. 같은 차라도 연식이나 구매 조건에 따라 보증이 다를 수 있으니
+          보증서로 확인하세요.
+        </Bullet>
       </Section>
     </Screen>
   );

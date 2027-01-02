@@ -18,7 +18,8 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { SliderRow } from '@/components/ui/SliderRow';
 import { SwitchRow } from '@/components/ui/SwitchRow';
 import { FUEL_LABEL } from '@/data/catalog';
-import { FUEL_PRICE_KEY } from '@/data/rules';
+import { FUEL_PRICE_KEY, MAINTENANCE_MODEL } from '@/data/rules';
+import { estimateBatteryWarranty } from '@/domain/battery';
 import {
   formatKm,
   formatManwon,
@@ -124,6 +125,7 @@ function CostResult({ car }: { car: ResolvedCar }) {
   const tco = calcTco(car, shownProfile, fuelPrices, now, Number(tcoYears));
 
   const isEv = car.variant.fuel === 'ev';
+  const batteryWarranty = estimateBatteryWarranty(car, now, shownProfile.annualKm);
   const fuelCostLabel = isEv ? '충전비' : '연료비';
   const fuelUnit = isEv ? 'kWh' : 'L';
   const segments = getCostSegments(cost, fuelCostLabel);
@@ -354,14 +356,36 @@ function CostResult({ car }: { car: ResolvedCar }) {
       <Card title="정비·소모품비">
         <ListRow
           label="연간 예상 비용"
-          sub="엔진오일·타이어·브레이크·배터리·정기검사 등"
+          sub={
+            isEv
+              ? '타이어·브레이크·감속기 오일·냉각수·정기검사 등'
+              : '엔진오일·타이어·브레이크·배터리·정기검사 등'
+          }
           value={formatWonAsManwon(cost.maintenanceWon)}
           strong
         />
-        <AppText variant="caption" color="textTertiary" style={styles.cardNote}>
-          차급, 국산·수입 여부, 차령(약 {cost.price.ageYears.toFixed(1)}년), 주행거리로 추정한 평균값이에요. 큰 고장
-          수리비는 들어 있지 않아요.
-        </AppText>
+        {isEv ? (
+          <AppText variant="caption" color="textTertiary" style={styles.cardNote} testID="ev-maintenance-note">
+            차급, 국산·수입 여부, 차령(약 {cost.price.ageYears.toFixed(1)}년), 주행거리로 추정한 평균값이에요.
+            엔진오일 같은 소모품이 없어 같은 급 가솔린차의 {formatPercent(MAINTENANCE_MODEL.fuelFactor.ev)}로 잡았고,
+            고전압 배터리 교체 같은 큰 수리비는 들어 있지 않아요.
+          </AppText>
+        ) : (
+          <AppText variant="caption" color="textTertiary" style={styles.cardNote}>
+            차급, 국산·수입 여부, 차령(약 {cost.price.ageYears.toFixed(1)}년), 주행거리로 추정한 평균값이에요. 큰 고장
+            수리비는 들어 있지 않아요.
+          </AppText>
+        )}
+        {batteryWarranty && batteryWarranty.status !== 'active' ? (
+          <View style={styles.batteryNote} testID="battery-cost-note">
+            <InfoNote tone="warning">
+              {batteryWarranty.status === 'expired'
+                ? '배터리 보증이 끝난 것으로 보여요. 배터리에 문제가 생기면 수리비를 직접 내야 하고, 그 비용은 이 계산에 없어요.'
+                : '배터리 보증이 곧 끝나요. 보증이 끝난 뒤 배터리에 문제가 생기면 수리비를 직접 내야 하고, 그 비용은 이 계산에 없어요.'}{' '}
+              남은 보증은 시세 탭에서 볼 수 있어요.
+            </InfoNote>
+          </View>
+        ) : null}
       </Card>
 
       <Card title="살 때 드는 비용" description="추정 시세로 샀을 때">
@@ -435,6 +459,9 @@ const styles = StyleSheet.create({
   },
   cardNote: {
     marginTop: spacing.xs,
+  },
+  batteryNote: {
+    marginTop: spacing.md,
   },
   tcoRows: {
     marginTop: spacing.md,
